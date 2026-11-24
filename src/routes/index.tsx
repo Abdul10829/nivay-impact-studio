@@ -4,6 +4,8 @@ import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
 import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { Samples } from "@/components/nivay/Samples";
+import { ProofToast, Countdown, TimeSaver, Guarantees, StickyBar } from "@/components/nivay/Boosters";
+import { GenderProvider, GenderToggle } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
 import { waLink, discounted, TIKTOK_CODE } from "@/lib/nivay";
 
@@ -48,7 +50,9 @@ function Section({ id, kicker, title, sub, children }: { id: string; kicker: str
 
 function Index() {
   return (
-    <main className="min-h-screen pb-24">
+    <GenderProvider>
+    <main className="min-h-screen pb-28">
+      <ProofToast />
       <header className="relative overflow-hidden bg-royal text-primary-foreground">
         <div className="absolute inset-0 paper opacity-20" />
         <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-6">
@@ -57,6 +61,7 @@ function Index() {
             <a href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="rounded-full border border-gold/50 px-4 py-1.5 text-sm">تواصل</a>
           </nav>
           <div className="mt-12 text-center">
+            <div className="mb-4"><GenderToggle /></div>
             <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-xs text-gold"><Sparkles className="size-3" /> خاص لجمهور تيك توك: خصم 20٪ بكود {TIKTOK_CODE}</span>
             <h1 className="mt-5 font-display text-4xl leading-tight sm:text-6xl">شواهدك وملفك وأثرك..<br /><span className="text-gold">بضغطة زر</span></h1>
             <p className="mx-auto mt-4 max-w-lg opacity-85">ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك — بأعلى جودة تسليم في المملكة.</p>
@@ -64,6 +69,7 @@ function Index() {
               <a href="#impact" className="rounded-2xl bg-gold-grad px-6 py-4 font-bold text-accent-foreground shadow-elegant">احسب أثرك مجانًا الآن</a>
               <a href="#samples" className="rounded-2xl border-2 border-gold px-6 py-4 font-bold text-gold">شاهد نماذج التقارير المعتمدة ↓</a>
             </div>
+            <Countdown />
             <div className="mt-8 flex justify-center gap-6 text-xs opacity-80">
               <span className="flex items-center gap-1"><Clock className="size-4" /> تسليم 24 ساعة</span>
               <span className="flex items-center gap-1"><ShieldCheck className="size-4" /> بهوية مدرستك</span>
@@ -76,8 +82,12 @@ function Index() {
       <Section id="samples" kicker="نماذج حقيقية" title="تصفّح نماذج أعمالنا الحقيقية قبل أن تدفع ريالاً واحداً" sub="هكذا سيبدو تقريرك وملفك أمام المشرف/المشرفة.">
         <Samples />
       </Section>
+      <section className="mx-auto max-w-5xl px-4 pt-4"><Guarantees /></section>
       <Section id="impact" kicker="أداة مجانية" title="محاكي قياس الأثر الفوري" sub="ضع درجات طلابك وشاهد أثرك يتحول لأرقام ورسم بياني خلال ثوانٍ.">
         <ImpactSimulator />
+      </Section>
+      <Section id="time" kicker="راحة بالك" title="حاسبة توفير الوقت والجهد" sub="حرّك المؤشرات وشوف كم ساعة نرجّعها لك كل أسبوع.">
+        <TimeSaver />
       </Section>
       <Section id="check" kicker="افحص نفسك" title="هل ملف إنجازك جاهز؟" sub="حدّد ما عندك، ونقولك وش ينقصك قبل ما يسألك أحد.">
         <Checklist />
@@ -117,9 +127,8 @@ function Index() {
 
       <footer className="py-8 text-center text-sm text-muted-foreground">© نيفاي NIVAY — صُنع بحب للمعلم السعودي</footer>
 
-      <a href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋 كود ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-center gap-2 rounded-2xl bg-secondary py-4 font-bold text-secondary-foreground shadow-elegant sm:inset-x-auto sm:left-6 sm:px-6">
-        <MessageCircle className="size-5" /> اطلب على واتساب بخصم 20٪
-      </a>
+      <StickyBar />
     </main>
+    </GenderProvider>
   );
 }

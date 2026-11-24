@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import { waLink, TIKTOK_CODE, IMPACT_REPORT_PRICE } from "@/lib/nivay";
 
-type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" };
+type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" };
 type Sample = { id: string; tab: string; title: string; desc: string; photo?: string; pages: Page[] };
 
 const S = "https://cdn.salla.sa/pQAXdX/";
@@ -19,9 +19,15 @@ export const SAMPLES: Sample[] = [
   { id: "nafes", tab: "تحليل نافس والخطة العلاجية", title: "تحليل نتائج نافس والخطة العلاجية", desc: "تحليل نواتج التعلم وخطة علاجية مرتبة",
     photo: S + "135ff533-6bbe-4975-81cb-39618c9f1862-500x500-7ZMSchSGHd1sjDuZP6bIeUOaUElG4TGWPoJJojfp.jpg",
     pages: [{ kind: "a4", title: "تحليل نتائج اختبارات نافس", variant: "chart" }, { kind: "a4", title: "الخطة العلاجية", variant: "table" }, { kind: "a4", title: "الاعتماد والتوقيع", variant: "sign" }] },
-  { id: "qr", tab: "شواهد الأداء بالباركود", title: "شواهد الأداء الوظيفي بالباركود", desc: "كل شاهد بباركود QR يفتح مباشرة للمشرف",
+  { id: "qr", tab: "شواهد الأداء بالباركود", title: "شواهد الأداء الوظيفي (11 عنصرًا) بالباركود", desc: "11 عنصرًا، لكل شاهد باركود QR يفتح مباشرة للمشرف",
     photo: S + "4317c1bc-faba-4e08-8bac-93baf0193b76-500x500-zXkbHlnfaxoUq3Jpl4xkJqK58o88VzGSwG8Cpmff.jpg",
     pages: [{ kind: "a4", title: "شواهد الأداء الوظيفي", variant: "qr" }, { kind: "a4", title: "جدول المعايير والشواهد", variant: "table" }, { kind: "a4", title: "الاعتماد والتوقيع", variant: "sign" }] },
+  { id: "track", tab: "متابعة الطلاب والفاقد التعليمي", title: "سجل متابعة الطلاب والفاقد التعليمي والخطة العلاجية", desc: "مؤشرات تقدّم لكل طالب وباركودات الشواهد",
+    pages: [{ kind: "a4", title: "سجل متابعة الطلاب", variant: "track" }, { kind: "a4", title: "الخطة العلاجية للفاقد التعليمي", variant: "goals" }, { kind: "a4", title: "شواهد المتابعة", variant: "qr" }] },
+  { id: "initiative", tab: "مبادرة نوعية وشراكة مجتمعية", title: "تقرير مبادرة نوعية وشراكة مجتمعية", desc: "وفق المعيار الوزاري للأداء المتميز",
+    pages: [{ kind: "a4", title: "تقرير مبادرة نوعية", variant: "goals" }, { kind: "a4", title: "مؤشرات أثر المبادرة", variant: "chart" }, { kind: "a4", title: "الاعتماد والتوقيع", variant: "sign" }] },
+  { id: "events", tab: "الإذاعة ويوم التأسيس", title: "توثيق الإذاعة المدرسية والمناسبات الوطنية ويوم التأسيس", desc: "توثيق مصوّر أنيق للفعاليات والمناسبات",
+    pages: [{ kind: "a4", title: "توثيق يوم التأسيس", variant: "event" }, { kind: "a4", title: "توثيق الإذاعة المدرسية", variant: "event" }, { kind: "a4", title: "شواهد الفعالية", variant: "qr" }] },
 ];
 
 function QR({ seed = 1 }: { seed?: number }) {
@@ -33,11 +39,12 @@ export function A4({ page, school = "مدرسة ............ " }: { page: Extrac
   return (
     <div className="aspect-[1/1.414] w-full overflow-hidden rounded-sm bg-card text-[clamp(6px,1.6cqw,11px)] text-foreground shadow-elegant ring-1 ring-border [container-type:inline-size]">
       <div className="flex items-center justify-between bg-royal px-[4%] py-[3%] text-primary-foreground">
-        <div className="leading-tight"><b>المملكة العربية السعودية</b><div className="opacity-80">وزارة التعليم</div><div className="opacity-80">{school}</div></div>
+        <div className="leading-tight"><b>المملكة العربية السعودية</b><div className="opacity-80">وزارة التعليم</div><div className="opacity-80">{school}</div><div className="opacity-70">العام الدراسي 1447هـ / 1448هـ</div></div>
         <div className="grid size-[11cqw] place-items-center rounded-full border border-gold font-display text-gold">وزارة</div>
       </div>
       <div className="h-[0.6cqw] bg-gold-grad" />
-      <div className="space-y-[3cqw] p-[5%]">
+      <div className="relative space-y-[3cqw] p-[5%]">
+        <div aria-hidden className="absolute left-[5%] top-[3cqw] grid size-[13cqw] -rotate-12 place-items-center rounded-full border-2 border-double border-secondary text-center text-[0.8em] leading-tight text-secondary opacity-80">معتمد<br />1447هـ</div>
         <h4 className="text-center font-display text-[1.6em] text-primary">{page.title}</h4>
         <div className="grid grid-cols-3 gap-[1.5cqw] text-center">{["المعلم/ة","المادة","الفصل"].map((t) => <div key={t} className="rounded bg-muted p-[1cqw]">{t}: ......</div>)}</div>
         {page.variant === "chart" && <div className="flex h-[40cqw] items-end justify-around rounded bg-muted p-[3cqw]">{[48,79,55,86,61,90].map((h, i) => <div key={i} style={{ height: `${h}%` }} className={`w-[8%] rounded-t ${i % 2 ? "bg-secondary" : "bg-muted-foreground/40"}`} />)}</div>}
@@ -46,6 +53,8 @@ export function A4({ page, school = "مدرسة ............ " }: { page: Extrac
           <tbody>{[["الفهم القرائي",52,81],["حل المسائل",47,78],["التفكير الناقد",58,84],["التواصل",61,88]].map(([s,a,b]) => <tr key={s as string} className="odd:bg-muted"><td className="border border-border p-[0.8cqw]">{s}</td><td className="border border-border">{a}</td><td className="border border-border">{b}</td><td className="border border-border font-bold text-secondary">+{(b as number)-(a as number)}</td></tr>)}</tbody></table>}
         {page.variant === "goals" && <ul className="space-y-[1.5cqw]">{["أن يحدد الطالب الفكرة الرئيسة","أن يوظف المفهوم في مواقف حياتية","استراتيجية التعلم التعاوني","التقويم الختامي وبطاقة الخروج"].map((g) => <li key={g} className="flex gap-[1.5cqw] rounded border-r-4 border-secondary bg-muted p-[1.5cqw]">✓ {g}</li>)}</ul>}
         {page.variant === "qr" && <div className="grid grid-cols-3 gap-[3cqw]">{[1,2,3,4,5,6].map((i) => <div key={i} className="text-center"><QR seed={i} /><div className="mt-[1cqw]">شاهد {i}</div></div>)}</div>}
+        {page.variant === "track" && <table className="w-full border-collapse text-center"><thead><tr className="bg-primary text-primary-foreground">{["الطالب","المستوى","المؤشر","الإجراء"].map((h) => <th key={h} className="border border-border p-[0.8cqw]">{h}</th>)}</tr></thead><tbody>{[["طالب 1",40,"علاج"],["طالب 2",65,"دعم"],["طالب 3",85,"إثراء"],["طالب 4",55,"دعم"],["طالب 5",30,"علاج"]].map(([n,v,a]) => <tr key={n as string} className="odd:bg-muted"><td className="border border-border p-[0.8cqw]">{n}</td><td className="border border-border">{v}٪</td><td className="border border-border p-[0.8cqw]"><div className="h-[1.2cqw] rounded bg-muted"><div className="h-full rounded bg-secondary" style={{ width: `${v}%` }} /></div></td><td className="border border-border">{a}</td></tr>)}</tbody></table>}
+        {page.variant === "event" && <div className="grid grid-cols-2 gap-[2cqw]">{["الافتتاح","الفقرات","مشاركة الطلاب","الختام"].map((x) => <div key={x} className="grid aspect-video place-items-center rounded bg-royal text-primary-foreground">{x}</div>)}<p className="col-span-2 rounded bg-muted p-[2cqw]">الهدف: تعزيز الانتماء والهوية الوطنية · الفئة المستهدفة: جميع الطلاب</p></div>}
         {page.variant === "sign" && <div className="space-y-[3cqw]"><p className="rounded bg-muted p-[2cqw] leading-relaxed">نشهد بأن ما ورد في هذا التقرير يعكس الأداء الفعلي وفق الشواهد المرفقة، ويُعتمد ضمن ملف الأداء الوظيفي.</p><div className="mx-auto w-[25%]"><QR seed={9} /></div></div>}
         <div className="grid grid-cols-2 gap-[4cqw] pt-[2cqw] text-center">{["المعلم/ة","قائد/ة المدرسة"].map((t) => <div key={t}><div>{t}</div><div className="mx-auto mt-[3cqw] w-3/4 border-t border-dashed border-muted-foreground pt-[1cqw] font-display text-secondary">التوقيع</div></div>)}</div>
       </div>
@@ -104,6 +113,7 @@ export function Samples() {
         </button>
         <div className="flex flex-col">
           <h3 className="font-display text-2xl text-primary">{s.title}</h3>
+          <div className="mt-2 flex flex-wrap gap-2 text-xs">{["تنسيق 1447هـ / 1448هـ","مطابق للأداء الوظيفي","باركود شواهد"].map((b) => <span key={b} className="rounded-full border border-gold bg-gold/10 px-2 py-0.5">✓ {b}</span>)}</div>
           <p className="mt-1 text-muted-foreground">{s.desc}</p>
           {s.photo && <button onClick={() => setOpen({ s, i: 0 })} className="mt-4 overflow-hidden rounded-2xl ring-1 ring-border" aria-label="تكبير صورة المنتج"><img src={s.photo} alt={s.title} loading="lazy" className="aspect-square w-full object-cover transition hover:scale-105" /></button>}
           <div className="mt-auto space-y-2 pt-4">
