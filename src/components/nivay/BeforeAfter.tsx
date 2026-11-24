@@ -18,7 +18,7 @@ function After() {
   return (
     <div className="h-full w-full bg-royal p-6 text-primary-foreground">
       <div className="mx-auto h-full max-w-sm rounded-xl bg-card p-4 text-card-foreground shadow-elegant">
-        <div className="flex items-center justify-between border-b pb-2"><span className="font-display text-primary">تقرير قياس الأثر</span><span className="rounded bg-gold-grad px-2 text-xs">معتمد</span></div>
+        <div className="flex items-center justify-between border-b pb-2"><span className="font-display text-primary">تقرير قياس الأثر</span><span className="rounded bg-gold-grad px-2 text-xs">جاهز للإشراف</span></div>
         <div className="mt-2 text-[11px] text-muted-foreground">مدرسة ... • الفصل الدراسي الأول</div>
         <div className="mt-3 flex h-20 items-end gap-2">{[40, 55, 62, 78, 88].map((h, i) => <div key={i} className="flex-1 rounded-t bg-secondary" style={{ height: `${h}%`, opacity: 0.5 + i * 0.12 }} />)}</div>
         <div className="mt-3 flex items-center justify-between"><div className="space-y-1"><div className="h-1.5 w-28 bg-muted" /><div className="h-1.5 w-20 bg-muted" /></div><QrCode className="size-10 text-primary" /></div>

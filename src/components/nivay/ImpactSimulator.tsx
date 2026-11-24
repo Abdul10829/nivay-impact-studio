@@ -15,7 +15,7 @@ export function ImpactSimulator() {
   const [post, setPost] = useState(82);
   const [n, setN] = useState(30);
   const r = computeImpact(pre, post);
-  const msg = `السلام عليكم نيفاي 🌿\nأرغب بتجهيز تقرير قياس أثر رسمي (PDF معتمد باسم المدرسة + باركود شواهد) بـ ${IMPACT_REPORT_PRICE} ر.س\n\n• عدد الطلاب: ${n}\n• متوسط القبلي: ${pre}\n• متوسط البعدي: ${post}\n• نسبة التحسن: ${r.gainPct.toFixed(1)}٪\n• مستوى الأثر: ${r.level}\n\nكود الخصم: ${TIKTOK_CODE}`;
+  const msg = `السلام عليكم نيفاي 🌿\nأرغب بتجهيز تقرير قياس أثر رسمي (PDF احترافي باسم المدرسة + باركود شواهد) بـ ${IMPACT_REPORT_PRICE} ر.س\n\n• عدد الطلاب: ${n}\n• متوسط القبلي: ${pre}\n• متوسط البعدي: ${post}\n• نسبة التحسن: ${r.gainPct.toFixed(1)}٪\n• مستوى الأثر: ${r.level}\n\nكود الخصم: ${TIKTOK_CODE}`;
   return (
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       <div className="grid gap-8 md:grid-cols-2">
@@ -45,7 +45,7 @@ export function ImpactSimulator() {
         </div>
       </div>
       <a href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad px-5 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">
-        جهّز تقرير هذا الأثر رسميًا بملف PDF معتمد باسم مدرستك وبباركود شواهد بـ {IMPACT_REPORT_PRICE} ر.س فقط ←
+        جهّز تقرير هذا الأثر رسميًا بملف PDF احترافي باسم مدرستك وبباركود شواهد بـ {IMPACT_REPORT_PRICE} ر.س فقط ←
       </a>
     </div>
   );

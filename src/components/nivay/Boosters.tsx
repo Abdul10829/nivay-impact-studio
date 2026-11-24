@@ -4,9 +4,9 @@ import { waLink, TIKTOK_CODE } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
 
 const PROOF = [
-  ["أ. فهد", "الرياض", "طلب تقرير قياس أثر", 12], ["أ. منيرة", "جدة", "استلمت ملف إنجاز معتمد", 25],
-  ["أ. سلطان", "الدمام", "طلب شواهد الأداء بالباركود", 7], ["أ. ريم", "القصيم", "طلبت تقرير مبادرة نوعية", 18],
-  ["أ. خالد", "أبها", "استلم تحليل نافس والخطة العلاجية", 33], ["أ. أمل", "مكة", "طلبت توثيق يوم التأسيس", 4],
+  ["طلب تقرير قياس أثر من معلم في الرياض", 12], ["طلب ملف إنجاز من معلمة في جدة", 25],
+  ["طلب شواهد الأداء بالباركود من معلم في الدمام", 7], ["طلب تقرير مبادرة نوعية من معلمة في القصيم", 18],
+  ["طلب خطة علاجية للفاقد التعليمي من معلم في أبها", 33], ["طلب توثيق يوم التأسيس من معلمة في مكة", 4],
 ] as const;
 
 export function ProofToast() {
@@ -19,11 +19,11 @@ export function ProofToast() {
     return () => { clearTimeout(first); clearInterval(id); };
   }, [off]);
   if (i < 0 || off) return null;
-  const [n, c, a, m] = PROOF[i]!;
+  const [a, m] = PROOF[i]!;
   return (
     <div key={i} className="fixed right-3 top-3 z-50 flex max-w-[18rem] animate-in fade-in slide-in-from-top-4 items-center gap-2 rounded-2xl border bg-card/95 p-3 text-xs shadow-elegant backdrop-blur">
       <BadgeCheck className="size-6 shrink-0 text-secondary" />
-      <p><b>{n}</b> ({c}) {a} <span className="text-muted-foreground">· منذ {m} دقيقة</span></p>
+      <p>{a} <span className="text-muted-foreground">· منذ {m} دقيقة</span></p>
       <button aria-label="إخفاء" onClick={() => setOff(true)} className="text-muted-foreground"><X className="size-3" /></button>
     </div>
   );
@@ -77,7 +77,7 @@ export function Guarantees() {
   const items = [
     [ShieldCheck, "تعديل مجاني مفتوح", "نعدّل بلا حدود حتى يرضى المشرف/المشرفة"],
     [Clock, "تسليم خلال 24 ساعة", "ملفك جاهز قبل ما تحتاجه"],
-    [BadgeCheck, "مطابقة 100٪", "لتعاميم وزارة التعليم ومعايير الأداء الوظيفي"],
+    [BadgeCheck, "مطابقة لأحدث المعايير", "مطابقة لأحدث معايير الأداء الوظيفي وشواهد الإشراف المدرسي"],
   ] as const;
   return (
     <div className="grid gap-3 sm:grid-cols-3">
@@ -95,7 +95,7 @@ export function StickyBar() {
   const { g } = useGender();
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border">
-      <a href="#builder" className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground">{t(g, "اطلب", "اطلبي")} ملفك المعتمد بخصم 20٪</a>
+      <a href="#builder" className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground">{t(g, "اطلب", "اطلبي")} ملفك الاحترافي بخصم 20٪</a>
       <a aria-label="واتساب" href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋 كود ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"><MessageCircle className="size-5" /></a>
     </div>
   );

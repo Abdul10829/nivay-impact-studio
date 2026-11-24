@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "نيفاي NIVAY | قياس أثر وملف إنجاز وشواهد بباركود للمعلمين" },
-      { name: "description", content: "احسب أثرك مجانًا، افحص اكتمال ملف إنجازك، واطلب تقريرك المعتمد بهوية مدرستك خلال 24 ساعة. خصم TIKTOK20." },
+      { name: "description", content: "احسب أثرك مجانًا، افحص اكتمال ملف إنجازك، واطلب تقريرك الاحترافي بهوية مدرستك خلال 24 ساعة. خصم TIKTOK20." },
       { property: "og:title", content: "نيفاي — شواهدك وملفك وأثرك.. بضغطة زر" },
       { property: "og:description", content: "أعلى جودة تسليم في المملكة لتقارير المعلمين وملفات الإنجاز." },
       { property: "og:type", content: "website" },
@@ -24,15 +24,15 @@ export const Route = createFileRoute("/")({
 });
 
 const PRODUCTS = [
-  { name: "تقرير قياس الأثر المعتمد", price: 29, tag: "الأكثر طلبًا" },
+  { name: "تقرير قياس الأثر الاحترافي", price: 29, tag: "الأكثر طلبًا" },
   { name: "ملف الإنجاز الشامل", price: 79, tag: "توفير" },
   { name: "تقرير درس تطبيقي", price: 25 },
   { name: "شواهد الأداء الوظيفي بباركود", price: 49 },
 ];
 const REVIEWS = [
-  { n: "أ. نورة", t: "استلمت الملف قبل الموعد وبتصميم يفتح النفس، المديرة سألتني مين سواه!" },
-  { n: "أ. عبدالله", t: "الباركودات وفّرت علي شرح كل شاهد في الزيارة الصفية. تعامل راقٍ وسريع." },
-  { n: "أ. هيفاء", t: "تقرير قياس الأثر كان دقيق ومرتب، يستاهل كل ريال." },
+  { n: "معلمة لغة عربية - الرياض", t: "استلمت الملف قبل الموعد وبتصميم يفتح النفس، المديرة سألتني مين سواه!" },
+  { n: "معلم رياضيات - جدة", t: "الباركودات وفّرت علي شرح كل شاهد في الزيارة الصفية. تعامل راقٍ وسريع." },
+  { n: "معلمة صفوف أولية - الشرقية", t: "تقرير قياس الأثر كان دقيق ومرتب، يستاهل كل ريال." },
 ];
 
 function Section({ id, kicker, title, sub, children }: { id: string; kicker: string; title: string; sub: string; children: React.ReactNode }) {
@@ -67,7 +67,7 @@ function Index() {
             <p className="mx-auto mt-4 max-w-lg opacity-85">ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك — بأعلى جودة تسليم في المملكة.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="#impact" className="rounded-2xl bg-gold-grad px-6 py-4 font-bold text-accent-foreground shadow-elegant">احسب أثرك مجانًا الآن</a>
-              <a href="#samples" className="rounded-2xl border-2 border-gold px-6 py-4 font-bold text-gold">شاهد نماذج التقارير المعتمدة ↓</a>
+              <a href="#samples" className="rounded-2xl border-2 border-gold px-6 py-4 font-bold text-gold">شاهد نماذج التقارير الجاهزة ↓</a>
             </div>
             <Countdown />
             <div className="mt-8 flex justify-center gap-6 text-xs opacity-80">
@@ -111,7 +111,7 @@ function Index() {
             <figure key={r.n} className="rounded-2xl bg-muted p-4">
               <div className="flex text-gold">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}</div>
               <blockquote className="mt-2 text-sm">«{r.t}»</blockquote>
-              <figcaption className="mt-2 text-xs text-muted-foreground">{r.n} — عميلة سلة</figcaption>
+              <figcaption className="mt-2 text-xs text-muted-foreground">{r.n} · عميل/ة سلة</figcaption>
             </figure>
           ))}
         </div>
