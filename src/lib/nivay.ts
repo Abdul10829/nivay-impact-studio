@@ -30,6 +30,10 @@ type Ttq = { track?: (e: string, p?: Record<string, unknown>) => void };
 export function ttqTrack(event: string, props?: Record<string, unknown>) {
   try {
     if (typeof window === "undefined") return;
-    (window as unknown as { ttq?: Ttq }).ttq?.track?.(event, { currency: "SAR", ...props });
+    const { value, ...rest } = props ?? {};
+    // TikTok warns when an event carries currency without a usable value.
+    const parsed = value == null ? Number.NaN : Number(value);
+    const safeValue = Number.isFinite(parsed) && parsed >= 0 ? parsed : IMPACT_REPORT_PRICE;
+    (window as unknown as { ttq?: Ttq }).ttq?.track?.(event, { currency: "SAR", ...rest, value: safeValue });
   } catch { /* never break the page */ }
 }

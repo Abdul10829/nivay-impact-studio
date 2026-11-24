@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Every TikTok Pixel event must reach `ttq.track` with a numeric `value` next to `currency`; `ttqTrack` in `src/lib/nivay.ts` fills a default when a caller omits one. Why: the pixel warns and drops value data on events whose currency has a missing or empty value.

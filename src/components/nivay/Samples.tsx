@@ -78,7 +78,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
   const pages: Page[] = s.photo ? [{ kind: "photo", src: s.photo }, ...s.pages] : s.pages;
   const [i, setI] = useState(start);
   const [z, setZ] = useState(1);
-  useEffect(() => { ttqTrack("ViewContent", { content_id: s.id, content_name: s.title, sample_name: s.title, content_type: "product" }); }, [s.id, s.title]);
+  useEffect(() => { ttqTrack("ViewContent", { content_id: s.id, content_name: s.title, sample_name: s.title, content_type: "product", value: IMPACT_REPORT_PRICE }); }, [s.id, s.title]);
   const go = (d: number) => { setZ(1); setI((p) => (p + d + pages.length) % pages.length); };
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowLeft") go(1); if (e.key === "ArrowRight") go(-1); };
