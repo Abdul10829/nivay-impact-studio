@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
+import adminImg from "@/assets/admin-performance-file.jpg.asset.json";
 import { waLink, TIKTOK_CODE, IMPACT_REPORT_PRICE, ttqTrack } from "@/lib/nivay";
 
-type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" };
+type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" | "admin" };
 type Sample = { id: string; tab: string; title: string; desc: string; photo?: string; pages: Page[] };
 
 const S = "https://cdn.salla.sa/pQAXdX/";
@@ -34,6 +35,9 @@ export const SAMPLES: Sample[] = [
     pages: [{ kind: "a4", title: "خطة النمو المهني", variant: "pd" }, { kind: "a4", title: "الجدول الزمني للتطوير", variant: "timeline" }] },
   { id: "plc", tab: "مجتمع التعلم المهني", title: "تقرير مجتمع التعلم المهني وتبادل الزيارات", desc: "محضر اللقاء، الزيارات التبادلية، التوصيات والأثر",
     pages: [{ kind: "a4", title: "محضر مجتمع التعلم المهني", variant: "plc" }, { kind: "a4", title: "بطاقة الزيارة التبادلية", variant: "observe" }, { kind: "a4", title: "الشواهد والتوقيع", variant: "sign" }] },
+  { id: "admin", tab: "ملف الأداء للإداريات", title: "ملف الأداء الوظيفي الإلكتروني للإداريات", desc: "مرتب حسب أهدافك وعناصر تقييمك، كل عنصر بزر يفتح مجلد شواهده، وتضيفين شواهد جديدة بنفسك في أي وقت",
+    photo: adminImg.url,
+    pages: [{ kind: "a4", title: "الأهداف وعناصر التقييم", variant: "admin" }, { kind: "a4", title: "مصفوفة الشواهد", variant: "matrix" }, { kind: "a4", title: "باركودات مجلدات الشواهد", variant: "qr" }] },
 ];
 
 function Rows({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
@@ -81,6 +85,7 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
         {page.variant === "parents" && <Rows head={["التاريخ","ولي الأمر","الوسيلة","الموضوع","النتيجة"]} rows={[["3/2","طالب 1","اتصال","تأخر الواجبات","تحسّن"],["7/2","طالب 2","رسالة","تفوق دراسي","شكر"],["12/2","طالب 3","لقاء","ضعف القراءة","خطة دعم"],["18/2","طالب 4","مدرستي","الغياب","انتظام"],["25/2","طالب 5","رسالة","سلوك إيجابي","تعزيز"]]} />}
         {page.variant === "pd" && <><Rows head={["الدورة / البرنامج","الجهة","الساعات","الأثر"]} rows={[["استراتيجيات التعلم النشط","منصة تدريبية","12","تنويع التدريس"],["التقويم البنائي","مركز التدريب","8","بطاقات خروج"],["التقنية في التعليم","منصة رقمية","10","دروس تفاعلية"],["الفروق الفردية","مجتمع التعلم","6","تعليم متمايز"]]} /><div className="rounded bg-muted p-[1.5cqw] text-center">إجمالي الساعات: <b className="text-secondary">36 ساعة</b> · الاحتياج القادم: التعلم القائم على المشاريع</div></>}
         {page.variant === "plc" && <div className="space-y-[1.5cqw]">{[["موضوع اللقاء","رفع مستوى الفهم القرائي"],["الحضور","8 معلمين/معلمات"],["الممارسة المتبادلة","استراتيجية الرؤوس المرقمة"],["التوصيات","تعميم بطاقات الخروج على جميع الفصول"],["الأثر","تحسن 18٪ في نتائج الفهم القرائي"]].map(([a,b]) => <div key={a} className="rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><b className="text-primary">{a}: </b>{b}</div>)}</div>}
+        {page.variant === "admin" && <div className="space-y-[1.3cqw]">{[["الهدف 1","تنظيم السجلات والملفات الإدارية",30],["الهدف 2","متابعة الحضور والغياب يوميًا",25],["الهدف 3","التواصل مع أولياء الأمور",20],["الهدف 4","دعم الأنشطة والبرامج المدرسية",15],["الهدف 5","التطوير المهني الذاتي",10]].map(([a,b,w]) => <div key={a as string} className="flex items-center justify-between rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><span><b className="text-primary">{a}: </b>{b} <span className="opacity-60">(الوزن {w}٪)</span></span><span className="rounded bg-primary px-[1.2cqw] py-[0.4cqw] text-primary-foreground">📁 الشواهد</span></div>)}</div>}
         {page.variant === "sign" && <div className="space-y-[3cqw]"><p className="rounded bg-muted p-[2cqw] leading-relaxed">نشهد بأن ما ورد في هذا التقرير يعكس الأداء الفعلي وفق الشواهد المرفقة، ويُرفق ضمن ملف الأداء الوظيفي.</p><div className="mx-auto w-[25%]"><QR seed={9} /></div></div>}
         <div className="grid grid-cols-2 gap-[4cqw] pt-[2cqw] text-center">{["المعلم/ة","قائد/ة المدرسة"].map((t) => <div key={t}><div>{t}</div><div className="mx-auto mt-[3cqw] w-3/4 border-t border-dashed border-muted-foreground pt-[1cqw] font-display text-secondary">التوقيع</div></div>)}</div>
       </div>
