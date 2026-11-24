@@ -3,6 +3,7 @@ import { Star, Gift, MessageCircle, ShieldCheck, Clock, Sparkles } from "lucide-
 import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
 import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
+import { Samples } from "@/components/nivay/Samples";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
 import { waLink, discounted, TIKTOK_CODE } from "@/lib/nivay";
 
@@ -61,7 +62,7 @@ function Index() {
             <p className="mx-auto mt-4 max-w-lg opacity-85">ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك — بأعلى جودة تسليم في المملكة.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="#impact" className="rounded-2xl bg-gold-grad px-6 py-4 font-bold text-accent-foreground shadow-elegant">احسب أثرك مجانًا الآن</a>
-              <a href="#builder" className="rounded-2xl border border-primary-foreground/30 px-6 py-4">اطلب ملفك مباشرة</a>
+              <a href="#samples" className="rounded-2xl border-2 border-gold px-6 py-4 font-bold text-gold">شاهد نماذج التقارير المعتمدة ↓</a>
             </div>
             <div className="mt-8 flex justify-center gap-6 text-xs opacity-80">
               <span className="flex items-center gap-1"><Clock className="size-4" /> تسليم 24 ساعة</span>
@@ -72,6 +73,9 @@ function Index() {
         </div>
       </header>
 
+      <Section id="samples" kicker="نماذج حقيقية" title="تصفّح نماذج أعمالنا الحقيقية قبل أن تدفع ريالاً واحداً" sub="هكذا سيبدو تقريرك وملفك أمام المشرف/المشرفة.">
+        <Samples />
+      </Section>
       <Section id="impact" kicker="أداة مجانية" title="محاكي قياس الأثر الفوري" sub="ضع درجات طلابك وشاهد أثرك يتحول لأرقام ورسم بياني خلال ثوانٍ.">
         <ImpactSimulator />
       </Section>
