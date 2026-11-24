@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide
 import adminImg from "@/assets/admin-performance-file.jpg.asset.json";
 import { waLink, TIKTOK_CODE, IMPACT_REPORT_PRICE, ttqTrack } from "@/lib/nivay";
 
-type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" | "admin" };
+type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" | "admin" | "survey" | "surveybar" | "newsletter" | "certificate" };
 type Sample = { id: string; tab: string; title: string; desc: string; photo?: string; pages: Page[] };
 
 const S = "https://cdn.salla.sa/pQAXdX/";
@@ -38,6 +38,12 @@ export const SAMPLES: Sample[] = [
   { id: "admin", tab: "ملف الأداء للإداريات", title: "ملف الأداء الوظيفي الإلكتروني للإداريات", desc: "مرتب حسب أهدافك وعناصر تقييمك، كل عنصر بزر يفتح مجلد شواهده، وتضيفين شواهد جديدة بنفسك في أي وقت",
     photo: adminImg.url,
     pages: [{ kind: "a4", title: "الأهداف وعناصر التقييم", variant: "admin" }, { kind: "a4", title: "مصفوفة الشواهد", variant: "matrix" }, { kind: "a4", title: "باركودات مجلدات الشواهد", variant: "qr" }] },
+  { id: "survey", tab: "استبانة رضا", title: "استبانة رضا أولياء الأمور وتحليل نتائجها", desc: "أسئلة بمقياس خماسي، نسب الرضا لكل بند، رسم بياني وتوصيات للتحسين",
+    pages: [{ kind: "a4", title: "استبانة رضا أولياء الأمور", variant: "survey" }, { kind: "a4", title: "تحليل نتائج الاستبانة", variant: "surveybar" }, { kind: "a4", title: "الشواهد والتوقيع", variant: "sign" }] },
+  { id: "newsletter", tab: "نشرة تربوية", title: "النشرة التربوية الأسبوعية", desc: "أخبار المدرسة، نصائح تربوية، تكريم المتميزين ومواعيد الأسبوع بتنسيق جذاب",
+    pages: [{ kind: "a4", title: "النشرة التربوية — العدد 12", variant: "newsletter" }] },
+  { id: "certificate", tab: "شهادة شكر وتكريم", title: "شهادات الشكر والتكريم", desc: "شهادات فاخرة بإطار ذهبي باسم الطالب أو المعلم، جاهزة للطباعة والتسليم",
+    pages: [{ kind: "a4", title: "شهادة شكر وتقدير", variant: "certificate" }] },
 ];
 
 function Rows({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
@@ -60,7 +66,7 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
       <div className="relative space-y-[3cqw] p-[5%]">
         <div aria-hidden className="absolute left-[5%] top-[3cqw] grid size-[13cqw] -rotate-12 place-items-center rounded-full border-2 border-double border-secondary text-center text-[0.8em] leading-tight text-secondary opacity-80">نموذج نيفاي<br />تدقيق وضمان<br />الجودة</div>
         <h4 className="text-center font-display text-[1.6em] text-primary">{page.title}</h4>
-        <div className="grid grid-cols-3 gap-[1.5cqw] text-center">{[["المعلم/ة","أ. ......"],["المادة","لغتي"],["الفصل","الرابع/ أ"]].map(([t,v]) => <div key={t} className="rounded bg-muted p-[1cqw]">{t}: <b>{v}</b></div>)}</div>
+        {page.variant !== "certificate" && <div className="grid grid-cols-3 gap-[1.5cqw] text-center">{[["المعلم/ة","أ. ......"],["المادة","لغتي"],["الفصل","الرابع/ أ"]].map(([t,v]) => <div key={t} className="rounded bg-muted p-[1cqw]">{t}: <b>{v}</b></div>)}</div>}
         {page.variant === "chart" && <>
           <div className="grid grid-cols-3 gap-[1.5cqw] text-center">{[["متوسط القبلي","54.5"],["متوسط البعدي","82.8"],["الكسب المعدّل (هيك)","0.62"]].map(([a,b]) => <div key={a} className="rounded border border-gold/60 p-[1cqw]"><div className="opacity-70">{a}</div><b className="text-[1.4em] text-secondary">{b}</b></div>)}</div>
           <div className="flex h-[32cqw] items-end justify-around rounded bg-muted p-[2cqw] pb-0">{[[52,81,"الفهم"],[47,78,"المسائل"],[58,84,"الناقد"],[61,88,"التواصل"]].map(([a,b,l]) => <div key={l as string} className="flex h-full w-[18%] flex-col justify-end"><div className="flex h-full items-end gap-[3%]"><div style={{ height: `${a}%` }} className="flex-1 rounded-t bg-muted-foreground/40" /><div style={{ height: `${b}%` }} className="flex-1 rounded-t bg-secondary" /></div><div className="text-center">{l}</div></div>)}</div>
@@ -86,8 +92,34 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
         {page.variant === "pd" && <><Rows head={["الدورة / البرنامج","الجهة","الساعات","الأثر"]} rows={[["استراتيجيات التعلم النشط","منصة تدريبية","12","تنويع التدريس"],["التقويم البنائي","مركز التدريب","8","بطاقات خروج"],["التقنية في التعليم","منصة رقمية","10","دروس تفاعلية"],["الفروق الفردية","مجتمع التعلم","6","تعليم متمايز"]]} /><div className="rounded bg-muted p-[1.5cqw] text-center">إجمالي الساعات: <b className="text-secondary">36 ساعة</b> · الاحتياج القادم: التعلم القائم على المشاريع</div></>}
         {page.variant === "plc" && <div className="space-y-[1.5cqw]">{[["موضوع اللقاء","رفع مستوى الفهم القرائي"],["الحضور","8 معلمين/معلمات"],["الممارسة المتبادلة","استراتيجية الرؤوس المرقمة"],["التوصيات","تعميم بطاقات الخروج على جميع الفصول"],["الأثر","تحسن 18٪ في نتائج الفهم القرائي"]].map(([a,b]) => <div key={a} className="rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><b className="text-primary">{a}: </b>{b}</div>)}</div>}
         {page.variant === "admin" && <div className="space-y-[1.3cqw]">{[["الهدف 1","تنظيم السجلات والملفات الإدارية",30],["الهدف 2","متابعة الحضور والغياب يوميًا",25],["الهدف 3","التواصل مع أولياء الأمور",20],["الهدف 4","دعم الأنشطة والبرامج المدرسية",15],["الهدف 5","التطوير المهني الذاتي",10]].map(([a,b,w]) => <div key={a as string} className="flex items-center justify-between rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><span><b className="text-primary">{a}: </b>{b} <span className="opacity-60">(الوزن {w}٪)</span></span><span className="rounded bg-primary px-[1.2cqw] py-[0.4cqw] text-primary-foreground">📁 الشواهد</span></div>)}</div>}
+        {page.variant === "survey" && <div className="space-y-[1.5cqw]">
+          <p className="rounded bg-muted p-[1.5cqw]">الفئة المستهدفة: أولياء أمور الطلاب · عدد المشاركين: <b className="text-secondary">186</b> · الوسيلة: رابط إلكتروني بباركود</p>
+          {["رضاك عن مستوى التحصيل الدراسي لابنك","وضوح التواصل بين المدرسة والأسرة","اهتمام المعلمين بالفروق الفردية","الأنشطة والبرامج المقدمة للطلاب","تعامل الإدارة مع الملاحظات والمقترحات"].map((q, i) => <div key={q} className="rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><div className="flex justify-between"><b>س{i + 1}. {q}</b></div><div className="mt-[1cqw] flex justify-between text-center">{["غير راضٍ","قليلاً","محايد","راضٍ","راضٍ جدًا"].map((o, j) => <span key={o} className={`rounded border px-[1cqw] py-[0.4cqw] ${j >= 3 ? "border-gold bg-gold/10" : ""}`}>{o}</span>)}</div></div>)}
+        </div>}
+        {page.variant === "surveybar" && <div className="space-y-[2cqw]">
+          {[["مستوى التحصيل الدراسي",88],["التواصل مع الأسرة",92],["الفروق الفردية",81],["الأنشطة والبرامج",76],["التعامل مع الملاحظات",90]].map(([l,v]) => <div key={l as string}><div className="flex justify-between"><span>{l}</span><b className="text-secondary">{v}٪</b></div><div className="mt-[0.6cqw] h-[2cqw] rounded bg-muted"><div className="h-full rounded bg-secondary" style={{ width: `${v}%` }} /></div></div>)}
+          <div className="grid grid-cols-2 gap-[1.5cqw] text-center">{[["متوسط الرضا العام","85.4٪"],["أعلى بند","التواصل 92٪"],["أدنى بند","الأنشطة 76٪"],["التوصية","تعزيز الأنشطة"]].map(([a,b]) => <div key={a} className="rounded border border-gold/60 p-[1cqw]"><div className="opacity-70">{a}</div><b className="text-secondary">{b}</b></div>)}</div>
+        </div>}
+        {page.variant === "newsletter" && <div className="space-y-[2cqw]">
+          <div className="rounded-lg bg-royal p-[2cqw] text-center text-primary-foreground"><b className="font-display text-[1.3em] text-gold">نشرة مدرستنا الأسبوعية</b><div className="opacity-80">العدد 12 · الأسبوع الثالث من الفصل الثاني</div></div>
+          <div className="grid grid-cols-2 gap-[1.5cqw]">
+            <div className="rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><b className="text-primary">📰 أخبار المدرسة</b><p>انطلاق مسابقة القراءة المدرسية بمشاركة 140 طالبًا، وتفعيل حصص النشاط يوم الأربعاء.</p></div>
+            <div className="rounded border-r-4 border-gold bg-muted p-[1.3cqw]"><b className="text-primary">💡 نصيحة تربوية</b><p>عشر دقائق من القراءة اليومية مع ابنك ترفع تحصيله القرائي بشكل ملموس.</p></div>
+            <div className="rounded border-r-4 border-gold bg-muted p-[1.3cqw]"><b className="text-primary">🏆 تكريم المتميزين</b><p>تكريم 12 طالبًا متفوقًا و3 فصول مثالية في الانضباط لهذا الأسبوع.</p></div>
+            <div className="rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><b className="text-primary">📅 مواعيد الأسبوع</b><p>الاختبارات القصيرة تبدأ الأحد، ولقاء أولياء الأمور يوم الثلاثاء.</p></div>
+          </div>
+          <p className="rounded bg-muted p-[1.5cqw] text-center">إعداد: النشاط الطلابي · تصميم وإخراج: <b className="text-secondary">نيفاي NIVAY</b></p>
+        </div>}
+        {page.variant === "certificate" && <div className="flex h-full flex-col items-center justify-center rounded-lg border-4 border-double border-gold p-[4cqw] text-center">
+          <div className="font-display text-[1.5em] text-primary">شهادة شكر وتقدير</div>
+          <div className="my-[2cqw] h-[0.5cqw] w-1/2 bg-gold-grad" />
+          <p className="leading-relaxed">تتقدم إدارة المدرسة بخالص الشكر والتقدير إلى</p>
+          <div className="my-[2cqw] font-display text-[1.8em] text-secondary">الطالب / ........................</div>
+          <p className="leading-relaxed">وذلك لتميزه الدراسي وانضباطه السلوكي خلال الفصل الدراسي الثاني، متمنين له دوام التوفيق والنجاح.</p>
+          <div className="mt-[3cqw] grid w-full grid-cols-2 gap-[4cqw]">{["وكيل الشؤون التعليمية","قائد المدرسة"].map((t) => <div key={t}><div>{t}</div><div className="mx-auto mt-[2.5cqw] w-3/4 border-t border-dashed border-muted-foreground pt-[0.8cqw] font-display text-secondary">التوقيع</div></div>)}</div>
+        </div>}
         {page.variant === "sign" && <div className="space-y-[3cqw]"><p className="rounded bg-muted p-[2cqw] leading-relaxed">نشهد بأن ما ورد في هذا التقرير يعكس الأداء الفعلي وفق الشواهد المرفقة، ويُرفق ضمن ملف الأداء الوظيفي.</p><div className="mx-auto w-[25%]"><QR seed={9} /></div></div>}
-        <div className="grid grid-cols-2 gap-[4cqw] pt-[2cqw] text-center">{["المعلم/ة","قائد/ة المدرسة"].map((t) => <div key={t}><div>{t}</div><div className="mx-auto mt-[3cqw] w-3/4 border-t border-dashed border-muted-foreground pt-[1cqw] font-display text-secondary">التوقيع</div></div>)}</div>
+        {page.variant !== "certificate" && <div className="grid grid-cols-2 gap-[4cqw] pt-[2cqw] text-center">{["المعلم/ة","قائد/ة المدرسة"].map((t) => <div key={t}><div>{t}</div><div className="mx-auto mt-[3cqw] w-3/4 border-t border-dashed border-muted-foreground pt-[1cqw] font-display text-secondary">التوقيع</div></div>)}</div>}
       </div>
     </div>
   );
