@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import { waLink, TIKTOK_CODE, IMPACT_REPORT_PRICE, ttqTrack } from "@/lib/nivay";
 
-type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" };
+type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" };
 type Sample = { id: string; tab: string; title: string; desc: string; photo?: string; pages: Page[] };
 
 const S = "https://cdn.salla.sa/pQAXdX/";
@@ -26,7 +26,19 @@ export const SAMPLES: Sample[] = [
     pages: [{ kind: "a4", title: "سجل متابعة الطلاب", variant: "track" }, { kind: "a4", title: "الجدول الزمني للخطة", variant: "timeline" }, { kind: "a4", title: "الإجراءات العلاجية", variant: "remedial" }] },
   { id: "initiative", tab: "مبادرة نوعية وشراكة مجتمعية", title: "تقرير مبادرة نوعية وشراكة مجتمعية", desc: "مبررات المبادرة، خطة التنفيذ، مؤشرات الأثر والشواهد",
     pages: [{ kind: "a4", title: "مبررات المبادرة وأهدافها", variant: "rationale" }, { kind: "a4", title: "خطة التنفيذ", variant: "timeline" }, { kind: "a4", title: "مؤشرات أثر المبادرة", variant: "chart" }] },
+  { id: "radio", tab: "إذاعة ويوم التأسيس", title: "توثيق الإذاعة المدرسية ويوم التأسيس", desc: "فقرات الإذاعة، صور الشواهد، الأثر على الطلاب وتوقيع القائد",
+    pages: [{ kind: "a4", title: "تقرير الإذاعة المدرسية", variant: "radio" }, { kind: "a4", title: "شواهد يوم التأسيس", variant: "event" }, { kind: "a4", title: "الشواهد والتوقيع", variant: "sign" }] },
+  { id: "parents", tab: "تواصل أولياء الأمور", title: "سجل التواصل مع أولياء الأمور", desc: "سجل منظم للتواصل، نوع التواصل، النتيجة وباركود الشواهد",
+    pages: [{ kind: "a4", title: "سجل التواصل مع أولياء الأمور", variant: "parents" }, { kind: "a4", title: "باركودات الشواهد", variant: "qr" }] },
+  { id: "pd", tab: "خطة النمو المهني", title: "خطة النمو المهني والدورات", desc: "الاحتياجات التدريبية، الدورات المنجزة والساعات وأثرها على الأداء",
+    pages: [{ kind: "a4", title: "خطة النمو المهني", variant: "pd" }, { kind: "a4", title: "الجدول الزمني للتطوير", variant: "timeline" }] },
+  { id: "plc", tab: "مجتمع التعلم المهني", title: "تقرير مجتمع التعلم المهني وتبادل الزيارات", desc: "محضر اللقاء، الزيارات التبادلية، التوصيات والأثر",
+    pages: [{ kind: "a4", title: "محضر مجتمع التعلم المهني", variant: "plc" }, { kind: "a4", title: "بطاقة الزيارة التبادلية", variant: "observe" }, { kind: "a4", title: "الشواهد والتوقيع", variant: "sign" }] },
 ];
+
+function Rows({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
+  return <table className="w-full border-collapse text-center"><thead><tr className="bg-primary text-primary-foreground">{head.map((h) => <th key={h} className="border border-border p-[0.8cqw]">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i} className="odd:bg-muted">{r.map((c, j) => <td key={j} className="border border-border p-[0.8cqw]">{c}</td>)}</tr>)}</tbody></table>;
+}
 
 function QR({ seed = 1 }: { seed?: number }) {
   const cells = Array.from({ length: 81 }, (_, i) => ((i * 7 + seed * 13) % 5 < 2) || [0,1,2,9,11,18,19,20,6,7,8,15,17,24,25,26,54,55,56,63,65,72,73,74].includes(i));
@@ -65,6 +77,10 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
         {page.variant === "levels" && <><div className="flex h-[6cqw] overflow-hidden rounded">{[["متقدم",22,"bg-secondary"],["متمكن",38,"bg-primary"],["منتظم",25,"bg-gold"],["يحتاج دعم",15,"bg-destructive/70"]].map(([l,w,c]) => <div key={l as string} style={{ width: `${w}%` }} className={`${c} grid place-items-center text-primary-foreground`}>{w}٪</div>)}</div><table className="w-full border-collapse text-center"><thead><tr className="bg-primary text-primary-foreground">{["المستوى","عدد الطلاب","الإجراء"].map((h) => <th key={h} className="border border-border p-[0.8cqw]">{h}</th>)}</tr></thead><tbody>{[["متقدم","6","إثراء"],["متمكن","11","تعزيز"],["منتظم","7","دعم"],["يحتاج دعم","4","علاج مكثف"]].map((r, i) => <tr key={i} className="odd:bg-muted">{r.map((c, j) => <td key={j} className="border border-border p-[0.8cqw]">{c}</td>)}</tr>)}</tbody></table></>}
         {page.variant === "timeline" && <div className="space-y-[1.5cqw]">{[["الأسبوع 1","التشخيص والاختبار القبلي",100],["الأسبوع 2–3","تنفيذ الإجراءات والأنشطة",75],["الأسبوع 4","المتابعة والتغذية الراجعة",50],["الأسبوع 5","الاختبار البعدي وقياس الأثر",25]].map(([w,t,v]) => <div key={w as string} className="rounded bg-muted p-[1.3cqw]"><div className="flex justify-between"><b className="text-primary">{w}</b><span>{t}</span></div><div className="mt-[0.8cqw] h-[1.2cqw] rounded bg-card"><div className="h-full rounded bg-secondary" style={{ width: `${v}%` }} /></div></div>)}</div>}
         {page.variant === "rationale" && <div className="space-y-[1.5cqw]">{[["المبررات","ضعف القراءة لدى 31٪ من طلاب الصفوف الأولية"],["الهدف","رفع مستوى القراءة الجهرية بنسبة 40٪ خلال فصل"],["الشريك المجتمعي","مكتبة الحي وجمعية أولياء الأمور"],["المستفيدون","120 طالبًا و45 ولي أمر"],["مؤشر الأثر","تحسن 38٪ في اختبار الطلاقة القرائية"]].map(([a,b]) => <div key={a} className="rounded border-r-4 border-gold bg-muted p-[1.3cqw]"><b className="text-primary">{a}: </b>{b}</div>)}</div>}
+        {page.variant === "radio" && <><Rows head={["الفقرة","المقدِّم","المدة"]} rows={[["القرآن الكريم","طالب الصف الخامس","3 د"],["الحديث الشريف","طالب الصف الرابع","2 د"],["كلمة يوم التأسيس","طالب الصف السادس","3 د"],["هل تعلم؟","طالب الصف الرابع","2 د"],["قصيدة وطنية","طالب الصف السادس","3 د"]]} /><div className="grid grid-cols-3 gap-[1.5cqw] text-center">{[["المشاركون","15 طالبًا"],["الحضور","320"],["رضا الطلاب","94٪"]].map(([a,b]) => <div key={a} className="rounded border border-gold/60 p-[1cqw]"><div className="opacity-70">{a}</div><b className="text-secondary">{b}</b></div>)}</div></>}
+        {page.variant === "parents" && <Rows head={["التاريخ","ولي الأمر","الوسيلة","الموضوع","النتيجة"]} rows={[["3/2","طالب 1","اتصال","تأخر الواجبات","تحسّن"],["7/2","طالب 2","رسالة","تفوق دراسي","شكر"],["12/2","طالب 3","لقاء","ضعف القراءة","خطة دعم"],["18/2","طالب 4","مدرستي","الغياب","انتظام"],["25/2","طالب 5","رسالة","سلوك إيجابي","تعزيز"]]} />}
+        {page.variant === "pd" && <><Rows head={["الدورة / البرنامج","الجهة","الساعات","الأثر"]} rows={[["استراتيجيات التعلم النشط","منصة تدريبية","12","تنويع التدريس"],["التقويم البنائي","مركز التدريب","8","بطاقات خروج"],["التقنية في التعليم","منصة رقمية","10","دروس تفاعلية"],["الفروق الفردية","مجتمع التعلم","6","تعليم متمايز"]]} /><div className="rounded bg-muted p-[1.5cqw] text-center">إجمالي الساعات: <b className="text-secondary">36 ساعة</b> · الاحتياج القادم: التعلم القائم على المشاريع</div></>}
+        {page.variant === "plc" && <div className="space-y-[1.5cqw]">{[["موضوع اللقاء","رفع مستوى الفهم القرائي"],["الحضور","8 معلمين/معلمات"],["الممارسة المتبادلة","استراتيجية الرؤوس المرقمة"],["التوصيات","تعميم بطاقات الخروج على جميع الفصول"],["الأثر","تحسن 18٪ في نتائج الفهم القرائي"]].map(([a,b]) => <div key={a} className="rounded border-r-4 border-secondary bg-muted p-[1.3cqw]"><b className="text-primary">{a}: </b>{b}</div>)}</div>}
         {page.variant === "sign" && <div className="space-y-[3cqw]"><p className="rounded bg-muted p-[2cqw] leading-relaxed">نشهد بأن ما ورد في هذا التقرير يعكس الأداء الفعلي وفق الشواهد المرفقة، ويُرفق ضمن ملف الأداء الوظيفي.</p><div className="mx-auto w-[25%]"><QR seed={9} /></div></div>}
         <div className="grid grid-cols-2 gap-[4cqw] pt-[2cqw] text-center">{["المعلم/ة","قائد/ة المدرسة"].map((t) => <div key={t}><div>{t}</div><div className="mx-auto mt-[3cqw] w-3/4 border-t border-dashed border-muted-foreground pt-[1cqw] font-display text-secondary">التوقيع</div></div>)}</div>
       </div>
@@ -75,7 +91,7 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
 function orderMsg(s: Sample) { return `السلام عليكم نيفاي 🌿\nأبغى نفس نموذج «${s.title}» باسم مدرستي بـ ${IMPACT_REPORT_PRICE} ر.س\nكود الخصم: ${TIKTOK_CODE}`; }
 
 function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: () => void }) {
-  const pages: Page[] = s.photo ? [{ kind: "photo", src: s.photo }, ...s.pages] : s.pages;
+  const pages: Page[] = s.photo ? [...s.pages, { kind: "photo", src: s.photo }] : s.pages;
   const [i, setI] = useState(start);
   const [z, setZ] = useState(1);
   useEffect(() => { ttqTrack("ViewContent", { content_id: s.id, content_name: s.title, sample_name: s.title, content_type: "product", value: IMPACT_REPORT_PRICE }); }, [s.id, s.title]);
@@ -86,6 +102,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", k); };
   });
   const p = pages[i]!;
+  const p2 = (j: number) => (pages[j]!.kind === "photo" ? "صورة المنتج" : `صفحة ${j + 1}`);
   return (
     <div role="dialog" aria-modal aria-label={s.title} className="fixed inset-0 z-[60] flex flex-col bg-navy-deep/95 text-primary-foreground backdrop-blur">
       <div className="flex items-center justify-between p-3">
@@ -98,7 +115,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
           {p.kind === "photo" ? <img src={p.src} alt={s.title} className="w-full rounded-lg shadow-elegant" /> : <A4 page={p} />}
         </div>
       </div>
-      <div className="flex justify-center gap-2 px-3 pt-2">{pages.map((_, j) => <button key={j} onClick={() => { setZ(1); setI(j); }} className={`rounded-full px-3 py-1 text-xs ${j === i ? "bg-gold-grad text-accent-foreground" : "bg-primary-foreground/10"}`}>{s.photo && j === 0 ? "الصورة" : `صفحة ${s.photo ? j : j + 1}`}</button>)}</div>
+      <div className="flex flex-wrap justify-center gap-2 px-3 pt-2">{pages.map((_, j) => <button key={j} onClick={() => { setZ(1); setI(j); }} className={`rounded-full px-3 py-1 text-xs ${j === i ? "bg-gold-grad text-accent-foreground" : "bg-primary-foreground/10"}`}>{p2(j)}</button>)}</div>
       <div className="flex items-center justify-between gap-2 p-3">
         <button aria-label="السابقة" onClick={() => go(-1)} className="rounded-full bg-primary-foreground/10 p-3"><ChevronRight /></button>
         <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="flex-1 rounded-2xl bg-gold-grad py-3 text-center text-sm font-bold text-accent-foreground">اطلب هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
@@ -118,7 +135,7 @@ export function Samples() {
         {SAMPLES.map((x) => <button key={x.id} onClick={() => setTab(x.id)} className={`shrink-0 rounded-full border px-4 py-2 text-sm transition ${tab === x.id ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}>{x.tab}</button>)}
       </div>
       <div className="mt-4 grid gap-6 rounded-3xl border bg-card p-5 shadow-elegant sm:p-8 md:grid-cols-2">
-        <button onClick={() => setOpen({ s, i: s.photo ? 1 : 0 })} className="group relative mx-auto w-full max-w-xs" aria-label="معاينة الصفحة">
+        <button onClick={() => setOpen({ s, i: 0 })} className="group relative mx-auto w-full max-w-xs" aria-label="معاينة الصفحة">
           <div className="absolute inset-0 translate-x-3 translate-y-3 rotate-2 rounded-sm bg-muted ring-1 ring-border" />
           <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-1 rounded-sm bg-card ring-1 ring-border" />
           <div className="relative transition group-hover:-translate-y-1"><A4 page={s.pages[0] as Extract<Page, { kind: "a4" }>} /></div>
@@ -127,8 +144,8 @@ export function Samples() {
           <h3 className="font-display text-2xl text-primary">{s.title}</h3>
           <div className="mt-2 flex flex-wrap gap-2 text-xs">{["تنسيق 1447هـ / 1448هـ","مصمم وفق معايير الأداء الوظيفي ومتطلبات الإشراف المدرسي","باركود شواهد"].map((b) => <span key={b} className="rounded-full border border-gold bg-gold/10 px-2 py-0.5">✓ {b}</span>)}</div>
           <p className="mt-1 text-muted-foreground">{s.desc}</p>
-          {s.photo && <button onClick={() => setOpen({ s, i: 0 })} className="mt-4 overflow-hidden rounded-2xl ring-1 ring-border" aria-label="تكبير صورة المنتج"><img src={s.photo} alt={s.title} loading="lazy" className="aspect-square w-full object-cover transition hover:scale-105" /></button>}
-          <div className="mt-4 grid grid-cols-3 gap-2">{s.pages.map((pg, j) => <button key={j} onClick={() => setOpen({ s, i: s.photo ? j + 1 : j })} className="group text-center text-xs"><div className="pointer-events-none"><A4 page={pg as Extract<Page, { kind: "a4" }>} /></div><span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-primary-foreground"><ZoomIn className="size-3" /> معاينة {j + 1}</span></button>)}</div>
+          {s.photo && <button onClick={() => setOpen({ s, i: s.pages.length })} className="mt-4 overflow-hidden rounded-2xl ring-1 ring-border" aria-label="تكبير صورة المنتج"><img src={s.photo} alt={s.title} loading="lazy" className="aspect-square w-full object-cover transition hover:scale-105" /></button>}
+          <div className="mt-4 grid grid-cols-3 gap-2">{s.pages.map((pg, j) => <button key={j} onClick={() => setOpen({ s, i: j })} className="group text-center text-xs"><div className="pointer-events-none"><A4 page={pg as Extract<Page, { kind: "a4" }>} /></div><span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-primary-foreground"><ZoomIn className="size-3" /> معاينة {j + 1}</span></button>)}</div>
           <div className="mt-auto space-y-2 pt-4">
             <button onClick={() => setOpen({ s, i: 0 })} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary py-3 font-bold text-primary"><Maximize2 className="size-4" /> تكبير ومعاينة النموذج بالكامل</button>
             <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>

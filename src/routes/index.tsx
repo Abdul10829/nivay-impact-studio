@@ -110,6 +110,21 @@ function Index() {
         <SmartBuilder />
       </Section>
 
+      <Section id="requests" kicker="كل ما يطلبه المعلم والمعلمة" title="أي ملف يطلبه منك المشرف.. عندنا" sub="اختر طلبك ويوصلنا على واتساب مباشرة مع كود الخصم.">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {["تقرير قياس أثر التعلم","ملف الإنجاز الشامل","شواهد الأداء الوظيفي الـ 11","تقرير درس تطبيقي","تحليل نتائج نافس","الخطة العلاجية والإثرائية","مبادرة نوعية","شراكة مجتمعية","توثيق الإذاعة المدرسية","يوم التأسيس واليوم الوطني","سجل تواصل أولياء الأمور","خطة النمو المهني","مجتمع التعلم المهني","تبادل الزيارات","سجل متابعة الطلاب","تحليل الاختبارات","شهادات شكر وتكريم","سيرة ذاتية تربوية"].map((r) => (
+            <a key={r} onClick={() => ttqTrack("Contact", { content_name: r, sample_name: r })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى: ${r} باسم مدرستي\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="rounded-2xl border bg-card p-3 text-center text-sm font-bold text-primary shadow-elegant transition hover:border-gold">📄 {r}</a>
+          ))}
+        </div>
+      </Section>
+      <Section id="faq" kicker="أسئلة شائعة" title="قبل ما تطلب.. هذي إجاباتك" sub="كل اللي يدور في بالك، باختصار.">
+        <div className="space-y-2">
+          {[["كم مدة التسليم؟","خلال 24 ساعة غالبًا، والطلبات الكبيرة بحسب حجمها ونبلغك بالموعد مسبقًا."],["هل يكون الملف باسم مدرستي؟","نعم، نضع اسمك واسم مدرستك ومادتك وفصلك وبياناتك كاملة."],["بأي صيغة يوصلني؟","PDF جاهز للطباعة والرفع، ونرسل نسخة قابلة للتعديل عند الطلب."],["هل يمكن التعديل بعد الاستلام؟","نعم، التعديلات مجانية حتى ترضى عن النتيجة."],["كيف أدفع؟","عبر متجر نيفاي في سلة أو بالتنسيق على واتساب، ولا تدفع إلا بعد تأكيد التفاصيل."],["هل النماذج مطابقة لما يطلبه المشرف؟","مصممة وفق معايير ونماذج تقييم الأداء الوظيفي الحديثة ومتطلبات الإشراف المدرسي."]].map(([q,a]) => (
+            <details key={q} className="rounded-2xl border bg-card p-4 shadow-elegant"><summary className="cursor-pointer font-bold text-primary">{q}</summary><p className="mt-2 text-sm text-muted-foreground">{a}</p></details>
+          ))}
+        </div>
+      </Section>
+
       <footer className="py-8 text-center text-sm text-muted-foreground">© نيفاي NIVAY — صُنع بحب للمعلم السعودي</footer>
 
       <StickyBar />
