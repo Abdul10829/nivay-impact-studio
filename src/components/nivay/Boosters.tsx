@@ -1,33 +1,7 @@
 import { useEffect, useState } from "react";
-import { ShieldCheck, Clock, BadgeCheck, MessageCircle, X } from "lucide-react";
+import { ShieldCheck, Clock, BadgeCheck, MessageCircle } from "lucide-react";
 import { waLink, TIKTOK_CODE } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
-
-const PROOF = [
-  ["طلب تقرير قياس أثر من معلم في الرياض", 12], ["طلب ملف إنجاز من معلمة في جدة", 25],
-  ["طلب شواهد الأداء بالباركود من معلم في الدمام", 7], ["طلب تقرير مبادرة نوعية من معلمة في القصيم", 18],
-  ["طلب خطة علاجية للفاقد التعليمي من معلم في أبها", 33], ["طلب توثيق يوم التأسيس من معلمة في مكة", 4],
-] as const;
-
-export function ProofToast() {
-  const [i, setI] = useState(-1);
-  const [off, setOff] = useState(false);
-  useEffect(() => {
-    if (off) return;
-    const first = setTimeout(() => setI(0), 6000);
-    const id = setInterval(() => setI((v) => (v + 1) % PROOF.length), 9000);
-    return () => { clearTimeout(first); clearInterval(id); };
-  }, [off]);
-  if (i < 0 || off) return null;
-  const [a, m] = PROOF[i]!;
-  return (
-    <div key={i} className="fixed right-3 top-3 z-50 flex max-w-[18rem] animate-in fade-in slide-in-from-top-4 items-center gap-2 rounded-2xl border bg-card/95 p-3 text-xs shadow-elegant backdrop-blur">
-      <BadgeCheck className="size-6 shrink-0 text-secondary" />
-      <p>{a} <span className="text-muted-foreground">· منذ {m} دقيقة</span></p>
-      <button aria-label="إخفاء" onClick={() => setOff(true)} className="text-muted-foreground"><X className="size-3" /></button>
-    </div>
-  );
-}
 
 export function Countdown() {
   const [left, setLeft] = useState<number | null>(null);

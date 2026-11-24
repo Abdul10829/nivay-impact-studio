@@ -4,7 +4,7 @@ import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
 import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { Samples } from "@/components/nivay/Samples";
-import { ProofToast, Countdown, TimeSaver, Guarantees, StickyBar } from "@/components/nivay/Boosters";
+import { Countdown, TimeSaver, Guarantees, StickyBar } from "@/components/nivay/Boosters";
 import { GenderProvider, GenderToggle } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
 import { waLink, discounted, TIKTOK_CODE } from "@/lib/nivay";
@@ -29,11 +29,6 @@ const PRODUCTS = [
   { name: "تقرير درس تطبيقي", price: 25 },
   { name: "شواهد الأداء الوظيفي بباركود", price: 49 },
 ];
-const REVIEWS = [
-  { n: "معلمة لغة عربية - الرياض", t: "استلمت الملف قبل الموعد وبتصميم يفتح النفس، المديرة سألتني مين سواه!" },
-  { n: "معلم رياضيات - جدة", t: "الباركودات وفّرت علي شرح كل شاهد في الزيارة الصفية. تعامل راقٍ وسريع." },
-  { n: "معلمة صفوف أولية - الشرقية", t: "تقرير قياس الأثر كان دقيق ومرتب، يستاهل كل ريال." },
-];
 
 function Section({ id, kicker, title, sub, children }: { id: string; kicker: string; title: string; sub: string; children: React.ReactNode }) {
   return (
@@ -52,7 +47,6 @@ function Index() {
   return (
     <GenderProvider>
     <main className="min-h-screen pb-28">
-      <ProofToast />
       <header className="relative overflow-hidden bg-royal text-primary-foreground">
         <div className="absolute inset-0 paper opacity-20" />
         <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-6">
@@ -104,15 +98,6 @@ function Index() {
               <div className="mt-3 flex items-baseline gap-2"><b className="text-3xl text-secondary">{discounted(p.price)}</b><span className="text-sm">ر.س</span><s className="text-sm text-muted-foreground">{p.price}</s></div>
               <a href={waLink(`أبغى أطلب: ${p.name} (${p.price} ر.س)\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl bg-primary py-3 text-center text-primary-foreground">اطلب الآن</a>
             </div>
-          ))}
-        </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          {REVIEWS.map((r) => (
-            <figure key={r.n} className="rounded-2xl bg-muted p-4">
-              <div className="flex text-gold">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}</div>
-              <blockquote className="mt-2 text-sm">«{r.t}»</blockquote>
-              <figcaption className="mt-2 text-xs text-muted-foreground">{r.n} · عميل/ة سلة</figcaption>
-            </figure>
           ))}
         </div>
         <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl bg-royal p-6 text-center text-primary-foreground sm:flex-row sm:text-right">
