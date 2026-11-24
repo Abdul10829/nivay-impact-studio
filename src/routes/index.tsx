@@ -92,7 +92,7 @@ function Index() {
               {i === 1 && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">الأكثر طلبًا</span>}
               <h3 className="font-display text-lg text-primary">{p.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
-              <div className="mt-3 flex items-baseline gap-2"><b className="text-3xl text-secondary">{p.price}</b><span className="text-sm">ر.س</span></div>
+              <div className="mt-3 flex flex-wrap items-baseline gap-2"><b className="text-3xl text-secondary">{discounted(p.price)}</b><span className="text-sm">ر.س</span><s className="text-sm text-muted-foreground">{p.price}</s><span className="rounded-full bg-gold/15 px-2 py-0.5 text-xs text-gold">بكود {TIKTOK_CODE}</span></div>
               <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
                 <a onClick={() => ttqTrack("InitiateCheckout", { content_name: p.name, sample_name: p.name, value: p.price })} href={storeLink(p.url, p.name)} target="_blank" rel="noreferrer" className="rounded-xl bg-primary py-3 text-center text-sm font-bold text-primary-foreground">اطلبها من المتجر</a>
                 <a onClick={() => ttqTrack("Contact", { content_name: p.name, sample_name: p.name, value: p.price })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى: ${p.name} (${p.price} ر.س)\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="rounded-xl border-2 border-primary py-3 text-center text-sm font-bold text-primary">اسأل على واتساب</a>
@@ -117,6 +117,13 @@ function Index() {
           ))}
         </div>
       </Section>
+      <Section id="custom" kicker="بتصميمك الخاص" title="ما لقيت طلبك؟ نصمّمه لك من الصفر" sub="أي تقرير أو ملف أو شهادة.. بتصميمك وأفكارك، أو بنموذج مدرستك نفسه.">
+        <div className="rounded-3xl border-2 border-gold/40 bg-card p-6 text-center shadow-elegant">
+          <p className="text-sm text-muted-foreground">أرسل لنا فكرتك أو نموذجًا تحبه أو صورة من مدرستك، ونحوّله لملف A4 احترافي بنفس الشكل والألوان التي تريدها.</p>
+          <a onClick={() => ttqTrack("Contact", { content_name: "تصميم خاص" })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى تقرير/ملف بتصميم خاص حسب طلبي\nالفكرة: \nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-xl bg-gold-grad px-6 py-3 font-bold text-accent-foreground">اطلب تصميمك الخاص على واتساب</a>
+        </div>
+      </Section>
+
       <Section id="quality" kicker="طريقة شغلنا" title="كيف نضمن لك ملفًا بلا أخطاء؟" sub="نظام إنتاج داخلي بمقاس A4، وفحص جودة إلزامي قبل أي تسليم.">
         <div className="grid gap-3 sm:grid-cols-2">
           {[["لا رقم مُختلق","كل رقم في ملفك من درجاتك أنت، أو محسوب بطريقة واضحة."],["بياناتك ناقصة؟ نسألك","لا نخمّن أي شيء، نتواصل معك قبل ما نكمل."],["فحص بصري لكل صفحة","نراجع كل صفحة قبل التسليم: الخط، الأرقام، الاتجاه."],["PDF وWord وExcel","استلم ملفك بالصيغة اللي تحتاجها، جاهز للطباعة والرفع."],["خصوصيتك محفوظة","ملفاتك لا تُشارك مع أحد، ولا تُستخدم في أي نموذج."],["ملفاتك الأصلية سليمة","نشتغل على نسخة، وأصل ملفك ما يتعدّل."]].map(([t,d], i) => (

@@ -29,9 +29,12 @@ function sounds() {
   if (cache) return cache;
   const mk = (f: Float32Array, vol: number) => { const a = new Audio(wav(f)); a.preload = "auto"; a.volume = vol; return a; };
   cache = {
-    pop: mk(bell([[880, 0, 18], [1320, 0.03, 22]], 0.25), 0.45),
-    open: mk(bell([[660, 0, 7], [990, 0.07, 7], [1320, 0.14, 6]], 0.7), 0.5),
-    win: mk(bell([[784, 0, 4], [988, 0.1, 4], [1175, 0.2, 4], [1568, 0.32, 3]], 1.4), 0.55),
+    // soft wooden "tap" for buttons
+    pop: mk(bell([[523, 0, 30], [1046, 0, 45]], 0.15), 0.3),
+    // gentle page-turn chime (two notes up) when opening a sample
+    open: mk(bell([[587, 0, 9], [880, 0.08, 8]], 0.6), 0.4),
+    // warm success arpeggio (C-E-G-C) for WhatsApp/store
+    win: mk(bell([[523, 0, 5], [659, 0.09, 5], [784, 0.18, 5], [1046, 0.28, 3.5]], 1.3), 0.45),
   };
   return cache;
 }
