@@ -1,3 +1,5 @@
+import { PRODUCTS, storeLink } from "@/lib/products";
+import { SoundToggle } from "@/components/nivay/SoundToggle";
 import { createFileRoute } from "@tanstack/react-router";
 import { Star, Gift, MessageCircle, ShieldCheck, Clock, Sparkles } from "lucide-react";
 import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
@@ -23,12 +25,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PRODUCTS = [
-  { name: "تقرير قياس الأثر الاحترافي", price: 29, tag: "الأكثر طلبًا" },
-  { name: "ملف الإنجاز الشامل", price: 79, tag: "توفير" },
-  { name: "تقرير درس تطبيقي", price: 25 },
-  { name: "شواهد الأداء الوظيفي بباركود", price: 49 },
-];
 
 function Section({ id, kicker, title, sub, children }: { id: string; kicker: string; title: string; sub: string; children: React.ReactNode }) {
   return (
@@ -89,14 +85,18 @@ function Index() {
       <Section id="proof" kicker="الفرق واضح" title="من فوضى الأوراق إلى تقرير يُفتخر به" sub="اسحب الشريط وشوف الفرق بنفسك.">
         <BeforeAfter />
       </Section>
-      <Section id="products" kicker="الأكثر طلبًا" title="منتجات نيفاي" sub={`الأسعار بعد كود ${TIKTOK_CODE} موضحة لكل منتج.`}>
+      <Section id="products" kicker="الأكثر طلبًا" title="منتجات نيفاي" sub="الأسعار من متجرنا في سلة، والدفع آمن هناك.">
         <div className="grid gap-4 sm:grid-cols-2">
-          {PRODUCTS.map((p) => (
-            <div key={p.name} className="relative rounded-3xl border bg-card p-5 shadow-elegant">
-              {p.tag && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">{p.tag}</span>}
-              <h3 className="font-display text-xl text-primary">{p.name}</h3>
-              <div className="mt-3 flex items-baseline gap-2"><b className="text-3xl text-secondary">{discounted(p.price)}</b><span className="text-sm">ر.س</span><s className="text-sm text-muted-foreground">{p.price}</s></div>
-              <a onClick={() => ttqTrack("InitiateCheckout", { content_name: p.name, sample_name: p.name, value: discounted(p.price) })} href={waLink(`أبغى أطلب: ${p.name} (${p.price} ر.س)\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl bg-primary py-3 text-center text-primary-foreground">اطلب الآن</a>
+          {PRODUCTS.map((p, i) => (
+            <div key={p.name} className="relative flex flex-col rounded-3xl border bg-card p-5 shadow-elegant">
+              {i === 1 && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">الأكثر طلبًا</span>}
+              <h3 className="font-display text-lg text-primary">{p.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+              <div className="mt-3 flex items-baseline gap-2"><b className="text-3xl text-secondary">{p.price}</b><span className="text-sm">ر.س</span></div>
+              <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+                <a onClick={() => ttqTrack("InitiateCheckout", { content_name: p.name, sample_name: p.name, value: p.price })} href={storeLink(p.url, p.name)} target="_blank" rel="noreferrer" className="rounded-xl bg-primary py-3 text-center text-sm font-bold text-primary-foreground">اطلبها من المتجر</a>
+                <a onClick={() => ttqTrack("Contact", { content_name: p.name, sample_name: p.name, value: p.price })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى: ${p.name} (${p.price} ر.س)\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="rounded-xl border-2 border-primary py-3 text-center text-sm font-bold text-primary">اسأل على واتساب</a>
+              </div>
             </div>
           ))}
         </div>
@@ -135,6 +135,7 @@ function Index() {
       <footer className="py-8 text-center text-sm text-muted-foreground">© نيفاي NIVAY — صُنع بحب للمعلم السعودي</footer>
 
       <StickyBar />
+      <SoundToggle />
     </main>
     </GenderProvider>
   );

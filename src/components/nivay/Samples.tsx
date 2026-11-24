@@ -140,7 +140,7 @@ export function Samples() {
         {SAMPLES.map((x) => <button key={x.id} onClick={() => setTab(x.id)} className={`shrink-0 rounded-full border px-4 py-2 text-sm transition ${tab === x.id ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}>{x.tab}</button>)}
       </div>
       <div className="mt-4 grid gap-6 rounded-3xl border bg-card p-5 shadow-elegant sm:p-8 md:grid-cols-2">
-        <button onClick={() => setOpen({ s, i: 0 })} className="group relative mx-auto w-full max-w-xs" aria-label="معاينة الصفحة">
+        <button data-snd="open" onClick={() => setOpen({ s, i: 0 })} className="group relative mx-auto w-full max-w-xs" aria-label="معاينة الصفحة">
           <div className="absolute inset-0 translate-x-3 translate-y-3 rotate-2 rounded-sm bg-muted ring-1 ring-border" />
           <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-1 rounded-sm bg-card ring-1 ring-border" />
           <div className="relative transition group-hover:-translate-y-1"><A4 page={s.pages[0] as Extract<Page, { kind: "a4" }>} /></div>
@@ -152,7 +152,7 @@ export function Samples() {
           {s.photo && <button onClick={() => setOpen({ s, i: s.pages.length })} className="mt-4 overflow-hidden rounded-2xl ring-1 ring-border" aria-label="تكبير صورة المنتج"><img src={s.photo} alt={s.title} loading="lazy" className="aspect-square w-full object-cover transition hover:scale-105" /></button>}
           <div className="mt-4 grid grid-cols-3 gap-2">{s.pages.map((pg, j) => <button key={j} onClick={() => setOpen({ s, i: j })} className="group text-center text-xs"><div className="pointer-events-none"><A4 page={pg as Extract<Page, { kind: "a4" }>} /></div><span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-primary-foreground"><ZoomIn className="size-3" /> معاينة {j + 1}</span></button>)}</div>
           <div className="mt-auto space-y-2 pt-4">
-            <button onClick={() => setOpen({ s, i: 0 })} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary py-3 font-bold text-primary"><Maximize2 className="size-4" /> تكبير ومعاينة النموذج بالكامل</button>
+            <button data-snd="open" onClick={() => setOpen({ s, i: 0 })} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary py-3 font-bold text-primary"><Maximize2 className="size-4" /> تكبير ومعاينة النموذج بالكامل</button>
             <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
           </div>
         </div>
