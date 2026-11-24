@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ShieldCheck, Clock, BadgeCheck, MessageCircle } from "lucide-react";
-import { waLink, TIKTOK_CODE } from "@/lib/nivay";
+import { waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
 
 export function Countdown() {
@@ -42,7 +42,7 @@ export function TimeSaver() {
           <div className="text-sm">ساعة أسبوعيًا {t(g, "ترتاح", "ترتاحين")} فيها من أعباء التنسيق</div>
         </div>
       </div>
-      <a href={waLink(`السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad py-4 text-center font-bold text-accent-foreground shadow-elegant">{t(g, "وفّر وقتك واطلب ملفك الآن", "وفّري وقتك واطلبي ملفك الآن")} ←</a>
+      <a onClick={() => ttqTrack("InitiateCheckout", { content_name: "حاسبة توفير الوقت" })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad py-4 text-center font-bold text-accent-foreground shadow-elegant">{t(g, "وفّر وقتك واطلب ملفك الآن", "وفّري وقتك واطلبي ملفك الآن")} ←</a>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export function StickyBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border">
       <a href="#builder" className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground">{t(g, "اطلب", "اطلبي")} ملفك الاحترافي بخصم 20٪</a>
-      <a aria-label="واتساب" href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋 كود ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"><MessageCircle className="size-5" /></a>
+      <a onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })} aria-label="واتساب" href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋 كود ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"><MessageCircle className="size-5" /></a>
     </div>
   );
 }

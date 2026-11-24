@@ -7,7 +7,7 @@ import { Samples } from "@/components/nivay/Samples";
 import { Countdown, TimeSaver, Guarantees, StickyBar } from "@/components/nivay/Boosters";
 import { GenderProvider, GenderToggle } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
-import { waLink, discounted, TIKTOK_CODE } from "@/lib/nivay";
+import { waLink, discounted, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,7 +52,7 @@ function Index() {
         <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-6">
           <nav className="flex items-center justify-between">
             <span className="font-display text-2xl text-gold">نيفاي <small className="text-xs tracking-widest opacity-70">NIVAY</small></span>
-            <a href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="rounded-full border border-gold/50 px-4 py-1.5 text-sm">تواصل</a>
+            <a onClick={() => ttqTrack("Contact", { content_name: "استفسار عام" })} href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="rounded-full border border-gold/50 px-4 py-1.5 text-sm">تواصل</a>
           </nav>
           <div className="mt-12 text-center">
             <div className="mb-4"><GenderToggle /></div>
@@ -96,14 +96,14 @@ function Index() {
               {p.tag && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">{p.tag}</span>}
               <h3 className="font-display text-xl text-primary">{p.name}</h3>
               <div className="mt-3 flex items-baseline gap-2"><b className="text-3xl text-secondary">{discounted(p.price)}</b><span className="text-sm">ر.س</span><s className="text-sm text-muted-foreground">{p.price}</s></div>
-              <a href={waLink(`أبغى أطلب: ${p.name} (${p.price} ر.س)\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl bg-primary py-3 text-center text-primary-foreground">اطلب الآن</a>
+              <a onClick={() => ttqTrack("InitiateCheckout", { content_name: p.name, sample_name: p.name, value: discounted(p.price) })} href={waLink(`أبغى أطلب: ${p.name} (${p.price} ر.س)\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl bg-primary py-3 text-center text-primary-foreground">اطلب الآن</a>
             </div>
           ))}
         </div>
         <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl bg-royal p-6 text-center text-primary-foreground sm:flex-row sm:text-right">
           <Gift className="size-10 shrink-0 text-gold" />
           <div className="flex-1"><b className="font-display text-xl">هدايا مجانية للمعلمين</b><p className="text-sm opacity-80">حاسبة نسب الأثر، قالب تحليل النتائج، وقالب الخطة العلاجية — مجانًا.</p></div>
-          <a href={waLink("أبغى الهدايا المجانية للمعلمين من نيفاي 🎁")} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها</a>
+          <a onClick={() => ttqTrack("Contact", { content_name: "هدايا مجانية" })} href={waLink("أبغى الهدايا المجانية للمعلمين من نيفاي 🎁")} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها</a>
         </div>
       </Section>
       <Section id="builder" kicker="طلب ذكي" title="جهّز طلبك في أقل من دقيقة" sub="اختر نوع الملف، عبّي الأساسيات، ونستلم طلبك على واتساب مرتبًا.">

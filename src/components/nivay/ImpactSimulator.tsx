@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { computeImpact, waLink, IMPACT_REPORT_PRICE, TIKTOK_CODE } from "@/lib/nivay";
+import { computeImpact, waLink, IMPACT_REPORT_PRICE, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 
 function Field({ label, value, onChange, max }: { label: string; value: number; onChange: (n: number) => void; max: number }) {
   return (
@@ -44,7 +44,7 @@ export function ImpactSimulator() {
           </p>
         </div>
       </div>
-      <a href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad px-5 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">
+      <a onClick={() => ttqTrack("InitiateCheckout", { content_name: "تقرير قياس الأثر", value: IMPACT_REPORT_PRICE })} href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad px-5 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">
         جهّز تقرير هذا الأثر رسميًا بملف PDF احترافي باسم مدرستك وبباركود شواهد بـ {IMPACT_REPORT_PRICE} ر.س فقط ←
       </a>
     </div>

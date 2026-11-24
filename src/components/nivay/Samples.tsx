@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
-import { waLink, TIKTOK_CODE, IMPACT_REPORT_PRICE } from "@/lib/nivay";
+import { waLink, TIKTOK_CODE, IMPACT_REPORT_PRICE, ttqTrack } from "@/lib/nivay";
 
 type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" };
 type Sample = { id: string; tab: string; title: string; desc: string; photo?: string; pages: Page[] };
@@ -78,6 +78,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
   const pages: Page[] = s.photo ? [{ kind: "photo", src: s.photo }, ...s.pages] : s.pages;
   const [i, setI] = useState(start);
   const [z, setZ] = useState(1);
+  useEffect(() => { ttqTrack("ViewContent", { content_id: s.id, content_name: s.title, sample_name: s.title, content_type: "product" }); }, [s.id, s.title]);
   const go = (d: number) => { setZ(1); setI((p) => (p + d + pages.length) % pages.length); };
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowLeft") go(1); if (e.key === "ArrowRight") go(-1); };
@@ -100,7 +101,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
       <div className="flex justify-center gap-2 px-3 pt-2">{pages.map((_, j) => <button key={j} onClick={() => { setZ(1); setI(j); }} className={`rounded-full px-3 py-1 text-xs ${j === i ? "bg-gold-grad text-accent-foreground" : "bg-primary-foreground/10"}`}>{s.photo && j === 0 ? "الصورة" : `صفحة ${s.photo ? j : j + 1}`}</button>)}</div>
       <div className="flex items-center justify-between gap-2 p-3">
         <button aria-label="السابقة" onClick={() => go(-1)} className="rounded-full bg-primary-foreground/10 p-3"><ChevronRight /></button>
-        <a href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="flex-1 rounded-2xl bg-gold-grad py-3 text-center text-sm font-bold text-accent-foreground">اطلب هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
+        <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="flex-1 rounded-2xl bg-gold-grad py-3 text-center text-sm font-bold text-accent-foreground">اطلب هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
         <button aria-label="التالية" onClick={() => go(1)} className="rounded-full bg-primary-foreground/10 p-3"><ChevronLeft /></button>
       </div>
     </div>
@@ -130,11 +131,11 @@ export function Samples() {
           <div className="mt-4 grid grid-cols-3 gap-2">{s.pages.map((pg, j) => <button key={j} onClick={() => setOpen({ s, i: s.photo ? j + 1 : j })} className="group text-center text-xs"><div className="pointer-events-none"><A4 page={pg as Extract<Page, { kind: "a4" }>} /></div><span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-primary-foreground"><ZoomIn className="size-3" /> معاينة {j + 1}</span></button>)}</div>
           <div className="mt-auto space-y-2 pt-4">
             <button onClick={() => setOpen({ s, i: 0 })} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary py-3 font-bold text-primary"><Maximize2 className="size-4" /> تكبير ومعاينة النموذج بالكامل</button>
-            <a href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
+            <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
           </div>
         </div>
       </div>
-      {open && <Lightbox s={open.s} start={open.i} onClose={() => setOpen(null)} />}
+      {open && <Lightbox key={open.s.id} s={open.s} start={open.i} onClose={() => setOpen(null)} />}
     </div>
   );
 }

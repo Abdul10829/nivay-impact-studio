@@ -23,3 +23,13 @@ export function discounted(price: number) {
 export function waLink(text: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
+
+export const TIKTOK_PIXEL_ID = "DASQOUBC77U5PB60CN10";
+
+type Ttq = { track?: (e: string, p?: Record<string, unknown>) => void };
+export function ttqTrack(event: string, props?: Record<string, unknown>) {
+  try {
+    if (typeof window === "undefined") return;
+    (window as unknown as { ttq?: Ttq }).ttq?.track?.(event, { currency: "SAR", ...props });
+  } catch { /* never break the page */ }
+}

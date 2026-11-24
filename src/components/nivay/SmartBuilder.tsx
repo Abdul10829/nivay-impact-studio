@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { waLink, TIKTOK_CODE } from "@/lib/nivay";
+import { waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
 
 const TYPES = ["تقرير درس تطبيقي", "قياس أثر", "ملف إنجاز", "شواهد بباركود", "تحليل نافس", "متابعة الفاقد التعليمي", "مبادرة نوعية", "توثيق إذاعة/مناسبة", "استبانة"];
@@ -25,7 +25,7 @@ export function SmartBuilder({ initial }: { initial?: string }) {
         <textarea className={`${input} sm:col-span-2`} rows={3} placeholder="ملاحظات أو تفاصيل إضافية" value={f.notes} onChange={set("notes")} />
       </div>
       <div className="mt-4 rounded-xl border border-dashed border-gold bg-gold/10 p-3 text-center text-sm">كود خصم جمهور تيك توك: <b className="font-display text-lg">{TIKTOK_CODE}</b> — يُضاف تلقائيًا لرسالتك</div>
-      <a aria-disabled={!ok} href={ok ? waLink(msg) : undefined} target="_blank" rel="noreferrer" className={`mt-5 block rounded-2xl px-5 py-4 text-center font-bold transition active:scale-[.98] ${ok ? "bg-secondary text-secondary-foreground" : "pointer-events-none bg-muted text-muted-foreground"}`}>
+      <a onClick={() => { if (ok) ttqTrack("InitiateCheckout", { content_name: "طلب مخصص" }); }} aria-disabled={!ok} href={ok ? waLink(msg) : undefined} target="_blank" rel="noreferrer" className={`mt-5 block rounded-2xl px-5 py-4 text-center font-bold transition active:scale-[.98] ${ok ? "bg-secondary text-secondary-foreground" : "pointer-events-none bg-muted text-muted-foreground"}`}>
         {ok ? "أرسل طلبي عبر واتساب ←" : t(g, "اكتب اسمك واسم مدرستك للمتابعة", "اكتبي اسمك واسم مدرستك للمتابعة")}
       </a>
     </div>

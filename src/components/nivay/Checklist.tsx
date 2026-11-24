@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { waLink } from "@/lib/nivay";
+import { waLink, ttqTrack } from "@/lib/nivay";
 
 const ITEMS = ["شواهد استراتيجيات التدريس", "تحليل النتائج", "الدروس التطبيقية", "الشهادات والدورات", "تفعيل منصة مدرستي", "قياس الأثر", "التواصل مع أولياء الأمور", "الخطة العلاجية والإثرائية"];
 
@@ -24,7 +24,7 @@ export function Checklist() {
         <div className="h-3 overflow-hidden rounded-full bg-muted"><div className="h-full bg-secondary transition-all duration-500" style={{ width: `${pct}%` }} /></div>
         <p className="mt-3 text-sm text-muted-foreground">{missing.length ? `ينقصك ${missing.length} من ${ITEMS.length} عناصر — لا تقلق، نكمّلها عنك.` : "ملفك مكتمل! نقدر نرفعه لمستوى احترافي بهوية مدرستك."}</p>
       </div>
-      <a href={waLink(`السلام عليكم نيفاي، أبغى أكمّل نواقص ملف الإنجاز خلال 24 ساعة:\n${missing.map((m) => "• " + m).join("\n") || "ملفي مكتمل وأبغى تنسيقه باحترافية"}\n\nكود الخصم: TIKTOK20`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-primary px-5 py-4 text-center font-bold text-primary-foreground transition active:scale-[.98]">
+      <a onClick={() => ttqTrack("Contact", { content_name: "إكمال ملف الإنجاز" })} href={waLink(`السلام عليكم نيفاي، أبغى أكمّل نواقص ملف الإنجاز خلال 24 ساعة:\n${missing.map((m) => "• " + m).join("\n") || "ملفي مكتمل وأبغى تنسيقه باحترافية"}\n\nكود الخصم: TIKTOK20`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-primary px-5 py-4 text-center font-bold text-primary-foreground transition active:scale-[.98]">
         كمّل النواقص مع نيفاي في 24 ساعة ←
       </a>
     </div>
