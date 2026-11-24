@@ -1,0 +1,31 @@
+import { useState } from "react";
+import { waLink, TIKTOK_CODE } from "@/lib/nivay";
+
+const TYPES = ["تقرير درس تطبيقي", "قياس أثر", "ملف إنجاز", "شواهد بباركود", "استبانة"];
+
+export function SmartBuilder({ initial }: { initial?: string }) {
+  const [type, setType] = useState(initial ?? TYPES[0]!);
+  const [f, setF] = useState({ name: "", school: "", subject: "", stage: "", notes: "" });
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
+  const ok = f.name.trim() && f.school.trim();
+  const msg = `طلب جديد من نيفاي ✨\n\n📄 نوع الملف: ${type}\n👤 الاسم: ${f.name}\n🏫 المدرسة: ${f.school}\n📚 المادة: ${f.subject || "-"}\n🎓 المرحلة: ${f.stage || "-"}\n📝 ملاحظات: ${f.notes || "-"}\n\n🎁 كود خصم تيك توك: ${TIKTOK_CODE}`;
+  const input = "w-full rounded-xl border bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-ring";
+  return (
+    <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
+      <div className="flex flex-wrap gap-2">
+        {TYPES.map((t) => <button key={t} onClick={() => setType(t)} className={`rounded-full border px-4 py-2 text-sm transition ${type === t ? "border-primary bg-primary text-primary-foreground" : "bg-background"}`}>{t}</button>)}
+      </div>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <input className={input} placeholder="اسم المعلم/ة *" value={f.name} onChange={set("name")} />
+        <input className={input} placeholder="اسم المدرسة *" value={f.school} onChange={set("school")} />
+        <input className={input} placeholder="المادة" value={f.subject} onChange={set("subject")} />
+        <input className={input} placeholder="المرحلة / الصف" value={f.stage} onChange={set("stage")} />
+        <textarea className={`${input} sm:col-span-2`} rows={3} placeholder="ملاحظات أو تفاصيل إضافية" value={f.notes} onChange={set("notes")} />
+      </div>
+      <div className="mt-4 rounded-xl border border-dashed border-gold bg-gold/10 p-3 text-center text-sm">كود خصم جمهور تيك توك: <b className="font-display text-lg">{TIKTOK_CODE}</b> — يُضاف تلقائيًا لرسالتك</div>
+      <a aria-disabled={!ok} href={ok ? waLink(msg) : undefined} target="_blank" rel="noreferrer" className={`mt-5 block rounded-2xl px-5 py-4 text-center font-bold transition active:scale-[.98] ${ok ? "bg-secondary text-secondary-foreground" : "pointer-events-none bg-muted text-muted-foreground"}`}>
+        {ok ? "أرسل طلبي عبر واتساب ←" : "اكتب اسمك واسم مدرستك للمتابعة"}
+      </a>
+    </div>
+  );
+}

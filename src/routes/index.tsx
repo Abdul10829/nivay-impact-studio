@@ -1,23 +1,121 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Star, Gift, MessageCircle, ShieldCheck, Clock, Sparkles } from "lucide-react";
+import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
+import { Checklist } from "@/components/nivay/Checklist";
+import { BeforeAfter } from "@/components/nivay/BeforeAfter";
+import { SmartBuilder } from "@/components/nivay/SmartBuilder";
+import { waLink, discounted, TIKTOK_CODE } from "@/lib/nivay";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "نيفاي NIVAY | قياس أثر وملف إنجاز وشواهد بباركود للمعلمين" },
+      { name: "description", content: "احسب أثرك مجانًا، افحص اكتمال ملف إنجازك، واطلب تقريرك المعتمد بهوية مدرستك خلال 24 ساعة. خصم TIKTOK20." },
+      { property: "og:title", content: "نيفاي — شواهدك وملفك وأثرك.. بضغطة زر" },
+      { property: "og:description", content: "أعلى جودة تسليم في المملكة لتقارير المعلمين وملفات الإنجاز." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const PRODUCTS = [
+  { name: "تقرير قياس الأثر المعتمد", price: 29, tag: "الأكثر طلبًا" },
+  { name: "ملف الإنجاز الشامل", price: 79, tag: "توفير" },
+  { name: "تقرير درس تطبيقي", price: 25 },
+  { name: "شواهد الأداء الوظيفي بباركود", price: 49 },
+];
+const REVIEWS = [
+  { n: "أ. نورة", t: "استلمت الملف قبل الموعد وبتصميم يفتح النفس، المديرة سألتني مين سواه!" },
+  { n: "أ. عبدالله", t: "الباركودات وفّرت علي شرح كل شاهد في الزيارة الصفية. تعامل راقٍ وسريع." },
+  { n: "أ. هيفاء", t: "تقرير قياس الأثر كان دقيق ومرتب، يستاهل كل ريال." },
+];
+
+function Section({ id, kicker, title, sub, children }: { id: string; kicker: string; title: string; sub: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="mx-auto max-w-5xl px-4 py-14">
+      <div className="mb-7 text-center">
+        <span className="text-sm font-bold text-secondary">{kicker}</span>
+        <h2 className="mt-1 font-display text-3xl text-primary sm:text-4xl">{title}</h2>
+        <p className="mx-auto mt-2 max-w-xl text-muted-foreground">{sub}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen pb-24">
+      <header className="relative overflow-hidden bg-royal text-primary-foreground">
+        <div className="absolute inset-0 paper opacity-20" />
+        <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-6">
+          <nav className="flex items-center justify-between">
+            <span className="font-display text-2xl text-gold">نيفاي <small className="text-xs tracking-widest opacity-70">NIVAY</small></span>
+            <a href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="rounded-full border border-gold/50 px-4 py-1.5 text-sm">تواصل</a>
+          </nav>
+          <div className="mt-12 text-center">
+            <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-xs text-gold"><Sparkles className="size-3" /> خاص لجمهور تيك توك: خصم 20٪ بكود {TIKTOK_CODE}</span>
+            <h1 className="mt-5 font-display text-4xl leading-tight sm:text-6xl">شواهدك وملفك وأثرك..<br /><span className="text-gold">بضغطة زر</span></h1>
+            <p className="mx-auto mt-4 max-w-lg opacity-85">ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك — بأعلى جودة تسليم في المملكة.</p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="#impact" className="rounded-2xl bg-gold-grad px-6 py-4 font-bold text-accent-foreground shadow-elegant">احسب أثرك مجانًا الآن</a>
+              <a href="#builder" className="rounded-2xl border border-primary-foreground/30 px-6 py-4">اطلب ملفك مباشرة</a>
+            </div>
+            <div className="mt-8 flex justify-center gap-6 text-xs opacity-80">
+              <span className="flex items-center gap-1"><Clock className="size-4" /> تسليم 24 ساعة</span>
+              <span className="flex items-center gap-1"><ShieldCheck className="size-4" /> بهوية مدرستك</span>
+              <span className="flex items-center gap-1"><Star className="size-4 fill-current text-gold" /> 5 نجوم في سلة</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <Section id="impact" kicker="أداة مجانية" title="محاكي قياس الأثر الفوري" sub="ضع درجات طلابك وشاهد أثرك يتحول لأرقام ورسم بياني خلال ثوانٍ.">
+        <ImpactSimulator />
+      </Section>
+      <Section id="check" kicker="افحص نفسك" title="هل ملف إنجازك جاهز؟" sub="حدّد ما عندك، ونقولك وش ينقصك قبل ما يسألك أحد.">
+        <Checklist />
+      </Section>
+      <Section id="proof" kicker="الفرق واضح" title="من فوضى الأوراق إلى تقرير يُفتخر به" sub="اسحب الشريط وشوف الفرق بنفسك.">
+        <BeforeAfter />
+      </Section>
+      <Section id="products" kicker="الأكثر طلبًا" title="منتجات نيفاي" sub={`الأسعار بعد كود ${TIKTOK_CODE} موضحة لكل منتج.`}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {PRODUCTS.map((p) => (
+            <div key={p.name} className="relative rounded-3xl border bg-card p-5 shadow-elegant">
+              {p.tag && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">{p.tag}</span>}
+              <h3 className="font-display text-xl text-primary">{p.name}</h3>
+              <div className="mt-3 flex items-baseline gap-2"><b className="text-3xl text-secondary">{discounted(p.price)}</b><span className="text-sm">ر.س</span><s className="text-sm text-muted-foreground">{p.price}</s></div>
+              <a href={waLink(`أبغى أطلب: ${p.name} (${p.price} ر.س)\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-4 block rounded-xl bg-primary py-3 text-center text-primary-foreground">اطلب الآن</a>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {REVIEWS.map((r) => (
+            <figure key={r.n} className="rounded-2xl bg-muted p-4">
+              <div className="flex text-gold">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}</div>
+              <blockquote className="mt-2 text-sm">«{r.t}»</blockquote>
+              <figcaption className="mt-2 text-xs text-muted-foreground">{r.n} — عميلة سلة</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl bg-royal p-6 text-center text-primary-foreground sm:flex-row sm:text-right">
+          <Gift className="size-10 shrink-0 text-gold" />
+          <div className="flex-1"><b className="font-display text-xl">هدايا مجانية للمعلمين</b><p className="text-sm opacity-80">حاسبة نسب الأثر، قالب تحليل النتائج، وقالب الخطة العلاجية — مجانًا.</p></div>
+          <a href={waLink("أبغى الهدايا المجانية للمعلمين من نيفاي 🎁")} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها</a>
+        </div>
+      </Section>
+      <Section id="builder" kicker="طلب ذكي" title="جهّز طلبك في أقل من دقيقة" sub="اختر نوع الملف، عبّي الأساسيات، ونستلم طلبك على واتساب مرتبًا.">
+        <SmartBuilder />
+      </Section>
+
+      <footer className="py-8 text-center text-sm text-muted-foreground">© نيفاي NIVAY — صُنع بحب للمعلم السعودي</footer>
+
+      <a href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋 كود ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-center gap-2 rounded-2xl bg-secondary py-4 font-bold text-secondary-foreground shadow-elegant sm:inset-x-auto sm:left-6 sm:px-6">
+        <MessageCircle className="size-5" /> اطلب على واتساب بخصم 20٪
+      </a>
+    </main>
   );
 }

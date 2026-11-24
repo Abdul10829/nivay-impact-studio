@@ -1,0 +1,32 @@
+import { useState } from "react";
+import { Check } from "lucide-react";
+import { waLink } from "@/lib/nivay";
+
+const ITEMS = ["شواهد استراتيجيات التدريس", "تحليل النتائج", "الدروس التطبيقية", "الشهادات والدورات", "تفعيل منصة مدرستي", "قياس الأثر", "التواصل مع أولياء الأمور", "الخطة العلاجية والإثرائية"];
+
+export function Checklist() {
+  const [have, setHave] = useState<Set<number>>(new Set());
+  const pct = Math.round((have.size / ITEMS.length) * 100);
+  const missing = ITEMS.filter((_, i) => !have.has(i));
+  const toggle = (i: number) => setHave((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n; });
+  return (
+    <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
+      <div className="grid gap-3 sm:grid-cols-2">
+        {ITEMS.map((it, i) => (
+          <button key={it} onClick={() => toggle(i)} className={`flex items-center gap-3 rounded-2xl border p-4 text-right transition ${have.has(i) ? "border-secondary bg-secondary/10" : "bg-background"}`}>
+            <span className={`grid size-6 shrink-0 place-items-center rounded-md border ${have.has(i) ? "border-secondary bg-secondary text-secondary-foreground" : ""}`}>{have.has(i) && <Check className="size-4" />}</span>
+            {it}
+          </button>
+        ))}
+      </div>
+      <div className="mt-6">
+        <div className="mb-2 flex justify-between text-sm"><span>جاهزية ملفك</span><b>{pct}٪</b></div>
+        <div className="h-3 overflow-hidden rounded-full bg-muted"><div className="h-full bg-secondary transition-all duration-500" style={{ width: `${pct}%` }} /></div>
+        <p className="mt-3 text-sm text-muted-foreground">{missing.length ? `ينقصك ${missing.length} من ${ITEMS.length} عناصر — لا تقلق، نكمّلها عنك.` : "ملفك مكتمل! نقدر نرفعه لمستوى احترافي بهوية مدرستك."}</p>
+      </div>
+      <a href={waLink(`السلام عليكم نيفاي، أبغى أكمّل نواقص ملف الإنجاز خلال 24 ساعة:\n${missing.map((m) => "• " + m).join("\n") || "ملفي مكتمل وأبغى تنسيقه باحترافية"}\n\nكود الخصم: TIKTOK20`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-primary px-5 py-4 text-center font-bold text-primary-foreground transition active:scale-[.98]">
+        كمّل النواقص مع نيفاي في 24 ساعة ←
+      </a>
+    </div>
+  );
+}
