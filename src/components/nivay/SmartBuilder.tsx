@@ -1,16 +1,18 @@
 import { useState } from "react";
-import { waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
+import { waLink, TIKTOK_CODE, ttqTrack, codeLine, UPLOAD_URL } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
+import { useOffer } from "./Offer";
 
 const TYPES = ["تقرير درس تطبيقي", "قياس أثر", "ملف إنجاز", "شواهد بباركود", "تحليل نافس", "متابعة الفاقد التعليمي", "مبادرة نوعية", "توثيق إذاعة/مناسبة", "استبانة"];
 
 export function SmartBuilder({ initial }: { initial?: string }) {
+  const offer = useOffer();
   const { g } = useGender();
   const [type, setType] = useState(initial ?? TYPES[0]!);
   const [f, setF] = useState({ name: "", school: "", subject: "", stage: "", notes: "" });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   const ok = f.name.trim() && f.school.trim();
-  const msg = `طلب جديد من نيفاي ✨\n\n📄 نوع الملف: ${type}\n👤 ${t(g, "المعلم", "المعلمة")}: ${f.name}\n🏫 المدرسة: ${f.school}\n📚 المادة: ${f.subject || "-"}\n🎓 المرحلة: ${f.stage || "-"}\n📝 ملاحظات: ${f.notes || "-"}\n\n🎁 كود خصم تيك توك: ${TIKTOK_CODE}`;
+  const msg = `طلب جديد من نيفاي ✨\n\n📄 نوع الملف: ${type}\n👤 ${t(g, "المعلم", "المعلمة")}: ${f.name}\n🏫 المدرسة: ${f.school}\n📚 المادة: ${f.subject || "-"}\n🎓 المرحلة: ${f.stage || "-"}\n📝 ملاحظات: ${f.notes || "-"}\n${codeLine(offer, "🎁 كود خصم تيك توك")}`;
   const input = "w-full rounded-xl border bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-ring";
   return (
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
@@ -24,10 +26,11 @@ export function SmartBuilder({ initial }: { initial?: string }) {
         <input className={input} placeholder="المرحلة / الصف" value={f.stage} onChange={set("stage")} />
         <textarea className={`${input} sm:col-span-2`} rows={3} placeholder="ملاحظات أو تفاصيل إضافية" value={f.notes} onChange={set("notes")} />
       </div>
-      <div className="mt-4 rounded-xl border border-dashed border-gold bg-gold/10 p-3 text-center text-sm">كود خصم جمهور تيك توك: <b className="font-display text-lg">{TIKTOK_CODE}</b> — يُضاف تلقائيًا لرسالتك</div>
+      {offer && <div className="mt-4 rounded-xl border border-dashed border-gold bg-gold/10 p-3 text-center text-sm">كود خصم جمهور تيك توك: <b className="font-display text-lg">{TIKTOK_CODE}</b> — يُضاف تلقائيًا لرسالتك</div>}
       <a onClick={() => { if (ok) ttqTrack("InitiateCheckout", { content_name: "طلب مخصص" }); }} aria-disabled={!ok} href={ok ? waLink(msg) : undefined} target="_blank" rel="noreferrer" className={`mt-5 block rounded-2xl px-5 py-4 text-center font-bold transition active:scale-[.98] ${ok ? "bg-secondary text-secondary-foreground" : "pointer-events-none bg-muted text-muted-foreground"}`}>
         {ok ? "أرسل طلبي عبر واتساب ←" : t(g, "اكتب اسمك واسم مدرستك للمتابعة", "اكتبي اسمك واسم مدرستك للمتابعة")}
       </a>
+      <a onClick={() => ttqTrack("Contact", { content_name: "رفع الملفات" })} href={UPLOAD_URL} target="_blank" rel="noreferrer" className="mt-3 block rounded-2xl border-2 border-primary px-5 py-3 text-center text-sm font-bold text-primary">📎 {t(g, "عندك صور وملفات كثيرة؟ ارفعها كلها مرة وحدة", "عندك صور وملفات كثيرة؟ ارفعيها كلها مرة وحدة")}</a>
     </div>
   );
 }

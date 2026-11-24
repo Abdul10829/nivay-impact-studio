@@ -1,21 +1,26 @@
 import { useEffect, useState } from "react";
 import { ShieldCheck, Clock, BadgeCheck, MessageCircle } from "lucide-react";
-import { waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
+import { waLink, TIKTOK_CODE, ttqTrack, OFFER_END, OFFER_END_LABEL, codeLine } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
+import { useOffer } from "./Offer";
 
 export function Countdown() {
+  const offer = useOffer();
   const [left, setLeft] = useState<number | null>(null);
   useEffect(() => {
-    const tick = () => { const e = new Date(); e.setHours(23, 59, 59, 999); setLeft(e.getTime() - Date.now()); };
+    const tick = () => setLeft(Math.max(0, OFFER_END.getTime() - Date.now()));
     tick(); const id = setInterval(tick, 1000); return () => clearInterval(id);
   }, []);
   const p = (x: number) => String(Math.floor(x)).padStart(2, "0");
   const s = (left ?? 0) / 1000;
+  const days = Math.floor(s / 86400);
+  if (!offer || (left !== null && left <= 0)) return null;
   return (
-    <div className="mx-auto mt-6 flex max-w-sm items-center justify-center gap-3 rounded-2xl border border-gold/40 bg-navy-deep/40 px-4 py-3">
-      <span className="text-xs opacity-80">ينتهي عرض {TIKTOK_CODE} اليوم خلال</span>
-      <div dir="ltr" className="flex gap-1 font-display text-xl text-gold tabular-nums" aria-live="off">
-        {left === null ? "--:--:--" : `${p(s / 3600)}:${p((s % 3600) / 60)}:${p(s % 60)}`}
+    <div className="mx-auto mt-6 flex max-w-sm flex-col items-center justify-center gap-1 rounded-2xl border border-gold/40 bg-navy-deep/40 px-4 py-3 text-center">
+      <span className="text-xs opacity-80">عرض {TIKTOK_CODE} ينتهي مع نهاية الإجازة ({OFFER_END_LABEL})، باقي</span>
+      <div className="flex items-baseline gap-2 font-display text-gold tabular-nums" aria-live="off">
+        {days > 0 && <span className="whitespace-nowrap text-xl">{days} {days === 1 ? "يوم" : days === 2 ? "يومين" : days <= 10 ? "أيام" : "يوم"}</span>}
+        <span dir="ltr" className="whitespace-nowrap text-xl">{left === null ? "--:--:--" : `${p((s % 86400) / 3600)}:${p((s % 3600) / 60)}:${p(s % 60)}`}</span>
       </div>
     </div>
   );
@@ -24,6 +29,7 @@ export function Countdown() {
 export function hoursSaved(classes: number, files: number) { return Math.round(classes * 0.25 + files * 3); }
 
 export function TimeSaver() {
+  const offer = useOffer();
   const { g } = useGender();
   const [c, setC] = useState(24); const [f, setF] = useState(4);
   const h = hoursSaved(c, f);
@@ -42,16 +48,16 @@ export function TimeSaver() {
           <div className="text-sm">ساعة أسبوعيًا {t(g, "ترتاح", "ترتاحين")} فيها من أعباء التنسيق</div>
         </div>
       </div>
-      <a onClick={() => ttqTrack("InitiateCheckout", { content_name: "حاسبة توفير الوقت" })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي\nكود الخصم: ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad py-4 text-center font-bold text-accent-foreground shadow-elegant">{t(g, "وفّر وقتك واطلب ملفك الآن", "وفّري وقتك واطلبي ملفك الآن")} ←</a>
+      <a onClick={() => ttqTrack("InitiateCheckout", { content_name: "حاسبة توفير الوقت" })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad py-4 text-center font-bold text-accent-foreground shadow-elegant">{t(g, "وفّر وقتك واطلب ملفك الآن", "وفّري وقتك واطلبي ملفك الآن")} ←</a>
     </div>
   );
 }
 
 export function Guarantees() {
   const items = [
-    [ShieldCheck, "تعديل مجاني مفتوح", "نعدّل بلا حدود حتى يرضى المشرف/المشرفة"],
+    [ShieldCheck, "نعدّل حتى يطابق طلبك", "نعدّل على طلبك حتى يطابق ما اتفقنا عليه"],
     [Clock, "تسليم خلال 24 ساعة", "ملفك جاهز قبل ما تحتاجه"],
-    [BadgeCheck, "مطابقة لأحدث المعايير", "مطابقة لأحدث معايير الأداء الوظيفي وشواهد الإشراف المدرسي"],
+    [BadgeCheck, "مبنية على عناصر الأداء الوظيفي", "نرتّب شواهدك على عناصر الأداء الوظيفي الإحدى عشر"],
   ] as const;
   return (
     <div className="grid gap-3 sm:grid-cols-3">
@@ -66,11 +72,12 @@ export function Guarantees() {
 }
 
 export function StickyBar() {
+  const offer = useOffer();
   const { g } = useGender();
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border">
-      <a href="#builder" className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground">{t(g, "اطلب", "اطلبي")} ملفك الاحترافي بخصم 20٪</a>
-      <a onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })} aria-label="واتساب" href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋 كود ${TIKTOK_CODE}`)} target="_blank" rel="noreferrer" className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"><MessageCircle className="size-5" /></a>
+      <a href="#builder" className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground">{t(g, "اطلب", "اطلبي")} ملفك الاحترافي{offer ? " بخصم 20٪" : ""}</a>
+      <a onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })} aria-label="واتساب" href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋${offer ? ` كود ${TIKTOK_CODE}` : ""}`)} target="_blank" rel="noreferrer" className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"><MessageCircle className="size-5" /></a>
     </div>
   );
 }

@@ -2,6 +2,15 @@ export const WHATSAPP_NUMBER = "966599904143";
 export const IMPACT_REPORT_PRICE = 29;
 export const TIKTOK_CODE = "TIKTOK20";
 export const TIKTOK_DISCOUNT = 0.2;
+// Real end of the TIKTOK20 offer: end of the autumn break (Sunday 29 Nov 2026, Riyadh time).
+// Must match the coupon's expiry date in Salla.
+export const OFFER_END = new Date("2026-11-29T23:59:59+03:00");
+export const OFFER_END_LABEL = "الأحد 29 نوفمبر";
+export function isOfferActive(now: number = Date.now()) { return now < OFFER_END.getTime(); }
+/** WhatsApp line with the discount code, only while the offer runs. */
+export function codeLine(active: boolean, label = "كود الخصم") { return active ? `\n${label}: ${TIKTOK_CODE}` : ""; }
+export const UPLOAD_URL = "https://library.nivay.store/upload?utm_source=tiktok&utm_medium=bio&utm_campaign=studio_page&utm_content=upload";
+export const SALLA_RATING = "4.8";
 
 export function computeImpact(pre: number, post: number, maxScore = 100) {
   const gain = post - pre;

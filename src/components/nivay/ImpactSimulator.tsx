@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { computeImpact, waLink, IMPACT_REPORT_PRICE, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
+import { computeImpact, waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine } from "@/lib/nivay";
+import { useOffer } from "./Offer";
 
 function Field({ label, value, onChange, max }: { label: string; value: number; onChange: (n: number) => void; max: number }) {
   return (
@@ -11,11 +12,12 @@ function Field({ label, value, onChange, max }: { label: string; value: number; 
 }
 
 export function ImpactSimulator() {
+  const offer = useOffer();
   const [pre, setPre] = useState(55);
   const [post, setPost] = useState(82);
   const [n, setN] = useState(30);
   const r = computeImpact(pre, post);
-  const msg = `السلام عليكم نيفاي 🌿\nأرغب بتجهيز تقرير قياس أثر رسمي (PDF احترافي باسم المدرسة + باركود شواهد) بـ ${IMPACT_REPORT_PRICE} ر.س\n\n• عدد الطلاب: ${n}\n• متوسط القبلي: ${pre}\n• متوسط البعدي: ${post}\n• نسبة التحسن: ${r.gainPct.toFixed(1)}٪\n• مستوى الأثر: ${r.level}\n\nكود الخصم: ${TIKTOK_CODE}`;
+  const msg = `السلام عليكم نيفاي 🌿\nأرغب بتجهيز تقرير قياس أثر احترافي (PDF احترافي باسم المدرسة + باركود شواهد) بـ ${IMPACT_REPORT_PRICE} ر.س\n\n• عدد الطلاب: ${n}\n• متوسط القبلي: ${pre}\n• متوسط البعدي: ${post}\n• نسبة التحسن: ${r.gainPct.toFixed(1)}٪\n• مستوى الأثر: ${r.level}\n${codeLine(offer)}`;
   return (
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       <div className="grid gap-8 md:grid-cols-2">

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import adminImg from "@/assets/admin-performance-file.jpg.asset.json";
-import { waLink, TIKTOK_CODE, IMPACT_REPORT_PRICE, ttqTrack } from "@/lib/nivay";
+import { waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine } from "@/lib/nivay";
+import { useOffer } from "./Offer";
 
 type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" | "admin" | "survey" | "surveybar" | "newsletter" | "certificate" };
 type Sample = { id: string; tab: string; title: string; desc: string; photo?: string; pages: Page[] };
@@ -125,9 +126,10 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
   );
 }
 
-function orderMsg(s: Sample) { return `السلام عليكم نيفاي 🌿\nأبغى نفس نموذج «${s.title}» باسم مدرستي بـ ${IMPACT_REPORT_PRICE} ر.س\nكود الخصم: ${TIKTOK_CODE}`; }
+function orderMsg(s: Sample, offer: boolean) { return `السلام عليكم نيفاي 🌿\nأبغى نفس نموذج «${s.title}» باسم مدرستي بـ ${IMPACT_REPORT_PRICE} ر.س${codeLine(offer)}`; }
 
 function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: () => void }) {
+  const offer = useOffer();
   const pages: Page[] = s.photo ? [...s.pages, { kind: "photo", src: s.photo }] : s.pages;
   const [i, setI] = useState(start);
   const [z, setZ] = useState(1);
@@ -155,7 +157,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
       <div className="flex flex-wrap justify-center gap-2 px-3 pt-2">{pages.map((_, j) => <button key={j} onClick={() => { setZ(1); setI(j); }} className={`rounded-full px-3 py-1 text-xs ${j === i ? "bg-gold-grad text-accent-foreground" : "bg-primary-foreground/10"}`}>{p2(j)}</button>)}</div>
       <div className="flex items-center justify-between gap-2 p-3">
         <button aria-label="السابقة" onClick={() => go(-1)} className="rounded-full bg-primary-foreground/10 p-3"><ChevronRight /></button>
-        <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="flex-1 rounded-2xl bg-gold-grad py-3 text-center text-sm font-bold text-accent-foreground">اطلب هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
+        <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s, offer))} target="_blank" rel="noreferrer" className="flex-1 rounded-2xl bg-gold-grad py-3 text-center text-sm font-bold text-accent-foreground">اطلب هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
         <button aria-label="التالية" onClick={() => go(1)} className="rounded-full bg-primary-foreground/10 p-3"><ChevronLeft /></button>
       </div>
     </div>
@@ -163,6 +165,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
 }
 
 export function Samples() {
+  const offer = useOffer();
   const [tab, setTab] = useState(SAMPLES[0]!.id);
   const [open, setOpen] = useState<{ s: Sample; i: number } | null>(null);
   const s = SAMPLES.find((x) => x.id === tab)!;
@@ -185,7 +188,7 @@ export function Samples() {
           <div className="mt-4 grid grid-cols-3 gap-2">{s.pages.map((pg, j) => <button key={j} onClick={() => setOpen({ s, i: j })} className="group text-center text-xs"><div className="pointer-events-none"><A4 page={pg as Extract<Page, { kind: "a4" }>} /></div><span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-primary-foreground"><ZoomIn className="size-3" /> معاينة {j + 1}</span></button>)}</div>
           <div className="mt-auto space-y-2 pt-4">
             <button data-snd="open" onClick={() => setOpen({ s, i: 0 })} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary py-3 font-bold text-primary"><Maximize2 className="size-4" /> تكبير ومعاينة النموذج بالكامل</button>
-            <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
+            <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s, offer))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
           </div>
         </div>
       </div>

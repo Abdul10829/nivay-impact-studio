@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { computeImpact, discounted, waLink, IMPACT_REPORT_PRICE, ttqTrack } from "./nivay";
+import { computeImpact, discounted, waLink, IMPACT_REPORT_PRICE, ttqTrack, isOfferActive, UPLOAD_URL } from "./nivay";
 
 describe("nivay rules", () => {
   it("impact report costs 29 SAR", () => expect(IMPACT_REPORT_PRICE).toBe(29));
@@ -31,5 +31,15 @@ describe("nivay rules", () => {
   });
   it("keeps 0 as a real value instead of replacing it", () => {
     expect(trackWith({ value: 0 })["value"]).toBe(0);
+  });
+});
+
+describe("TIKTOK20 offer window", () => {
+  it("runs until the end of Sunday 29 Nov 2026 Riyadh time", () => {
+    expect(isOfferActive(new Date("2026-11-29T23:59:00+03:00").getTime())).toBe(true);
+    expect(isOfferActive(new Date("2026-11-30T00:00:01+03:00").getTime())).toBe(false);
+  });
+  it("upload link goes to the NIVAY Library upload page", () => {
+    expect(UPLOAD_URL.startsWith("https://library.nivay.store/upload")).toBe(true);
   });
 });
