@@ -10,7 +10,7 @@ describe("nivay rules", () => {
     expect(r.normalized).toBeCloseTo(0.6);
     expect(r.level).toBe("مرتفع");
   });
-  it("sends orders to 966532420360", () => expect(waLink("x")).toContain("wa.me/966532420360"));
+  it("sends orders to 966599904143", () => expect(waLink("x")).toContain("wa.me/966599904143"));
 
   const trackWith = (props?: Record<string, unknown>) => {
     const track = vi.fn();
