@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "966599904143";
+export const WHATSAPP_NUMBER = "966532420360";
 export const IMPACT_REPORT_PRICE = 29;
 export const TIKTOK_CODE = "TIKTOK20";
 export const TIKTOK_DISCOUNT = 0.2;
