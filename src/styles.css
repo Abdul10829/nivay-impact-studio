@@ -66,7 +66,7 @@
   --color-emerald: var(--emerald);
   --color-navy-deep: var(--navy-deep);
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", serif;
+  --font-display: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -128,3 +128,16 @@
 }
 html { scroll-behavior: smooth; }
 body { background-image: radial-gradient(60rem 30rem at 50% -5rem, color-mix(in oklab, var(--secondary) 16%, transparent), transparent 70%); background-repeat: no-repeat; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+
+/* Typography: IBM Plex Sans Arabic everywhere, tuned for easy reading on phones. */
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body { line-height: 1.85; font-weight: 400; font-size: 16px; }
+h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+h1 { line-height: 1.25; }
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+b, strong { font-weight: 700; }
+button, input, textarea, select { font-family: inherit; }
+input::placeholder, textarea::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.tabular-nums { font-variant-numeric: tabular-nums; }

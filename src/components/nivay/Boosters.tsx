@@ -14,13 +14,13 @@ export function Countdown() {
   const p = (x: number) => String(Math.floor(x)).padStart(2, "0");
   const s = (left ?? 0) / 1000;
   const days = Math.floor(s / 86400);
-  if (!offer || (left !== null && left <= 0)) return null;
+  if (!offer || left === null || left <= 0) return null;
   return (
     <div className="mx-auto mt-6 flex max-w-sm flex-col items-center justify-center gap-1 rounded-2xl border border-gold/40 bg-navy-deep/40 px-4 py-3 text-center">
       <span className="text-xs opacity-80">عرض {TIKTOK_CODE} ينتهي مع نهاية الإجازة ({OFFER_END_LABEL})، باقي</span>
       <div className="flex items-baseline gap-2 font-display text-gold tabular-nums" aria-live="off">
-        {days > 0 && <span className="whitespace-nowrap text-xl">{days} {days === 1 ? "يوم" : days === 2 ? "يومين" : days <= 10 ? "أيام" : "يوم"}</span>}
-        <span dir="ltr" className="whitespace-nowrap text-xl">{left === null ? "--:--:--" : `${p((s % 86400) / 3600)}:${p((s % 3600) / 60)}:${p(s % 60)}`}</span>
+        {days > 0 && <span className="whitespace-nowrap text-xl">{days === 1 ? "يوم" : days === 2 ? "يومين" : `${days} ${days <= 10 ? "أيام" : "يومًا"}`} و</span>}
+        <span dir="ltr" className="whitespace-nowrap text-xl">{`${p((s % 86400) / 3600)}:${p((s % 3600) / 60)}:${p(s % 60)}`}</span>
       </div>
     </div>
   );
@@ -46,6 +46,7 @@ export function TimeSaver() {
           <div className="text-sm opacity-80">{t(g, "ستوفّر", "ستوفّرين")} تقريبًا</div>
           <div className="font-display text-6xl text-gold">{h}</div>
           <div className="text-sm">ساعة أسبوعيًا {t(g, "ترتاح", "ترتاحين")} فيها من أعباء التنسيق</div>
+          <p className="mt-3 text-xs opacity-75">طريقة الحساب: ربع ساعة توثيق لكل حصة + 3 ساعات لكل تقرير أو ملف.</p>
         </div>
       </div>
       <a onClick={() => ttqTrack("InitiateCheckout", { content_name: "حاسبة توفير الوقت" })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad py-4 text-center font-bold text-accent-foreground shadow-elegant">{t(g, "وفّر وقتك واطلب ملفك الآن", "وفّري وقتك واطلبي ملفك الآن")} ←</a>
@@ -57,7 +58,7 @@ export function Guarantees() {
   const items = [
     [ShieldCheck, "نعدّل حتى يطابق طلبك", "نعدّل على طلبك حتى يطابق ما اتفقنا عليه"],
     [Clock, "تسليم خلال 24 ساعة", "ملفك جاهز قبل ما تحتاجه"],
-    [BadgeCheck, "مبنية على عناصر الأداء الوظيفي", "نرتّب شواهدك على عناصر الأداء الوظيفي الإحدى عشر"],
+    [BadgeCheck, "مبنية على عناصر الأداء الوظيفي", "نرتّب شواهدك على عناصر الأداء الوظيفي الأحد عشر"],
   ] as const;
   return (
     <div className="grid gap-3 sm:grid-cols-3">

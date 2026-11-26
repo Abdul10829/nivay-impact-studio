@@ -12,7 +12,7 @@ export function GenderToggle() {
   return (
     <div className="inline-flex rounded-full bg-primary-foreground/10 p-1 text-sm" role="group" aria-label="اختر النسخة">
       {(["m", "f"] as G[]).map((k) => (
-        <button key={k} onClick={() => setG(k)} aria-pressed={g === k} className={`rounded-full px-4 py-1.5 transition ${g === k ? "bg-gold-grad font-bold text-accent-foreground" : ""}`}>
+        <button type="button" key={k} onClick={() => setG(k)} aria-pressed={g === k} className={`rounded-full px-4 py-1.5 transition ${g === k ? "bg-gold-grad font-bold text-accent-foreground" : ""}`}>
           {k === "m" ? "أنا معلم" : "أنا معلمة"}
         </button>
       ))}

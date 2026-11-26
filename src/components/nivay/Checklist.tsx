@@ -15,7 +15,7 @@ export function Checklist() {
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       <div className="grid gap-3 sm:grid-cols-2">
         {ITEMS.map((it, i) => (
-          <button key={it} onClick={() => toggle(i)} className={`flex items-center gap-3 rounded-2xl border p-4 text-right transition ${have.has(i) ? "border-secondary bg-secondary/10" : "bg-background"}`}>
+          <button type="button" key={it} aria-pressed={have.has(i)} onClick={() => toggle(i)} className={`flex items-center gap-3 rounded-2xl border p-4 text-right transition ${have.has(i) ? "border-secondary bg-secondary/10" : "bg-background"}`}>
             <span className={`grid size-6 shrink-0 place-items-center rounded-md border ${have.has(i) ? "border-secondary bg-secondary text-secondary-foreground" : ""}`}>{have.has(i) && <Check className="size-4" />}</span>
             {it}
           </button>
@@ -24,7 +24,7 @@ export function Checklist() {
       <div className="mt-6">
         <div className="mb-2 flex justify-between text-sm"><span>جاهزية ملفك</span><b>{pct}٪</b></div>
         <div className="h-3 overflow-hidden rounded-full bg-muted"><div className="h-full bg-secondary transition-all duration-500" style={{ width: `${pct}%` }} /></div>
-        <p className="mt-3 text-sm text-muted-foreground">{missing.length ? `ينقصك ${missing.length} من ${ITEMS.length} عناصر — لا تقلق، نكمّلها عنك.` : "ملفك مكتمل! نقدر نرفعه لمستوى احترافي بهوية مدرستك."}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{missing.length ? `ينقصك ${missing.length} من ${ITEMS.length} عناصر، ولا تشيل هم، نكمّلها عنك.` : "ملفك مكتمل! نقدر نرفعه لمستوى احترافي بهوية مدرستك."}</p>
       </div>
       <a onClick={() => ttqTrack("Contact", { content_name: "إكمال ملف الإنجاز" })} href={waLink(`السلام عليكم نيفاي، أبغى أكمّل نواقص ملف الإنجاز خلال 24 ساعة:\n${missing.map((m) => "• " + m).join("\n") || "ملفي مكتمل وأبغى تنسيقه باحترافية"}\n${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-primary px-5 py-4 text-center font-bold text-primary-foreground transition active:scale-[.98]">
         كمّل النواقص مع نيفاي في 24 ساعة ←

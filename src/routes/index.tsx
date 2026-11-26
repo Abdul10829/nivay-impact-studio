@@ -7,11 +7,11 @@ import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { Samples } from "@/components/nivay/Samples";
 import { Countdown, TimeSaver, Guarantees, StickyBar } from "@/components/nivay/Boosters";
-import { GenderProvider, GenderToggle } from "@/components/nivay/Gender";
+import { GenderProvider, GenderToggle, useGender, t } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
 import { Testimonials } from "@/components/nivay/Testimonials";
 import { OfferProvider, useOffer } from "@/components/nivay/Offer";
-import { waLink, discounted, TIKTOK_CODE, ttqTrack, isOfferActive, codeLine, SALLA_RATING } from "@/lib/nivay";
+import { waLink, discounted, TIKTOK_CODE, ttqTrack, isOfferActive, codeLine, SALLA_RATING, UPLOAD_URL } from "@/lib/nivay";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,6 +47,11 @@ function Section({ id, kicker, title, sub, children }: { id: string; kicker: str
   );
 }
 
+function HeroSub() {
+  const { g } = useGender();
+  return <p className="mx-auto mt-4 max-w-lg text-lg opacity-90">{t(g, "ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك.", "ندري إن وقتك ضيق والمطالب كثيرة. خلّي التوثيق علينا، وركّزي أنتِ على طالباتك.")}</p>;
+}
+
 function Index() {
   const offer = useOffer();
   return (
@@ -63,7 +68,7 @@ function Index() {
             <div className="mb-4"><GenderToggle /></div>
             {offer && <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-xs text-gold"><Sparkles className="size-3" /> خاص لجمهور تيك توك: خصم 20٪ بكود {TIKTOK_CODE}</span>}
             <h1 className="mt-5 font-display text-4xl leading-tight sm:text-6xl">شواهدك وملفك وأثرك..<br /><span className="text-gold">بضغطة زر</span></h1>
-            <p className="mx-auto mt-4 max-w-lg opacity-85">ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك.</p>
+            <HeroSub />
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="#impact" className="rounded-2xl bg-gold-grad px-6 py-4 font-bold text-accent-foreground shadow-elegant">احسب أثرك مجانًا الآن</a>
               <a href="#samples" className="rounded-2xl border-2 border-gold px-6 py-4 font-bold text-gold">شاهد نماذج التقارير الجاهزة ↓</a>
@@ -97,7 +102,7 @@ function Index() {
       <Section id="proof" kicker="الفرق واضح" title="من فوضى الأوراق إلى تقرير يُفتخر به" sub="اسحب الشريط وشوف الفرق بنفسك.">
         <BeforeAfter />
       </Section>
-      <Section id="products" kicker="الأكثر طلبًا" title="منتجات نيفاي" sub="الأسعار من متجرنا في سلة، والدفع آمن هناك.">
+      <Section id="products" kicker="من متجرنا في سلة" title="منتجات نيفاي" sub="الأسعار من متجرنا في سلة، والدفع آمن هناك.">
         <div className="grid gap-4 sm:grid-cols-2">
           {PRODUCTS.map((p, i) => (
             <div key={p.name} className="relative flex flex-col rounded-3xl border bg-card p-5 shadow-elegant">
@@ -118,7 +123,7 @@ function Index() {
           <a onClick={() => ttqTrack("Contact", { content_name: "هدايا مجانية" })} href={waLink("أبغى الهدايا المجانية للمعلمين من نيفاي 🎁")} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها</a>
         </div>
       </Section>
-      <Section id="builder" kicker="طلب ذكي" title="جهّز طلبك في أقل من دقيقة" sub="اختر نوع الملف، عبّي الأساسيات، ونستلم طلبك على واتساب مرتبًا.">
+      <Section id="builder" kicker="طلب ذكي" title="جهّز طلبك في أقل من دقيقة" sub="اختر نوع الملف، عبّئ الأساسيات، ونستلم طلبك على واتساب مرتبًا.">
         <SmartBuilder />
       </Section>
 
@@ -151,7 +156,15 @@ function Index() {
         </div>
       </Section>
 
-      <footer className="py-8 text-center text-sm text-muted-foreground">© نيفاي NIVAY — صُنع بحب للمعلم والمعلمة في السعودية</footer>
+      <footer className="mx-auto max-w-5xl px-4 py-10 text-center text-sm text-muted-foreground">
+        <div className="mb-4 flex flex-wrap justify-center gap-3">
+          <a href="https://nivay.store" target="_blank" rel="noreferrer" className="rounded-full border px-4 py-2 font-bold text-primary">متجر نيفاي في سلة</a>
+          <a onClick={() => ttqTrack("Contact", { content_name: "واتساب الفوتر" })} href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="rounded-full border px-4 py-2 font-bold text-primary">تواصل على واتساب</a>
+          <a href={UPLOAD_URL} target="_blank" rel="noreferrer" className="rounded-full border px-4 py-2 font-bold text-primary">رفع الملفات</a>
+        </div>
+        <p>© نيفاي NIVAY — صُنع بحب للمعلم والمعلمة في السعودية</p>
+        <p className="mt-1 text-xs">نيفاي جهة خاصة، وملفاتنا ليست صادرة عن وزارة التعليم.</p>
+      </footer>
 
       <StickyBar />
       <SoundToggle />

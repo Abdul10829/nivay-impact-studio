@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { computeImpact, waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine } from "@/lib/nivay";
+import { computeImpact, waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine, discounted } from "@/lib/nivay";
 import { useOffer } from "./Offer";
 
 function Field({ label, value, onChange, max }: { label: string; value: number; onChange: (n: number) => void; max: number }) {
@@ -17,7 +17,8 @@ export function ImpactSimulator() {
   const [post, setPost] = useState(82);
   const [n, setN] = useState(30);
   const r = computeImpact(pre, post);
-  const msg = `السلام عليكم نيفاي 🌿\nأرغب بتجهيز تقرير قياس أثر احترافي (PDF احترافي باسم المدرسة + باركود شواهد) بـ ${IMPACT_REPORT_PRICE} ر.س\n\n• عدد الطلاب: ${n}\n• متوسط القبلي: ${pre}\n• متوسط البعدي: ${post}\n• نسبة التحسن: ${r.gainPct.toFixed(1)}٪\n• مستوى الأثر: ${r.level}\n${codeLine(offer)}`;
+  const price = offer ? discounted(IMPACT_REPORT_PRICE) : IMPACT_REPORT_PRICE;
+  const msg = `السلام عليكم نيفاي 🌿\nأرغب بتجهيز تقرير قياس أثر احترافي (PDF احترافي باسم المدرسة + باركود شواهد) بـ ${price} ر.س\n\n• عدد الطلاب: ${n}\n• متوسط القبلي: ${pre}\n• متوسط البعدي: ${post}\n• نسبة التحسن: ${r.gainPct.toFixed(1)}٪\n• مستوى الأثر: ${r.level}\n${codeLine(offer)}`;
   return (
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       <div className="grid gap-8 md:grid-cols-2">
@@ -42,12 +43,12 @@ export function ImpactSimulator() {
             ))}
           </div>
           <p className="mt-3 text-center text-sm text-muted-foreground">
-            {r.gain > 0 ? `طلابك الـ${n} تقدّموا ${r.gain} درجة في المتوسط — هذا أثر يستحق أن يُوثَّق.` : "عدّل الدرجات لترى أثرك."}
+            {r.gain > 0 ? `طلابك الـ${n} تقدّموا ${r.gain} درجة في المتوسط، وهذا أثر يستحق أن يُوثَّق.` : "حرّك المؤشرات لترى أثرك."}
           </p>
         </div>
       </div>
       <a onClick={() => ttqTrack("InitiateCheckout", { content_name: "تقرير قياس الأثر", value: IMPACT_REPORT_PRICE })} href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad px-5 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">
-        جهّز تقرير هذا الأثر رسميًا بملف PDF احترافي باسم مدرستك وبباركود شواهد بـ {IMPACT_REPORT_PRICE} ر.س فقط ←
+        جهّز تقرير هذا الأثر رسميًا بملف PDF احترافي باسم مدرستك وبباركود شواهد بـ {price} ر.س{offer ? ` بدل ${IMPACT_REPORT_PRICE}` : ""} ←
       </a>
     </div>
   );

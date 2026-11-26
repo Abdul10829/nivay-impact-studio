@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import adminImg from "@/assets/admin-performance-file.jpg.asset.json";
-import { waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine } from "@/lib/nivay";
+import { waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine, discounted } from "@/lib/nivay";
 import { useOffer } from "./Offer";
 
 type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" | "admin" | "survey" | "surveybar" | "newsletter" | "certificate" };
@@ -56,7 +56,7 @@ function QR({ seed = 1 }: { seed?: number }) {
   return <div className="grid aspect-square w-full grid-cols-9 gap-px bg-card p-1">{cells.map((c, i) => <span key={i} className={c ? "bg-primary" : ""} />)}</div>;
 }
 
-export function A4({ page, school = "............" }: { page: Extract<Page, { kind: "a4" }>; school?: string }) {
+export function A4({ page, school = "اسم مدرستك" }: { page: Extract<Page, { kind: "a4" }>; school?: string }) {
   return (
     <div className="aspect-[1/1.414] w-full overflow-hidden rounded-sm bg-card text-[clamp(6px,1.6cqw,11px)] text-foreground shadow-elegant ring-1 ring-border [container-type:inline-size]">
       <div className="flex items-center justify-between bg-royal px-[4%] py-[3%] text-primary-foreground">
@@ -67,7 +67,7 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
       <div className="relative space-y-[3cqw] p-[5%]">
         <div aria-hidden className="absolute left-[5%] top-[3cqw] grid size-[13cqw] -rotate-12 place-items-center rounded-full border-2 border-double border-secondary text-center text-[0.8em] leading-tight text-secondary opacity-80">نموذج نيفاي<br />تدقيق وضمان<br />الجودة</div>
         <h4 className="text-center font-display text-[1.6em] text-primary">{page.title}</h4>
-        {page.variant !== "certificate" && <div className="grid grid-cols-3 gap-[1.5cqw] text-center">{[["المعلم/ة","أ. ......"],["المادة","لغتي"],["الفصل","الرابع/ أ"]].map(([t,v]) => <div key={t} className="rounded bg-muted p-[1cqw]">{t}: <b>{v}</b></div>)}</div>}
+        {page.variant !== "certificate" && <div className="grid grid-cols-3 gap-[1.5cqw] text-center">{[["المعلم/ة","أ. اسمك"],["المادة","لغتي"],["الفصل","الرابع/ أ"]].map(([t,v]) => <div key={t} className="rounded bg-muted p-[1cqw]">{t}: <b>{v}</b></div>)}</div>}
         {page.variant === "chart" && <>
           <div className="grid grid-cols-3 gap-[1.5cqw] text-center">{[["متوسط القبلي","54.5"],["متوسط البعدي","82.8"],["الكسب المعدّل (هيك)","0.62"]].map(([a,b]) => <div key={a} className="rounded border border-gold/60 p-[1cqw]"><div className="opacity-70">{a}</div><b className="text-[1.4em] text-secondary">{b}</b></div>)}</div>
           <div className="flex h-[32cqw] items-end justify-around rounded bg-muted p-[2cqw] pb-0">{[[52,81,"الفهم"],[47,78,"المسائل"],[58,84,"الناقد"],[61,88,"التواصل"]].map(([a,b,l]) => <div key={l as string} className="flex h-full w-[18%] flex-col justify-end"><div className="flex h-full items-end gap-[3%]"><div style={{ height: `${a}%` }} className="flex-1 rounded-t bg-muted-foreground/40" /><div style={{ height: `${b}%` }} className="flex-1 rounded-t bg-secondary" /></div><div className="text-center">{l}</div></div>)}</div>
@@ -126,7 +126,7 @@ export function A4({ page, school = "............" }: { page: Extract<Page, { ki
   );
 }
 
-function orderMsg(s: Sample, offer: boolean) { return `السلام عليكم نيفاي 🌿\nأبغى نفس نموذج «${s.title}» باسم مدرستي بـ ${IMPACT_REPORT_PRICE} ر.س${codeLine(offer)}`; }
+function orderMsg(s: Sample, offer: boolean) { return `السلام عليكم نيفاي 🌿\nأبغى نفس نموذج «${s.title}» باسم مدرستي${s.id === "impact" ? ` بـ ${offer ? discounted(IMPACT_REPORT_PRICE) : IMPACT_REPORT_PRICE} ر.س` : ""}${codeLine(offer)}`; }
 
 function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: () => void }) {
   const offer = useOffer();
@@ -157,7 +157,7 @@ function Lightbox({ s, start, onClose }: { s: Sample; start: number; onClose: ()
       <div className="flex flex-wrap justify-center gap-2 px-3 pt-2">{pages.map((_, j) => <button key={j} onClick={() => { setZ(1); setI(j); }} className={`rounded-full px-3 py-1 text-xs ${j === i ? "bg-gold-grad text-accent-foreground" : "bg-primary-foreground/10"}`}>{p2(j)}</button>)}</div>
       <div className="flex items-center justify-between gap-2 p-3">
         <button aria-label="السابقة" onClick={() => go(-1)} className="rounded-full bg-primary-foreground/10 p-3"><ChevronRight /></button>
-        <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s, offer))} target="_blank" rel="noreferrer" className="flex-1 rounded-2xl bg-gold-grad py-3 text-center text-sm font-bold text-accent-foreground">اطلب هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
+        <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s, offer))} target="_blank" rel="noreferrer" className="flex-1 rounded-2xl bg-gold-grad py-3 text-center text-sm font-bold text-accent-foreground">اطلب هذا النموذج باسم مدرستك{s.id === "impact" ? ` بـ ${offer ? discounted(IMPACT_REPORT_PRICE) : IMPACT_REPORT_PRICE} ر.س` : ""}</a>
         <button aria-label="التالية" onClick={() => go(1)} className="rounded-full bg-primary-foreground/10 p-3"><ChevronLeft /></button>
       </div>
     </div>
