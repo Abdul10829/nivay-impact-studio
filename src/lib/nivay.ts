@@ -1,4 +1,6 @@
 export const WHATSAPP_NUMBER = "966599904143";
+/** Second line: the NIVAY smart assistant (instant replies around the clock, owner takes over when needed). */
+export const ASSISTANT_NUMBER = "966532420360";
 export const IMPACT_REPORT_PRICE = 29;
 export const TIKTOK_CODE = "TIKTOK20";
 export const TIKTOK_DISCOUNT = 0.2;
@@ -31,6 +33,10 @@ export function computeImpact(pre: number, post: number, maxScore = 100) {
 
 export function discounted(price: number) {
   return Math.round(price * (1 - TIKTOK_DISCOUNT) * 100) / 100;
+}
+
+export function assistantLink(text: string) {
+  return `https://wa.me/${ASSISTANT_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
 export function waLink(text: string) {

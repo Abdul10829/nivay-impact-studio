@@ -1,10 +1,11 @@
 import { Instagram, Mail, MessageCircle, Phone, ShieldCheck, Store, Send } from "lucide-react";
-import { ttqTrack, waLink, UPLOAD_URL } from "@/lib/nivay";
+import { assistantLink, ttqTrack, waLink, UPLOAD_URL } from "@/lib/nivay";
 import { ShareWithColleague } from "./Marketing";
 
 // Real store data (Salla store settings, 27 Nov 2026).
 const FREELANCE_NO = "FL-715921113";
 const PHONE = "+966599904143";
+const ASSISTANT_PHONE = "+966532420360";
 const EMAIL = "Nivaystore5@gmail.com";
 
 const TikTok = (p: { className?: string }) => (
@@ -48,6 +49,18 @@ export function TrustFooter() {
                 <Icon className="size-5" />
               </a>
             ))}
+          </div>
+          <div className="mx-auto mt-5 grid max-w-md gap-2 text-right sm:grid-cols-2">
+            <a href={assistantLink("السلام عليكم نيفاي")} target="_blank" rel="noreferrer" onClick={() => ttqTrack("Contact", { content_name: "المساعد الذكي" })}
+              className="flex items-center gap-3 rounded-2xl border-2 border-primary/15 bg-card p-3 shadow-sm transition hover:border-gold">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"><MessageCircle className="size-5" /></span>
+              <span><b className="block text-sm text-primary">مساعد نيفاي · رد فوري</b><span dir="ltr" className="text-sm font-bold text-foreground">{ASSISTANT_PHONE.replace("+966", "0")}</span></span>
+            </a>
+            <a href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" onClick={() => ttqTrack("Contact", { content_name: "خدمة العملاء" })}
+              className="flex items-center gap-3 rounded-2xl border-2 border-primary/15 bg-card p-3 shadow-sm transition hover:border-gold">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blush text-secondary"><MessageCircle className="size-5" /></span>
+              <span><b className="block text-sm text-primary">خدمة العملاء</b><span dir="ltr" className="text-sm font-bold text-foreground">{PHONE.replace("+966", "0")}</span></span>
+            </a>
           </div>
           <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             <a href={`tel:${PHONE}`} className="flex items-center gap-1.5 font-bold text-foreground"><Phone className="size-4 text-primary" /><span dir="ltr">{PHONE.replace("+966", "0")}</span></a>
