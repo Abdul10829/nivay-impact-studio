@@ -16,3 +16,15 @@ describe("store sounds", () => {
     });
   }
 });
+
+import { synthMusic, MUSIC_SR, MUSIC_SECONDS } from "./musicSynth";
+describe("welcome music loop", () => {
+  it("is a ~23s seamless, gentle loop", () => {
+    const m = synthMusic();
+    expect(m.length).toBe(Math.round(MUSIC_SECONDS * MUSIC_SR));
+    const peak = m.reduce((a, x) => Math.max(a, Math.abs(x)), 0);
+    expect(peak).toBeCloseTo(0.6, 2);
+    // seamless: the jump from last sample to first is tiny
+    expect(Math.abs(m[m.length - 1]! - m[0]!)).toBeLessThan(0.08);
+  });
+});
