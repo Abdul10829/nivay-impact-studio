@@ -1,6 +1,6 @@
 // Pure sound synthesis (no DOM) so it can be unit-tested and rendered to WAV previews.
 // Designed for phone speakers: energy sits in 700–3500 Hz, short and clear, never harsh.
-export type SoundKind = "pop" | "open" | "win" | "copy";
+export type SoundKind = "pop" | "open" | "win" | "copy" | "welcome";
 export const SR = 44100;
 
 type Tone = { f: number; at: number; dur: number; vol: number; bell?: boolean };
@@ -35,6 +35,20 @@ function addTick(buf: Float32Array, at: number, vol: number) {
   }
 }
 
+/** Songbird chirp: fast pitch glide with a little warble, like a small bird's "tweet". */
+function addChirp(buf: Float32Array, at: number, dur: number, f0: number, f1: number, vol: number) {
+  const start = Math.floor(at * SR), n = Math.min(buf.length - start, Math.floor(dur * SR));
+  let phase = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR, x = t / dur;
+    const glide = f0 + (f1 - f0) * Math.sin((Math.PI / 2) * x); // eased sweep
+    const f = glide * (1 + 0.035 * Math.sin(2 * Math.PI * 38 * t)); // warble
+    phase += (2 * Math.PI * f) / SR;
+    const env = Math.sin(Math.PI * Math.min(1, x)) ** 1.6;
+    buf[start + i]! += vol * env * (Math.sin(phase) + 0.12 * Math.sin(2 * phase));
+  }
+}
+
 function normalize(buf: Float32Array, peak: number) {
   let m = 0;
   for (let i = 0; i < buf.length; i++) m = Math.max(m, Math.abs(buf[i]!));
@@ -58,6 +72,16 @@ export function synth(kind: SoundKind): Float32Array {
     case "copy": { // discount code copied: quick sparkle
       const b = new Float32Array(Math.floor(0.4 * SR));
       [1568, 2093, 2637].forEach((f, i) => addTone(b, { f, at: i * 0.045, dur: 0.3, vol: 0.7 - i * 0.1 }));
+      return normalize(b, 0.7);
+    }
+    case "welcome": { // site welcome: soft two-note greeting, then a little bird "tweet-tweet-tweeee"
+      const b = new Float32Array(Math.floor(1.5 * SR));
+      addTone(b, { f: 1046.5, at: 0, dur: 0.6, vol: 0.45 });
+      addTone(b, { f: 1568, at: 0.12, dur: 0.75, vol: 0.4 });
+      addChirp(b, 0.5, 0.075, 2900, 4300, 0.55);
+      addChirp(b, 0.62, 0.075, 3000, 4400, 0.5);
+      addChirp(b, 0.78, 0.2, 4600, 3100, 0.6);
+      addChirp(b, 1.05, 0.09, 3300, 4800, 0.35);
       return normalize(b, 0.7);
     }
     case "win": { // WhatsApp / store: bright "order placed" chime (G5 · C6 · E6 · G6)

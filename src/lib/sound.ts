@@ -53,12 +53,27 @@ export function play(k: SoundKind) {
   } catch { /* never break the page */ }
 }
 
+const WELCOME_KEY = "nv-welcomed";
+/** Welcome tweet once per visit: on load if the browser allows sound, otherwise on the first tap anywhere. */
+function welcome() {
+  try { if (sessionStorage.getItem(WELCOME_KEY)) return false; sessionStorage.setItem(WELCOME_KEY, "1"); } catch { /* private mode */ }
+  play("welcome");
+  return true;
+}
+
 /** Global sounds: WhatsApp/store links = win, sample previews = open, code copy = copy, other buttons = pop. */
 export function installSounds() {
-  const onGesture = () => unlock();
+  let welcomed = false, welcomedAt = 0;
+  const onGesture = () => { unlock(); if (!welcomed) { welcomed = true; if (soundOn() && welcome()) welcomedAt = Date.now(); } };
+  // Some desktop browsers allow sound without a tap: greet right away when they do.
+  try {
+    const c = ac();
+    if (c && c.state === "running" && soundOn()) { welcomed = true; welcome(); }
+  } catch { /* ignore */ }
   const onClick = (e: MouseEvent) => {
     const t = e.target as HTMLElement | null;
     if (!t?.closest || t.closest("[data-nosnd]")) return;
+    if (Date.now() - welcomedAt < 600 && !t.closest('a[href*="wa.me"], a[href*="nivay.store"]')) return; // let the welcome play alone
     if (t.closest('a[href*="wa.me"], a[href*="nivay.store"]')) play("win");
     else if (t.closest("[data-snd=copy]")) play("copy");
     else if (t.closest("[data-snd=open]")) play("open");

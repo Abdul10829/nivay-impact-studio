@@ -5,7 +5,8 @@ import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
 import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { Samples, HeroShowcase } from "@/components/nivay/Samples";
-import { CopyCode, ShareWithColleague } from "@/components/nivay/Marketing";
+import { CopyCode } from "@/components/nivay/Marketing";
+import { TrustFooter } from "@/components/nivay/TrustFooter";
 import { Countdown, TimeSaver, Guarantees, StickyBar } from "@/components/nivay/Boosters";
 import { GenderProvider, GenderToggle, useGender, t } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/")({
   component: Page,
 });
 
-const FAQS: [string, string][] = [["كم مدة التسليم؟","نتفق معك على المتطلبات أولًا، ثم نرسل لك رابط الدفع، وبعد الدفع نبدأ العمل على ملفك مباشرة. وقت التنفيذ يختلف بحسب حجم الطلب."],["هل يكون الملف باسم مدرستي؟","نعم، نضع اسمك واسم مدرستك ومادتك وفصلك وبياناتك كاملة."],["بأي صيغة يوصلني؟","بالصيغة اللي تناسبك: PDF جاهز للطباعة والرفع، أو Word أو PowerPoint أو Excel قابلة للتعديل، أو صور، أو رابط إلكتروني. قل لنا وش تحتاج ونجهزه لك."],["هل يمكن التعديل بعد الاستلام؟","نعم، نعدّل على طلبك حتى يطابق ما اتفقنا عليه. وأي إضافة خارج الطلب الأصلي تُعامل كخدمة مستقلة."],["كيف أدفع؟","عبر متجر نيفاي في سلة أو بالتنسيق على واتساب، ولا تدفع إلا بعد تأكيد التفاصيل."],["هل النماذج مطابقة لما يطلبه المشرف؟","نرتّب شواهدك وتقاريرك على عناصر الأداء الوظيفي بالشكل الذي يُطلب عادةً في المدارس. نيفاي جهة خاصة، وملفاتنا ليست صادرة عن وزارة التعليم."],["كيف أرسل صوري وملفاتي؟","من صفحة رفع الملفات: ترفع كل شيء مرة وحدة، ونستلمه مرتبًا مع طلبك."]];
+const FAQS: [string, string][] = [["كيف أطلب؟", "اختر الخدمة وراسلنا على واتساب، ونرسل لك قائمة باللي يحتاجه ملفك. وإذا اكتملت بياناتك نرسل لك رابط الدفع."], ["كيف أدفع؟", "برابط دفع آمن من متجرنا في سلة، نرسله لك بعد ما نتفق على متطلباتك. يعني ما تدفع إلا وأنت متأكد من كل التفاصيل."], ["كم مدة التسليم؟", "نبدأ على ملفك فور الدفع ونسلّمك أول ما يجهز. المدة تختلف حسب حجم الطلب، ونتفق عليها معك عند تأكيد الطلب."], ["بأي صيغة يوصلني الملف؟", "بالصيغة اللي تناسبك: PDF جاهز للطباعة والرفع، أو Word أو PowerPoint أو Excel قابلة للتعديل، أو صور، أو رابط إلكتروني."], ["هل يكون الملف باسمي واسم مدرستي؟", "إيه، نكتب اسمك واسم مدرستك ومادتك وفصلك مثل ما تبيها بالضبط."], ["كيف أرسل صوري وملفاتي؟", "على واتساب، أو من صفحة رفع الملفات، أو برابط مجلد Drive. وإذا كانت ملخبطة أرسلها مثل ما هي ونرتبها لك."], ["أقدر أعدّل بعد ما أستلم؟", "إيه، نعدّل لين يطابق الملف اللي اتفقنا عليه. وأي إضافة جديدة خارج الطلب نسعّرها لك كخدمة منفصلة."], ["هل الملف يطابق اللي يطلبه المشرف؟", "نرتّب شواهدك وتقاريرك على عناصر الأداء الوظيفي بالشكل المعتاد في المدارس، وإذا عندك نموذج من مدرستك نمشي عليه."]];
 
 function Page() {
   const { offerActive } = Route.useLoaderData();
@@ -168,7 +169,7 @@ function Index() {
           ))}
         </div>
       </Section>
-      <Section id="faq" kicker="أسئلة شائعة" title="قبل ما تطلب.. هذي إجاباتك" sub="كل اللي يدور في بالك، باختصار.">
+      <Section id="faq" kicker="أسئلة شائعة" title="قبل ما تطلب.. هذي أجوبة أسئلتك" sub="كل اللي يدور في بالك، بإجابة قصيرة وواضحة.">
         <div className="space-y-2">
           {FAQS.map(([q,a]) => (
             <details key={q} className="rounded-2xl border bg-card p-4 shadow-elegant"><summary className="cursor-pointer font-bold text-primary">{q}</summary><p className="mt-2 text-sm text-muted-foreground">{a}</p></details>
@@ -176,16 +177,7 @@ function Index() {
         </div>
       </Section>
 
-      <footer className="mx-auto max-w-5xl px-4 py-10 text-center text-sm text-muted-foreground">
-        <div className="mb-4 flex flex-wrap justify-center gap-3">
-          <a href="https://nivay.store" target="_blank" rel="noreferrer" className="rounded-full border px-4 py-2 font-bold text-primary">متجر نيفاي في سلة</a>
-          <a onClick={() => ttqTrack("Contact", { content_name: "واتساب الفوتر" })} href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="rounded-full border px-4 py-2 font-bold text-primary">تواصل على واتساب</a>
-          <a href={UPLOAD_URL} target="_blank" rel="noreferrer" className="rounded-full border px-4 py-2 font-bold text-primary">رفع الملفات</a>
-        </div>
-        <ShareWithColleague className="mb-5" content="footer" text="شوفي هالصفحة 👇 تحسبين فيها أثرك مجانًا وتشوفين نماذج ملف الإنجاز والتقارير بالباركود" />
-        <p>© نيفاي NIVAY — صُنع بحب للمعلم والمعلمة في السعودية</p>
-        <p className="mt-1 text-xs">نيفاي جهة خاصة، وملفاتنا ليست صادرة عن وزارة التعليم.</p>
-      </footer>
+      <TrustFooter />
 
       <StickyBar />
     </main>
