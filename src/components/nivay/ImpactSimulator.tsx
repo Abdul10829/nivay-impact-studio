@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { computeImpact, waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine, discounted } from "@/lib/nivay";
 import { useOffer } from "./Offer";
+import { ShareWithColleague } from "./Marketing";
 
 function Field({ label, value, onChange, max }: { label: string; value: number; onChange: (n: number) => void; max: number }) {
   return (
@@ -50,6 +51,7 @@ export function ImpactSimulator() {
       <a onClick={() => ttqTrack("InitiateCheckout", { content_name: "تقرير قياس الأثر", value: IMPACT_REPORT_PRICE })} href={waLink(msg)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad px-5 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">
         جهّز تقرير هذا الأثر رسميًا بملف PDF احترافي باسم مدرستك وبباركود شواهد بـ {price} ر.س{offer ? ` بدل ${IMPACT_REPORT_PRICE}` : ""} ←
       </a>
+      <ShareWithColleague className="mt-3 w-full" content="impact_calc" text="جربي حاسبة قياس الأثر المجانية 👇 تحطين متوسط القبلي والبعدي وتطلع لك نسبة التحسن ومستوى الأثر" />
     </div>
   );
 }

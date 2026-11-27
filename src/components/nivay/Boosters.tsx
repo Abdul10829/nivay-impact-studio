@@ -3,6 +3,7 @@ import { ShieldCheck, Clock, BadgeCheck, MessageCircle } from "lucide-react";
 import { waLink, TIKTOK_CODE, ttqTrack, OFFER_END, OFFER_END_LABEL, codeLine } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
 import { useOffer } from "./Offer";
+import { SoundToggle } from "./SoundToggle";
 
 export function Countdown() {
   const offer = useOffer();
@@ -16,9 +17,9 @@ export function Countdown() {
   const days = Math.floor(s / 86400);
   if (!offer || left === null || left <= 0) return null;
   return (
-    <div className="mx-auto mt-6 flex max-w-sm flex-col items-center justify-center gap-1 rounded-2xl border border-gold/40 bg-navy-deep/40 px-4 py-3 text-center">
-      <span className="text-xs opacity-80">عرض {TIKTOK_CODE} ينتهي مع نهاية الإجازة ({OFFER_END_LABEL})، باقي</span>
-      <div className="flex items-baseline gap-2 font-display text-gold tabular-nums" aria-live="off">
+    <div className="mx-auto mt-6 flex max-w-sm flex-col items-center justify-center gap-1 rounded-2xl border border-primary/15 bg-card/75 px-4 py-3 text-center shadow-sm backdrop-blur md:mx-0">
+      <span className="text-xs text-muted-foreground">عرض {TIKTOK_CODE} ينتهي مع نهاية الإجازة ({OFFER_END_LABEL})، باقي</span>
+      <div className="flex items-baseline gap-2 font-display text-secondary tabular-nums" aria-live="off">
         {days > 0 && <span className="whitespace-nowrap text-xl">{days === 1 ? "يوم" : days === 2 ? "يومين" : `${days} ${days <= 10 ? "أيام" : "يومًا"}`} و</span>}
         <span dir="ltr" className="whitespace-nowrap text-xl">{`${p((s % 86400) / 3600)}:${p((s % 3600) / 60)}:${p(s % 60)}`}</span>
       </div>
@@ -79,6 +80,7 @@ export function StickyBar() {
     <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border">
       <a href="#builder" className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground">{t(g, "اطلب", "اطلبي")} ملفك الاحترافي{offer ? " بخصم 20٪" : ""}</a>
       <a onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })} aria-label="واتساب" href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋${offer ? ` كود ${TIKTOK_CODE}` : ""}`)} target="_blank" rel="noreferrer" className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"><MessageCircle className="size-5" /></a>
+      <SoundToggle />
     </div>
   );
 }

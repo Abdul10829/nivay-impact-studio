@@ -11,6 +11,10 @@ export function isOfferActive(now: number = Date.now()) { return now < OFFER_END
 export function codeLine(active: boolean, label = "كود الخصم") { return active ? `\n${label}: ${TIKTOK_CODE}` : ""; }
 export const UPLOAD_URL = "https://library.nivay.store/upload?utm_source=tiktok&utm_medium=bio&utm_campaign=studio_page&utm_content=upload";
 export const SALLA_RATING = "4.8";
+// From Salla reports (2026): average 4.79 over 14 ratings, 102 ordering customers. Update when they change.
+export const SALLA_RATINGS_COUNT = 14;
+export const CUSTOMERS_THIS_YEAR = 100; // shown as "+100"; real count was 102 on 27 Nov 2026
+export const STUDIO_URL = "https://studio.nivay.store";
 
 export function computeImpact(pre: number, post: number, maxScore = 100) {
   const gain = post - pre;

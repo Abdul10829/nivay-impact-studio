@@ -19,7 +19,7 @@ export function Testimonials() {
       <div className="grid gap-4 sm:grid-cols-2">
         {ITEMS.map((it) => (
           <figure key={it.who} className="relative rounded-3xl border bg-card p-6 shadow-elegant">
-            <Quote className="absolute left-5 top-5 size-7 text-gold/40" aria-hidden />
+            <Quote className="absolute left-5 top-5 size-7 text-secondary/25" aria-hidden />
             <blockquote className="text-[15px] leading-8 text-foreground">«{it.text}»</blockquote>
             <figcaption className="mt-4 text-sm font-bold text-secondary">{it.who}</figcaption>
           </figure>

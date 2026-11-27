@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import adminImg from "@/assets/admin-performance-file.jpg.asset.json";
-import { waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine, discounted } from "@/lib/nivay";
+import { waLink, IMPACT_REPORT_PRICE, ttqTrack, codeLine, discounted, STUDIO_URL } from "@/lib/nivay";
 import { useOffer } from "./Offer";
+import { RealQR } from "./RealQR";
 
 type Page = { kind: "photo"; src: string } | { kind: "a4"; title: string; variant: "chart" | "table" | "goals" | "qr" | "sign" | "track" | "event" | "kwl" | "remedial" | "index7" | "matrix" | "observe" | "levels" | "timeline" | "rationale" | "radio" | "parents" | "pd" | "plc" | "admin" | "survey" | "surveybar" | "newsletter" | "certificate" };
 type Sample = { id: string; tab: string; title: string; desc: string; photo?: string; pages: Page[] };
@@ -51,9 +52,9 @@ function Rows({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return <table className="w-full border-collapse text-center"><thead><tr className="bg-primary text-primary-foreground">{head.map((h) => <th key={h} className="border border-border p-[0.8cqw]">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i} className="odd:bg-muted">{r.map((c, j) => <td key={j} className="border border-border p-[0.8cqw]">{c}</td>)}</tr>)}</tbody></table>;
 }
 
+// Real scannable QR: scanning a sample's barcode opens this page's samples, so visitors can test it themselves.
 function QR({ seed = 1 }: { seed?: number }) {
-  const cells = Array.from({ length: 81 }, (_, i) => ((i * 7 + seed * 13) % 5 < 2) || [0,1,2,9,11,18,19,20,6,7,8,15,17,24,25,26,54,55,56,63,65,72,73,74].includes(i));
-  return <div className="grid aspect-square w-full grid-cols-9 gap-px bg-card p-1">{cells.map((c, i) => <span key={i} className={c ? "bg-primary" : ""} />)}</div>;
+  return <RealQR value={`${STUDIO_URL}/?qr=${seed}#samples`} className="text-navy-deep" label="باركود تجريبي يفتح نماذج نيفاي" />;
 }
 
 export function A4({ page, school = "اسم مدرستك" }: { page: Extract<Page, { kind: "a4" }>; school?: string }) {
@@ -184,15 +185,29 @@ export function Samples() {
           <h3 className="font-display text-2xl text-primary">{s.title}</h3>
           <div className="mt-2 flex flex-wrap gap-2 text-xs">{["تنسيق 1447هـ / 1448هـ","مصمم وفق معايير الأداء الوظيفي ومتطلبات الإشراف المدرسي","باركود شواهد"].map((b) => <span key={b} className="rounded-full border border-gold bg-gold/10 px-2 py-0.5">✓ {b}</span>)}</div>
           <p className="mt-1 text-muted-foreground">{s.desc}</p>
+          <p className="mt-2 rounded-xl bg-lilac px-3 py-2 text-sm text-primary">📱 الباركودات في النماذج حقيقية، كبّر النموذج وامسحها بكاميرا جوال ثاني وجرّبها بنفسك. في ملفك تفتح مجلد شواهدك أنت.</p>
           {s.photo && <button onClick={() => setOpen({ s, i: s.pages.length })} className="mt-4 overflow-hidden rounded-2xl ring-1 ring-border" aria-label="تكبير صورة المنتج"><img src={s.photo} alt={s.title} loading="lazy" className="aspect-square w-full object-cover transition hover:scale-105" /></button>}
           <div className="mt-4 grid grid-cols-3 gap-2">{s.pages.map((pg, j) => <button key={j} onClick={() => setOpen({ s, i: j })} className="group text-center text-xs"><div className="pointer-events-none"><A4 page={pg as Extract<Page, { kind: "a4" }>} /></div><span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-primary-foreground"><ZoomIn className="size-3" /> معاينة {j + 1}</span></button>)}</div>
           <div className="mt-auto space-y-2 pt-4">
             <button data-snd="open" onClick={() => setOpen({ s, i: 0 })} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary py-3 font-bold text-primary"><Maximize2 className="size-4" /> تكبير ومعاينة النموذج بالكامل</button>
-            <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s, offer))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك بـ {IMPACT_REPORT_PRICE} ر.س</a>
+            <a onClick={() => ttqTrack("Contact", { content_id: s.id, content_name: s.title, sample_name: s.title, value: IMPACT_REPORT_PRICE })} href={waLink(orderMsg(s, offer))} target="_blank" rel="noreferrer" className="block rounded-2xl bg-gold-grad py-3 text-center font-bold text-accent-foreground shadow-elegant">اطلب نفس هذا النموذج باسم مدرستك{s.id === "impact" ? ` بـ ${offer ? discounted(IMPACT_REPORT_PRICE) : IMPACT_REPORT_PRICE} ر.س` : ""}</a>
           </div>
         </div>
       </div>
       {open && <Lightbox key={open.s.id} s={open.s} start={open.i} onClose={() => setOpen(null)} />}
     </div>
+  );
+}
+
+/** Hero visual: three real sample pages fanned out (rendered live, no stock images). */
+export function HeroShowcase() {
+  const pick = (id: string, i: number) => SAMPLES.find((x) => x.id === id)!.pages[i] as Extract<Page, { kind: "a4" }>;
+  return (
+    <a href="#samples" aria-label="شاهد النماذج" className="relative mx-auto block h-[23rem] w-full max-w-[19rem] sm:h-[26rem] sm:max-w-[21rem]">
+      <div className="nv-float absolute right-0 top-6 w-[62%] [--r:8deg]" style={{ animationDelay: "-2s" }}><A4 page={pick("portfolio", 2)} school="مدرستك" /></div>
+      <div className="nv-float absolute left-0 top-10 w-[62%] [--r:-8deg]" style={{ animationDelay: "-4s" }}><A4 page={pick("lesson", 0)} school="مدرستك" /></div>
+      <div className="absolute left-1/2 top-0 w-[70%] -translate-x-1/2"><div className="nv-float [--r:0deg]"><A4 page={pick("impact", 0)} school="مدرستك" /></div></div>
+      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-card px-4 py-1.5 text-sm font-bold text-primary shadow-elegant ring-1 ring-border">✨ من نماذج تصاميمنا، اضغط وشوفها</span>
+    </a>
   );
 }

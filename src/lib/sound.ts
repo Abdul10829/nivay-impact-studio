@@ -1,60 +1,62 @@
-// Tiny synthesized UI sounds (no audio files). Plays only after the first tap, and can be muted.
-const SR = 22050;
-type Note = [freq: number, delay: number, decay: number];
-let cache: Record<string, HTMLAudioElement> | null = null;
-let unlocked = false;
+// Soft synthesized UI sounds via the Web Audio API (no audio files, ~0 KB).
+// Starts silent; unlocks on the first tap (required by iOS/Android), and can be muted.
+type Kind = "pop" | "open" | "win";
 const KEY = "nv-snd";
+let ctx: AudioContext | null = null;
+let master: GainNode | null = null;
 
-function wav(f: Float32Array) {
-  const n = f.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
-  const w = (o: number, s: string) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
-  let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(f[i]!));
-  const k = m ? 0.85 / m : 1;
-  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, f[i]! * k)) * 32767, true);
-  return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+function ac() {
+  if (ctx) return ctx;
+  const C = (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
+  if (!C) return null;
+  ctx = new C();
+  master = ctx.createGain(); master.gain.value = 0.55;
+  const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5200;
+  master.connect(lp).connect(ctx.destination);
+  return ctx;
 }
-function bell(notes: Note[], len: number) {
-  const n = Math.floor(SR * len), f = new Float32Array(n);
-  for (const [fr, d, g] of notes) {
-    for (let i = Math.floor(d * SR); i < n; i++) {
-      const t = (i - Math.floor(d * SR)) / SR, e = Math.min(1, t / 0.01) * Math.exp(-t * g);
-      f[i] = f[i]! + e * (Math.sin(2 * Math.PI * fr * t) + 0.3 * Math.sin(4 * Math.PI * fr * t) * Math.exp(-t * 8));
-    }
+
+/** One soft "glass marimba" note: sine + quiet octave, fast attack, natural decay. */
+function note(freq: number, at: number, dur: number, vol: number) {
+  const c = ctx!, t = c.currentTime + at;
+  for (const [mult, g] of [[1, 1], [2, 0.18], [3.01, 0.05]] as const) {
+    const o = c.createOscillator(), e = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(freq * mult, t);
+    e.gain.setValueAtTime(0.0001, t);
+    e.gain.exponentialRampToValueAtTime(vol * g, t + 0.006);
+    e.gain.exponentialRampToValueAtTime(0.0001, t + dur / mult);
+    o.connect(e).connect(master!); o.start(t); o.stop(t + dur + 0.05);
   }
-  return f;
 }
-function sounds() {
-  if (cache) return cache;
-  const mk = (f: Float32Array, vol: number) => { const a = new Audio(wav(f)); a.preload = "auto"; a.volume = vol; return a; };
-  cache = {
-    // soft wooden "tap" for buttons
-    pop: mk(bell([[523, 0, 30], [1046, 0, 45]], 0.15), 0.3),
-    // gentle page-turn chime (two notes up) when opening a sample
-    open: mk(bell([[587, 0, 9], [880, 0.08, 8]], 0.6), 0.4),
-    // warm success arpeggio (C-E-G-C) for WhatsApp/store
-    win: mk(bell([[523, 0, 5], [659, 0.09, 5], [784, 0.18, 5], [1046, 0.28, 3.5]], 1.3), 0.45),
-  };
-  return cache;
-}
+
+const SOUNDS: Record<Kind, () => void> = {
+  // tiny, soft tick for buttons
+  pop: () => note(880, 0, 0.09, 0.08),
+  // two-note lift when a sample opens
+  open: () => { note(659, 0, 0.35, 0.12); note(988, 0.07, 0.45, 0.1); },
+  // bright, short "done!" chime (major third + fifth) for WhatsApp / store
+  win: () => { note(784, 0, 0.5, 0.13); note(988, 0.08, 0.55, 0.11); note(1175, 0.16, 0.8, 0.1); },
+};
+
 export function soundOn() { try { return localStorage.getItem(KEY) !== "0"; } catch { return true; } }
 export function setSoundOn(on: boolean) { try { localStorage.setItem(KEY, on ? "1" : "0"); } catch { /* ignore */ } }
-export function play(k: "pop" | "open" | "win") {
-  if (!unlocked || !soundOn()) return;
-  try { const a = sounds()[k]!; a.currentTime = 0; void a.play().catch(() => {}); } catch { /* ignore */ }
+export function play(k: Kind) {
+  if (!soundOn()) return;
+  try {
+    const c = ac(); if (!c) return;
+    if (c.state !== "running") void c.resume();
+    SOUNDS[k]();
+  } catch { /* never break the page */ }
 }
-/** Global click listener: WhatsApp/store links = win, sample previews = open, buttons = pop. */
+/** Global click sounds: WhatsApp/store links = win, sample previews = open, other buttons = pop. */
 export function installSounds() {
-  const unlock = () => { unlocked = true; sounds(); };
   const onClick = (e: MouseEvent) => {
     const t = e.target as HTMLElement | null;
-    if (!t?.closest) return;
+    if (!t?.closest || t.closest("[data-nosnd]")) return;
     if (t.closest('a[href*="wa.me"], a[href*="nivay.store"]')) play("win");
     else if (t.closest("[data-snd=open]")) play("open");
-    else if (t.closest("button, summary, a")) play("pop");
+    else if (t.closest("button, summary")) play("pop");
   };
-  addEventListener("pointerdown", unlock, { once: true, capture: true });
   document.addEventListener("click", onClick, true);
-  return () => { removeEventListener("pointerdown", unlock, true); document.removeEventListener("click", onClick, true); };
+  return () => document.removeEventListener("click", onClick, true);
 }

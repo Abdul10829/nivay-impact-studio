@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#2a1a5e" },
+      { name: "theme-color", content: "#f6ecff" },
       { title: "نيفاي NIVAY | شواهدك وملفك وأثرك بضغطة زر" },
       { name: "description", content: "منصة نيفاي للمعلمين: قياس أثر، ملف إنجاز، شواهد بباركود بأعلى جودة تسليم في المملكة." },
       { property: "og:title", content: "نيفاي NIVAY" },
