@@ -1,79 +1,115 @@
-// Calm, warm background loop for the page ("welcome" music), synthesized in code (no audio files, no licensing).
-// 8 bars at 84 BPM: Fmaj7 → G6 → Em7 → Am9, soft pads + gentle marimba arpeggio + round bass.
-// The loop is seamless: any sound ringing past the end wraps to the start.
+// Calm "morning garden" ambience for the page (no musical instruments): a gentle stream, a soft breeze,
+// and a few distant birds. Synthesized in code (no files, no licensing), deterministic, seamless loop.
 export const MUSIC_SR = 22050;
-const BPM = 84;
-const BEAT = 60 / BPM;
-const BARS = 8;
-export const MUSIC_SECONDS = BARS * 4 * BEAT; // ≈ 22.9 s
+export const MUSIC_SECONDS = 30;
+const XF = 1.5; // crossfade seconds for a seamless loop
 
-const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
 
-// two bars per chord; notes as MIDI numbers
-const CHORDS: { root: number; pad: number[]; arp: number[] }[] = [
-  { root: 41, pad: [53, 57, 60, 64], arp: [65, 69, 72, 76, 72, 69] }, // Fmaj7
-  { root: 43, pad: [55, 59, 62, 64], arp: [67, 71, 74, 76, 74, 71] }, // G6
-  { root: 40, pad: [52, 55, 59, 62], arp: [64, 67, 71, 74, 71, 67] }, // Em7
-  { root: 45, pad: [52, 55, 59, 60], arp: [69, 72, 76, 71, 76, 72] }, // Am9 (A–C–E–B)
+type Job = (beds: Float32Array, out: Float32Array) => void;
+
+/** Water + breeze bed, generated over L+XF seconds so the end can crossfade into the start. */
+function bedJobs(): Job[] {
+  const jobs: Job[] = [];
+  const CH = MUSIC_SR * 3; // 3 s chunks keep each step tiny on phones
+  const r = rng(11);
+  let lp1 = 0, lp2 = 0, hp = 0, bz = 0;
+  const total = Math.round((MUSIC_SECONDS + XF) * MUSIC_SR);
+  for (let s0 = 0; s0 < total; s0 += CH) {
+    jobs.push((beds) => {
+      for (let i = s0; i < Math.min(total, s0 + CH); i++) {
+        const t = i / MUSIC_SR, w = r() * 2 - 1;
+        // stream: band-limited noise ~150–1800 Hz with a slow "babble"
+        lp1 += 0.2 * (w - lp1); lp2 += 0.2 * (lp1 - lp2); hp += 0.035 * (lp2 - hp);
+        const babble = 0.65 + 0.2 * Math.sin(2 * Math.PI * 0.31 * t) + 0.15 * Math.sin(2 * Math.PI * 0.73 * t + 1);
+        // breeze: low rumble that swells slowly
+        bz += 0.03 * (w - bz);
+        const swell = 0.35 + 0.65 * Math.sin(Math.PI * ((t / 15) % 1)) ** 2;
+        beds[i] = (lp2 - hp) * 1.4 * babble + bz * 2 * swell;
+      }
+    });
+  }
+  return jobs;
+}
+
+/** Little water "plips" on the stream. */
+function addPlip(out: Float32Array, at: number, f0: number, vol: number) {
+  const L = out.length, st = Math.floor(at * MUSIC_SR), n = Math.floor(0.05 * MUSIC_SR);
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / MUSIC_SR, f = f0 * (1 + 0.8 * (t / 0.05));
+    ph += (2 * Math.PI * f) / MUSIC_SR;
+    out[(st + i) % L]! += vol * Math.sin(ph) * Math.exp(-t * 70) * Math.min(1, t / 0.002);
+  }
+}
+
+/** One bird note: a pitch glide with a light warble. */
+function addChirp(out: Float32Array, at: number, dur: number, f0: number, f1: number, vol: number) {
+  const L = out.length, st = Math.floor(at * MUSIC_SR), n = Math.floor(dur * MUSIC_SR);
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / MUSIC_SR, x = t / dur;
+    const f = (f0 + (f1 - f0) * Math.sin((Math.PI / 2) * x)) * (1 + 0.03 * Math.sin(2 * Math.PI * 34 * t));
+    ph += (2 * Math.PI * f) / MUSIC_SR;
+    out[(st + i) % L]! += vol * Math.sin(Math.PI * x) ** 1.5 * Math.sin(ph);
+  }
+}
+
+// Bird phrases: [start s, type, volume]. Sparse on purpose: a calm garden, not an aviary.
+const PHRASES: [number, "tweet" | "trill" | "whistle", number][] = [
+  [2.2, "whistle", 0.32], [6.8, "tweet", 0.22], [11.5, "trill", 0.14],
+  [15.9, "whistle", 0.2], [19.4, "tweet", 0.3], [24.6, "trill", 0.18], [27.8, "tweet", 0.15],
 ];
 
-function add(buf: Float32Array, at: number, dur: number, f: number, vol: number, kind: "pad" | "pluck" | "bass") {
-  const len = buf.length, start = Math.floor(at * MUSIC_SR), n = Math.floor(dur * MUSIC_SR);
-  const w = 2 * Math.PI * f / MUSIC_SR;
-  for (let i = 0; i < n; i++) {
-    const t = i / MUSIC_SR;
-    let env: number, s: number;
-    if (kind === "pad") {
-      env = Math.min(1, t / 0.9) * Math.min(1, (dur - t) / 0.9); // slow swell in and out
-      s = Math.sin(w * i) + 0.6 * Math.sin(w * 1.004 * i) + 0.15 * Math.sin(2 * w * i); // gentle chorus
-    } else if (kind === "bass") {
-      env = Math.min(1, t / 0.02) * Math.exp(-t * 2.2);
-      s = Math.sin(w * i) + 0.2 * Math.sin(2 * w * i);
-    } else {
-      env = Math.min(1, t / 0.004) * Math.exp(-t * 5);
-      s = Math.sin(w * i) + 0.25 * Math.sin(2.76 * w * i) * Math.exp(-t * 14) + 0.08 * Math.sin(5.4 * w * i) * Math.exp(-t * 25);
-    }
-    buf[(start + i) % len]! += vol * env * s;
+function eventJobs(): Job[] {
+  const jobs: Job[] = [];
+  const r = rng(29);
+  jobs.push((_b, out) => {
+    for (let k = 0; k < 130; k++) addPlip(out, r() * MUSIC_SECONDS, 450 + r() * 800, 0.04 + r() * 0.06);
+  });
+  for (const [at, type, v] of PHRASES) {
+    jobs.push((_b, out) => {
+      if (type === "tweet") [0, 0.16, 0.3].forEach((d, i) => addChirp(out, at + d, 0.08, 3100 + i * 120, 4500, v));
+      else if (type === "trill") for (let i = 0; i < 9; i++) addChirp(out, at + i * 0.055, 0.045, 4300, 3700, v * (1 - i * 0.06));
+      else { addChirp(out, at, 0.32, 2300, 3300, v); addChirp(out, at + 0.4, 0.22, 3000, 2500, v * 0.8); addChirp(out, at + 0.7, 0.36, 2400, 3500, v * 0.9); }
+    });
   }
+  return jobs;
 }
 
-type Ev = [at: number, dur: number, f: number, vol: number, kind: "pad" | "pluck" | "bass"];
-function events(): Ev[] {
-  const ev: Ev[] = [];
-  CHORDS.forEach((c, ci) => {
-    const t0 = ci * 2 * 4 * BEAT, span = 2 * 4 * BEAT;
-    for (const m of c.pad) ev.push([t0, span + 0.8, hz(m), 0.05, "pad"]);
-    for (let bar = 0; bar < 2; bar++) {
-      const b0 = t0 + bar * 4 * BEAT;
-      ev.push([b0, 1.6, hz(c.root), 0.22, "bass"], [b0 + 2 * BEAT, 1.4, hz(c.root + 7), 0.12, "bass"]);
-      [0, 1, 2, 3, 5, 6].forEach((e, k) => ev.push([b0 + (e * BEAT) / 2, 1.2, hz(c.arp[(k + bar * 2) % c.arp.length]!), k === 0 ? 0.11 : 0.075, "pluck"]));
-    }
-  });
-  ev.push([0.02, 1.5, hz(84), 0.04, "pluck"], [4 * 4 * BEAT + 0.02, 1.5, hz(83), 0.04, "pluck"]);
-  return ev;
+function finish(beds: Float32Array, out: Float32Array) {
+  const L = out.length, X = Math.round(XF * MUSIC_SR);
+  // seamless loop: crossfade the bed's extra tail into its start
+  for (let i = 0; i < L; i++) {
+    let b = beds[i]!;
+    if (i < X) { const a = i / X; b = b * a + beds[L + i]! * (1 - a); }
+    out[i]! += b;
+  }
+  // level by loudness (RMS), then soft-limit
+  let sq = 0;
+  for (let i = 0; i < L; i++) sq += out[i]! * out[i]!;
+  const k = 0.09 / Math.sqrt(sq / L || 1);
+  for (let i = 0; i < L; i++) out[i] = Math.tanh(out[i]! * k * 1.3) / 1.3;
+  return out;
 }
-function finish(buf: Float32Array) {
-  let m = 0;
-  for (let i = 0; i < buf.length; i++) m = Math.max(m, Math.abs(buf[i]!));
-  const k = m ? 0.6 / m : 1;
-  for (let i = 0; i < buf.length; i++) buf[i] = buf[i]! * k;
-  return buf;
-}
-const newBuf = () => new Float32Array(Math.round(MUSIC_SECONDS * MUSIC_SR));
+
+const alloc = () => {
+  const L = Math.round(MUSIC_SECONDS * MUSIC_SR);
+  return { beds: new Float32Array(L + Math.round(XF * MUSIC_SR)), out: new Float32Array(L) };
+};
 
 export function synthMusic(): Float32Array {
-  const buf = newBuf();
-  for (const e of events()) add(buf, ...e);
-  return finish(buf);
+  const { beds, out } = alloc();
+  for (const j of [...bedJobs(), ...eventJobs()]) j(beds, out);
+  return finish(beds, out);
 }
 
-/** Same loop, rendered a few notes at a time so the page never freezes on phones. */
+/** Same ambience, rendered in small steps so the page never freezes on phones. */
 export async function synthMusicAsync(): Promise<Float32Array> {
-  const buf = newBuf();
-  const ev = events();
-  for (let i = 0; i < ev.length; i++) {
-    add(buf, ...ev[i]!);
-    if (i % 4 === 3) await new Promise((r) => setTimeout(r, 0));
-  }
-  return finish(buf);
+  const { beds, out } = alloc();
+  for (const j of [...bedJobs(), ...eventJobs()]) { j(beds, out); await new Promise((r) => setTimeout(r, 0)); }
+  return finish(beds, out);
 }

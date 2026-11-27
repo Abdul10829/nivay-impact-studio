@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { VolumeX } from "lucide-react";
 import { installSounds, onMusic, play, setSoundOn, soundOn, startMusic, stopMusic } from "@/lib/sound";
 
-/** Sound on/off for music + effects; shows a small live equalizer while the welcome music plays. */
+/** Sound on/off for garden ambience + effects; shows a small live equalizer while the ambience plays. */
 export function SoundToggle() {
   const [on, setOn] = useState(true);
   const [playing, setPlaying] = useState(false);
@@ -13,7 +13,7 @@ export function SoundToggle() {
   };
   return (
     <button type="button" data-nosnd aria-pressed={on} onClick={toggle}
-      aria-label={on ? "إيقاف الصوت والموسيقى" : "تشغيل الصوت والموسيقى"} title={on ? "إيقاف الصوت والموسيقى" : "تشغيل الصوت والموسيقى"}
+      aria-label={on ? "إيقاف الأصوات" : "تشغيل الأصوات"} title={on ? "إيقاف الأصوات" : "تشغيل الأصوات"}
       className="grid size-12 shrink-0 place-items-center rounded-xl border bg-card text-primary">
       {on ? (
         <span className="flex h-5 items-end gap-[3px]" aria-hidden>
