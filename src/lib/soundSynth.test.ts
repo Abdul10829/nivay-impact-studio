@@ -19,16 +19,19 @@ describe("store sounds", () => {
 
 import { synthMusic, MUSIC_SR, MUSIC_SECONDS } from "./musicSynth";
 describe("garden ambience loop", () => {
-  it("is a 30s gentle, seamless loop", () => {
+  it("is a 30s clean (no hiss), seamless loop", () => {
     const m = synthMusic();
     expect(m.length).toBe(Math.round(MUSIC_SECONDS * MUSIC_SR));
     const peak = m.reduce((a, x) => Math.max(a, Math.abs(x)), 0);
     const rms = Math.sqrt(m.reduce((s, x) => s + x * x, 0) / m.length);
-    expect(peak).toBeLessThan(0.78);
-    expect(rms).toBeGreaterThan(0.05);
+    expect(peak).toBeCloseTo(0.6, 2);
+    expect(rms).toBeGreaterThan(0.01);
     expect(rms).toBeLessThan(0.1);
     let d = 0;
     for (let i = 1; i < m.length; i++) d += Math.abs(m[i]! - m[i - 1]!);
-    expect(Math.abs(m[0]! - m[m.length - 1]!)).toBeLessThan((d / m.length) * 6); // no click at the seam
+    expect(Math.abs(m[0]! - m[m.length - 1]!)).toBeLessThan(0.05); // no click at the seam
+    // mostly quiet space between sounds (no constant noise bed)
+    const quiet = m.filter((x) => Math.abs(x) < 0.005).length / m.length;
+    expect(quiet).toBeGreaterThan(0.4);
   });
 });
