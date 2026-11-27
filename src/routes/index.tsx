@@ -17,17 +17,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "نيفاي NIVAY | قياس أثر وملف إنجاز وشواهد بباركود للمعلمين" },
-      { name: "description", content: "احسب أثرك مجانًا، افحص اكتمال ملف إنجازك، واطلب تقريرك الاحترافي بهوية مدرستك خلال 24 ساعة." },
+      { name: "description", content: "احسب أثرك مجانًا، افحص اكتمال ملف إنجازك، واطلب تقريرك الاحترافي بهوية مدرستك، ونبدأ فور الدفع." },
       { property: "og:title", content: "نيفاي — شواهدك وملفك وأثرك.. بضغطة زر" },
-      { property: "og:description", content: "تقارير قياس أثر وملفات إنجاز وشواهد بباركود، بهوية مدرستك وجاهزة خلال 24 ساعة." },
+      { property: "og:description", content: "تقارير قياس أثر وملفات إنجاز وشواهد بباركود، بهوية مدرستك، ونبدأ العمل فور الدفع." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: `${STUDIO_URL}/og.png` },
+      { property: "og:image", content: `${STUDIO_URL}/og.png?v=2` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:url", content: STUDIO_URL },
       { property: "og:locale", content: "ar_SA" },
-      { name: "twitter:image", content: `${STUDIO_URL}/og.png` },
+      { name: "twitter:image", content: `${STUDIO_URL}/og.png?v=2` },
     ],
     links: [{ rel: "canonical", href: STUDIO_URL }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
   component: Page,
 });
 
-const FAQS: [string, string][] = [["كم مدة التسليم؟","خلال 24 ساعة غالبًا، والطلبات الكبيرة بحسب حجمها ونبلغك بالموعد مسبقًا."],["هل يكون الملف باسم مدرستي؟","نعم، نضع اسمك واسم مدرستك ومادتك وفصلك وبياناتك كاملة."],["بأي صيغة يوصلني؟","PDF جاهز للطباعة والرفع، ونرسل نسخة قابلة للتعديل عند الطلب."],["هل يمكن التعديل بعد الاستلام؟","نعم، نعدّل على طلبك حتى يطابق ما اتفقنا عليه. وأي إضافة خارج الطلب الأصلي تُعامل كخدمة مستقلة."],["كيف أدفع؟","عبر متجر نيفاي في سلة أو بالتنسيق على واتساب، ولا تدفع إلا بعد تأكيد التفاصيل."],["هل النماذج مطابقة لما يطلبه المشرف؟","نرتّب شواهدك وتقاريرك على عناصر الأداء الوظيفي بالشكل الذي يُطلب عادةً في المدارس. نيفاي جهة خاصة، وملفاتنا ليست صادرة عن وزارة التعليم."],["كيف أرسل صوري وملفاتي؟","من صفحة رفع الملفات: ترفع كل شيء مرة وحدة، ونستلمه مرتبًا مع طلبك."]];
+const FAQS: [string, string][] = [["كم مدة التسليم؟","نتفق معك على المتطلبات أولًا، ثم نرسل لك رابط الدفع، وبعد الدفع نبدأ العمل على ملفك مباشرة. وقت التنفيذ يختلف بحسب حجم الطلب."],["هل يكون الملف باسم مدرستي؟","نعم، نضع اسمك واسم مدرستك ومادتك وفصلك وبياناتك كاملة."],["بأي صيغة يوصلني؟","PDF جاهز للطباعة والرفع، ونرسل نسخة قابلة للتعديل عند الطلب."],["هل يمكن التعديل بعد الاستلام؟","نعم، نعدّل على طلبك حتى يطابق ما اتفقنا عليه. وأي إضافة خارج الطلب الأصلي تُعامل كخدمة مستقلة."],["كيف أدفع؟","عبر متجر نيفاي في سلة أو بالتنسيق على واتساب، ولا تدفع إلا بعد تأكيد التفاصيل."],["هل النماذج مطابقة لما يطلبه المشرف؟","نرتّب شواهدك وتقاريرك على عناصر الأداء الوظيفي بالشكل الذي يُطلب عادةً في المدارس. نيفاي جهة خاصة، وملفاتنا ليست صادرة عن وزارة التعليم."],["كيف أرسل صوري وملفاتي؟","من صفحة رفع الملفات: ترفع كل شيء مرة وحدة، ونستلمه مرتبًا مع طلبك."]];
 
 function Page() {
   const { offerActive } = Route.useLoaderData();
@@ -94,7 +94,7 @@ function Index() {
               <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground md:justify-start">
                 <span className="flex items-center gap-1"><Star className="size-4 fill-current text-gold" /> <b className="text-foreground">{SALLA_RATING}</b> من 5 ({SALLA_RATINGS_COUNT} تقييمًا في سلة)</span>
                 <span className="flex items-center gap-1"><Users className="size-4 text-secondary" /> <b className="text-foreground">+{CUSTOMERS_THIS_YEAR}</b> معلم ومعلمة طلبوا هذا العام</span>
-                <span className="flex items-center gap-1"><Clock className="size-4 text-primary" /> تسليم خلال 24 ساعة</span>
+                <span className="flex items-center gap-1"><Clock className="size-4 text-primary" /> نبدأ فور الدفع</span>
                 <span className="flex items-center gap-1"><ShieldCheck className="size-4 text-primary" /> بهوية مدرستك</span>
               </div>
             </div>

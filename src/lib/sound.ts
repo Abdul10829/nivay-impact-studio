@@ -1,62 +1,75 @@
-// Soft synthesized UI sounds via the Web Audio API (no audio files, ~0 KB).
-// Starts silent; unlocks on the first tap (required by iOS/Android), and can be muted.
-type Kind = "pop" | "open" | "win";
+// Store UI sounds. Synthesized once into AudioBuffers (no files), played with Web Audio for zero delay.
+// iPhone: sets the audio session to "playback" where supported so sounds are heard even with the silent switch on.
+import { synth, SR, type SoundKind } from "./soundSynth";
+
 const KEY = "nv-snd";
 let ctx: AudioContext | null = null;
-let master: GainNode | null = null;
+let out: GainNode | null = null;
+const buffers: Partial<Record<SoundKind, AudioBuffer>> = {};
 
-function ac() {
+function ac(): AudioContext | null {
   if (ctx) return ctx;
-  const C = (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
+  const C = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!C) return null;
+  try {
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) nav.audioSession.type = "playback";
+  } catch { /* older Safari */ }
   ctx = new C();
-  master = ctx.createGain(); master.gain.value = 0.55;
-  const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5200;
-  master.connect(lp).connect(ctx.destination);
+  out = ctx.createGain();
+  out.gain.value = 0.9;
+  out.connect(ctx.destination);
   return ctx;
 }
 
-/** One soft "glass marimba" note: sine + quiet octave, fast attack, natural decay. */
-function note(freq: number, at: number, dur: number, vol: number) {
-  const c = ctx!, t = c.currentTime + at;
-  for (const [mult, g] of [[1, 1], [2, 0.18], [3.01, 0.05]] as const) {
-    const o = c.createOscillator(), e = c.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(freq * mult, t);
-    e.gain.setValueAtTime(0.0001, t);
-    e.gain.exponentialRampToValueAtTime(vol * g, t + 0.006);
-    e.gain.exponentialRampToValueAtTime(0.0001, t + dur / mult);
-    o.connect(e).connect(master!); o.start(t); o.stop(t + dur + 0.05);
+function buffer(c: AudioContext, k: SoundKind) {
+  if (!buffers[k]) {
+    const data = synth(k);
+    const b = c.createBuffer(1, data.length, SR);
+    b.getChannelData(0).set(data);
+    buffers[k] = b;
   }
+  return buffers[k]!;
 }
 
-const SOUNDS: Record<Kind, () => void> = {
-  // tiny, soft tick for buttons
-  pop: () => note(880, 0, 0.09, 0.08),
-  // two-note lift when a sample opens
-  open: () => { note(659, 0, 0.35, 0.12); note(988, 0.07, 0.45, 0.1); },
-  // bright, short "done!" chime (major third + fifth) for WhatsApp / store
-  win: () => { note(784, 0, 0.5, 0.13); note(988, 0.08, 0.55, 0.11); note(1175, 0.16, 0.8, 0.1); },
-};
+/** Must run inside a user gesture on iOS/Android; safe to call many times. */
+function unlock() {
+  const c = ac();
+  if (!c) return;
+  if (c.state !== "running") void c.resume();
+  // a 1-sample silent buffer fully unlocks older iOS
+  const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, SR); s.connect(c.destination); s.start(0);
+}
 
 export function soundOn() { try { return localStorage.getItem(KEY) !== "0"; } catch { return true; } }
 export function setSoundOn(on: boolean) { try { localStorage.setItem(KEY, on ? "1" : "0"); } catch { /* ignore */ } }
-export function play(k: Kind) {
+
+export function play(k: SoundKind) {
   if (!soundOn()) return;
   try {
-    const c = ac(); if (!c) return;
+    const c = ac(); if (!c || !out) return;
     if (c.state !== "running") void c.resume();
-    SOUNDS[k]();
+    const s = c.createBufferSource(); s.buffer = buffer(c, k); s.connect(out); s.start(0);
   } catch { /* never break the page */ }
 }
-/** Global click sounds: WhatsApp/store links = win, sample previews = open, other buttons = pop. */
+
+/** Global sounds: WhatsApp/store links = win, sample previews = open, code copy = copy, other buttons = pop. */
 export function installSounds() {
+  const onGesture = () => unlock();
   const onClick = (e: MouseEvent) => {
     const t = e.target as HTMLElement | null;
     if (!t?.closest || t.closest("[data-nosnd]")) return;
     if (t.closest('a[href*="wa.me"], a[href*="nivay.store"]')) play("win");
+    else if (t.closest("[data-snd=copy]")) play("copy");
     else if (t.closest("[data-snd=open]")) play("open");
-    else if (t.closest("button, summary")) play("pop");
+    else if (t.closest("button, summary, a")) play("pop");
   };
+  addEventListener("touchend", onGesture, { capture: true, passive: true });
+  addEventListener("pointerdown", onGesture, { capture: true, passive: true });
   document.addEventListener("click", onClick, true);
-  return () => document.removeEventListener("click", onClick, true);
+  return () => {
+    removeEventListener("touchend", onGesture, true);
+    removeEventListener("pointerdown", onGesture, true);
+    document.removeEventListener("click", onClick, true);
+  };
 }

@@ -14,7 +14,7 @@ export function CopyCode({ className = "" }: { className?: string }) {
     setTimeout(() => setDone(false), 2200);
   };
   return (
-    <button type="button" onClick={copy} className={`inline-flex items-center gap-2 rounded-full border border-dashed border-secondary/60 bg-card/80 px-4 py-1.5 text-sm font-bold text-secondary shadow-sm backdrop-blur transition active:scale-95 ${className}`} aria-live="polite">
+    <button type="button" data-snd="copy" onClick={copy} className={`inline-flex items-center gap-2 rounded-full border border-dashed border-secondary/60 bg-card/80 px-4 py-1.5 text-sm font-bold text-secondary shadow-sm backdrop-blur transition active:scale-95 ${className}`} aria-live="polite">
       {done ? <Check className="size-4" /> : <Copy className="size-4" />}
       {done ? "تم النسخ ✓ استخدمه عند الدفع" : <>خصم 20٪ بكود <span dir="ltr" className="tracking-wider">{TIKTOK_CODE}</span> · اضغط للنسخ</>}
     </button>
