@@ -1,11 +1,9 @@
-import { BadgeCheck, Instagram, Mail, MessageCircle, Phone, ShieldCheck, Store, Send } from "lucide-react";
+import { Instagram, Mail, MessageCircle, Phone, ShieldCheck, Store, Send } from "lucide-react";
 import { ttqTrack, waLink, UPLOAD_URL } from "@/lib/nivay";
 import { ShareWithColleague } from "./Marketing";
 
 // Real store data (Salla store settings, 27 Nov 2026).
 const FREELANCE_NO = "FL-715921113";
-const SBC_NO = "1082932060";
-const SBC_URL = "https://eauthenticate.saudibusiness.gov.sa/certificate-details/1082932060";
 const PHONE = "+966599904143";
 const EMAIL = "Nivaystore5@gmail.com";
 
@@ -30,15 +28,7 @@ export function TrustFooter() {
       <div className="mx-auto max-w-5xl px-4 py-10">
         <ShareWithColleague className="mx-auto mb-8 flex w-full max-w-md" content="footer" text="شوفي هالصفحة 👇 تحسبين فيها أثرك مجانًا وتشوفين نماذج ملف الإنجاز والتقارير بالباركود" />
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <a href={SBC_URL} target="_blank" rel="noreferrer" onClick={() => ttqTrack("ClickButton", { content_name: "توثيق المركز السعودي للأعمال" })}
-            className="flex items-center gap-3 rounded-2xl border-2 border-primary/15 bg-card p-4 shadow-sm transition hover:border-primary/40">
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-lilac text-primary"><BadgeCheck className="size-7" /></span>
-            <span className="text-right">
-              <b className="block text-primary">متجر موثّق في المركز السعودي للأعمال</b>
-              <span className="text-sm text-muted-foreground">رقم الشهادة <span dir="ltr" className="font-bold text-foreground">{SBC_NO}</span> · اضغط للتحقق</span>
-            </span>
-          </a>
+        <div className="mx-auto grid max-w-md gap-4">
           <div className="flex items-center gap-3 rounded-2xl border-2 border-primary/15 bg-card p-4 shadow-sm">
             <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-blush text-secondary"><ShieldCheck className="size-7" /></span>
             <span className="text-right">
