@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { computeImpact, discounted, waLink, assistantLink, IMPACT_REPORT_PRICE, ttqTrack, isOfferActive, UPLOAD_URL } from "./nivay";
+import { computeImpact, discounted, waLink, assistantLink, supportLink, IMPACT_REPORT_PRICE, ttqTrack, isOfferActive, UPLOAD_URL } from "./nivay";
 
 describe("nivay rules", () => {
   it("impact report costs 29 SAR", () => expect(IMPACT_REPORT_PRICE).toBe(29));
@@ -10,7 +10,8 @@ describe("nivay rules", () => {
     expect(r.normalized).toBeCloseTo(0.6);
     expect(r.level).toBe("مرتفع");
   });
-  it("sends orders to 966599904143", () => expect(waLink("x")).toContain("wa.me/966599904143"));
+  it("sends orders to the assistant", () => expect(waLink("x")).toContain("wa.me/966532420360"));
+  it("support reaches the owner", () => expect(supportLink("x")).toContain("wa.me/966599904143"));
   it("assistant line is 966532420360", () => expect(assistantLink("x")).toContain("wa.me/966532420360"));
 
   const trackWith = (props?: Record<string, unknown>) => {

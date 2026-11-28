@@ -1,5 +1,5 @@
 import { Instagram, Mail, MessageCircle, Phone, ShieldCheck, Store, Send } from "lucide-react";
-import { assistantLink, ttqTrack, waLink, UPLOAD_URL } from "@/lib/nivay";
+import { assistantLink, supportLink, ttqTrack, waLink, UPLOAD_URL } from "@/lib/nivay";
 import { ShareWithColleague } from "./Marketing";
 
 // Real store data (Salla store settings, 27 Nov 2026).
@@ -56,7 +56,7 @@ export function TrustFooter() {
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"><MessageCircle className="size-5" /></span>
               <span><b className="block text-sm text-primary">مساعد نيفاي · رد فوري</b><span dir="ltr" className="text-sm font-bold text-foreground">{ASSISTANT_PHONE.replace("+966", "0")}</span></span>
             </a>
-            <a href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" onClick={() => ttqTrack("Contact", { content_name: "خدمة العملاء" })}
+            <a href={supportLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" onClick={() => ttqTrack("Contact", { content_name: "خدمة العملاء" })}
               className="flex items-center gap-3 rounded-2xl border-2 border-primary/15 bg-card p-3 shadow-sm transition hover:border-gold">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blush text-secondary"><MessageCircle className="size-5" /></span>
               <span><b className="block text-sm text-primary">خدمة العملاء</b><span dir="ltr" className="text-sm font-bold text-foreground">{PHONE.replace("+966", "0")}</span></span>

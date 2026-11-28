@@ -1,4 +1,7 @@
-export const WHATSAPP_NUMBER = "966599904143";
+/** Every order and inquiry button opens the smart assistant. */
+export const WHATSAPP_NUMBER = "966532420360";
+/** A person (the owner), when the assistant is not enough. */
+export const SUPPORT_NUMBER = "966599904143";
 /** Second line: the NIVAY smart assistant (instant replies around the clock, owner takes over when needed). */
 export const ASSISTANT_NUMBER = "966532420360";
 export const IMPACT_REPORT_PRICE = 29;
@@ -37,6 +40,10 @@ export function discounted(price: number) {
 
 export function assistantLink(text: string) {
   return `https://wa.me/${ASSISTANT_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+export function supportLink(text: string) {
+  return `https://wa.me/${SUPPORT_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
 export function waLink(text: string) {
