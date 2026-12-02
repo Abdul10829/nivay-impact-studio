@@ -1,265 +1,522 @@
-import { PRODUCTS, storeLink } from "@/lib/products";
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Star, Gift, MessageCircle, ShieldCheck, Clock, Users, ExternalLink } from "lucide-react";
+import {
+  ArrowLeft,
+  BarChart3,
+  CheckCircle2,
+  ExternalLink,
+  FileCheck2,
+  FileText,
+  MessageCircle,
+  QrCode,
+  Sparkles,
+} from "lucide-react";
 import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
 import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
-import { Samples, HeroShowcase } from "@/components/nivay/Samples";
-import { CopyCode } from "@/components/nivay/Marketing";
+import { Samples } from "@/components/nivay/Samples";
+import type { SampleRequest } from "@/components/nivay/sample-types";
 import { TrustFooter } from "@/components/nivay/TrustFooter";
-import { Countdown, TimeSaver, Guarantees, StickyBar, FloatingWhatsApp } from "@/components/nivay/Boosters";
-import { GenderProvider, GenderToggle, useGender, t } from "@/components/nivay/Gender";
+import { FloatingWhatsApp, Guarantees, StickyBar, TimeSaver } from "@/components/nivay/Boosters";
+import { GenderProvider } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
-import { Testimonials } from "@/components/nivay/Testimonials";
 import { OfferProvider, useOffer } from "@/components/nivay/Offer";
-import { waLink, discounted, TIKTOK_CODE, ttqTrack, isOfferActive, codeLine, SALLA_RATING, SALLA_RATINGS_COUNT, CUSTOMERS_THIS_YEAR, UPLOAD_URL, STUDIO_URL } from "@/lib/nivay";
+import { CopyCode } from "@/components/nivay/Marketing";
+import { Reveal } from "@/components/nivay/Reveal";
+import { PRODUCTS, storeLink } from "@/lib/products";
+import { isOfferActive, STUDIO_URL, ttqTrack } from "@/lib/nivay";
+
+const DESCRIPTION =
+  "نيفاي ستوديو مساحة رقمية للمعلمين والمعلمات في السعودية: أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات لإعداد الملفات والتقارير.";
+
+const FAQS: [string, string][] = [
+  [
+    "ما الفرق بين نيفاي ستوديو وNIVAY ONE؟",
+    "ستوديو يعرض الأدوات المجانية والخدمات والمنتجات التعليمية، أما NIVAY ONE فهو التطبيق التفاعلي لإدارة أعمال المعلم وتجربة أدواته.",
+  ],
+  [
+    "هل أستطيع تجربة أداة مجانية؟",
+    "نعم، استخدم محاكي قياس الأثر وفاحص ملف الإنجاز وحاسبة الوقت مباشرة من الصفحة.",
+  ],
+  [
+    "كيف أطلب خدمة؟",
+    "اختر الخدمة واملأ النموذج، ثم راجع ملخصك وانسخه وافتح محادثة واتساب لإرساله بنفسك.",
+  ],
+  [
+    "أين أجد الأسعار والتفاصيل المعتمدة؟",
+    "تظهر تفاصيل المنتجات وأسعارها الحالية في متجر نيفاي عند فتح صفحة المنتج.",
+  ],
+  [
+    "هل أرسل بيانات الطلاب في النموذج؟",
+    "لا. لا تضع أسماء الطلاب أو درجاتهم أو أي معلومات شخصية حساسة في نموذج الطلب.",
+  ],
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "نيفاي NIVAY | قياس أثر وملف إنجاز وشواهد بباركود للمعلمين" },
-      { name: "description", content: "احسب أثرك مجانًا، افحص اكتمال ملف إنجازك، واطلب تقريرك الاحترافي بهوية مدرستك، ونبدأ فور الدفع." },
-      { property: "og:title", content: "نيفاي — شواهدك وملفك وأثرك.. بضغطة زر" },
-      { property: "og:description", content: "تقارير قياس أثر وملفات إنجاز وشواهد بباركود، بهوية مدرستك، ونبدأ العمل فور الدفع." },
+      { title: "نيفاي ستوديو | أدوات وخدمات رقمية للمعلمين والمعلمات" },
+      { name: "description", content: DESCRIPTION },
+      {
+        name: "keywords",
+        content:
+          "نيفاي, NIVAY, أدوات المعلمين, قياس الأثر التعليمي, ملف الإنجاز, الشواهد التعليمية, تحليل النتائج, الخطة العلاجية, تطبيق للمعلمين, السعودية",
+      },
+      { name: "robots", content: "index,follow" },
+      { property: "og:title", content: "نيفاي ستوديو | أدوات ذكية ترتقي بعملك التعليمي" },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: `${STUDIO_URL}/og.png?v=2` },
+      { property: "og:image", content: `${STUDIO_URL}/og.png` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:url", content: STUDIO_URL },
       { property: "og:locale", content: "ar_SA" },
-      { name: "twitter:image", content: `${STUDIO_URL}/og.png?v=2` },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "نيفاي ستوديو | أدوات وخدمات للمعلمين" },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: `${STUDIO_URL}/og.png` },
     ],
     links: [{ rel: "canonical", href: STUDIO_URL }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        { "@type": "Organization", name: "نيفاي NIVAY", url: STUDIO_URL, sameAs: ["https://nivay.store"] },
-        { "@type": "FAQPage", mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-      ],
-    }) }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "نيفاي NIVAY",
+              url: STUDIO_URL,
+              sameAs: ["https://nivay.store", "https://nivay.one", "https://library.nivay.store"],
+            },
+            { "@type": "WebSite", name: "نيفاي ستوديو", url: STUDIO_URL, inLanguage: "ar-SA" },
+            {
+              "@type": "FAQPage",
+              mainEntity: FAQS.map(([question, answer]) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: { "@type": "Answer", text: answer },
+              })),
+            },
+          ],
+        }),
+      },
+    ],
   }),
   loader: () => ({ offerActive: isOfferActive() }),
   component: Page,
 });
 
-const FAQS: [string, string][] = [["كيف أطلب؟", "اختر الخدمة وراسلنا على واتساب، ونرسل لك قائمة باللي يحتاجه ملفك. وإذا اكتملت بياناتك نرسل لك رابط الدفع."], ["كيف أدفع؟", "برابط دفع آمن من متجرنا في سلة، نرسله لك بعد ما نتفق على متطلباتك. يعني ما تدفع إلا وأنت متأكد من كل التفاصيل."], ["كم مدة التسليم؟", "نبدأ على ملفك فور الدفع ونسلّمك أول ما يجهز. المدة تختلف حسب حجم الطلب، ونتفق عليها معك عند تأكيد الطلب."], ["بأي صيغة يوصلني الملف؟", "بالصيغة اللي تناسبك: PDF جاهز للطباعة والرفع، أو Word أو PowerPoint أو Excel قابلة للتعديل، أو صور، أو رابط إلكتروني."], ["هل يكون الملف باسمي واسم مدرستي؟", "إيه، نكتب اسمك واسم مدرستك ومادتك وفصلك مثل ما تبيها بالضبط."], ["كيف أرسل صوري وملفاتي؟", "على واتساب، أو من صفحة رفع الملفات، أو برابط مجلد Drive. وإذا كانت ملخبطة أرسلها مثل ما هي ونرتبها لك."], ["أقدر أعدّل بعد ما أستلم؟", "إيه، نعدّل لين يطابق الملف اللي اتفقنا عليه. وأي إضافة جديدة خارج الطلب نسعّرها لك كخدمة منفصلة."], ["هل الملف يطابق اللي يطلبه المشرف؟", "نرتّب شواهدك وتقاريرك على عناصر الأداء الوظيفي بالشكل المعتاد في المدارس، وإذا عندك نموذج من مدرستك نمشي عليه."]];
-
 function Page() {
   const { offerActive } = Route.useLoaderData();
-  return <OfferProvider initial={offerActive}><Index /></OfferProvider>;
+  return (
+    <OfferProvider initial={offerActive}>
+      <GenderProvider>
+        <LandingPage />
+      </GenderProvider>
+    </OfferProvider>
+  );
 }
 
-
-function Section({ id, kicker, title, sub, children }: { id: string; kicker: string; title: string; sub: string; children: React.ReactNode }) {
+function Section({
+  id,
+  eyebrow,
+  title,
+  description,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section id={id} className="mx-auto max-w-5xl px-4 py-14">
-      <div className="mb-7 text-center">
-        <span className="text-sm font-bold text-secondary">{kicker}</span>
-        <h2 className="mt-1 font-display text-3xl text-primary sm:text-4xl">{title}</h2>
-        <p className="mx-auto mt-2 max-w-xl text-muted-foreground">{sub}</p>
+    <section id={id} className="scroll-mt-24 px-4 py-14 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <div className="mb-8 max-w-2xl">
+            <p className="text-sm font-bold text-primary">{eyebrow}</p>
+            <h2 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">{title}</h2>
+            <p className="mt-3 leading-7 text-muted-foreground">{description}</p>
+          </div>
+          {children}
+        </Reveal>
       </div>
-      {children}
     </section>
   );
 }
 
-function HeroSub() {
-  const { g } = useGender();
-  return <p className="mx-auto mt-4 max-w-lg text-lg opacity-90">{t(g, "ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك.", "ندري إن وقتك ضيق والمطالب كثيرة. خلّي التوثيق علينا، وركّزي أنتِ على طالباتك.")}</p>;
-}
-
-function ProductCard({ product, index, offer }: { product: (typeof PRODUCTS)[number]; index: number; offer: boolean }) {
-  const price = offer ? discounted(product.price) : product.price;
-  return (
-    <div className="relative flex flex-col rounded-3xl border bg-card p-5 shadow-elegant">
-      {index === 1 && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">الأكثر طلبًا</span>}
-      <h3 className="font-display text-lg text-primary">{product.name}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{product.desc}</p>
-      <div className="mt-3 flex flex-wrap items-baseline gap-2"><b className="text-3xl text-secondary">{price}</b><span className="text-sm">ر.س</span>{offer && <><s className="text-sm text-muted-foreground">{product.price}</s><span className="rounded-full bg-gold/25 px-2 py-0.5 text-xs font-bold text-accent-foreground">بكود {TIKTOK_CODE}</span></>}</div>
-      <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
-        <a onClick={() => ttqTrack("InitiateCheckout", { content_name: product.name, sample_name: product.name, value: product.price })} href={storeLink(product.url, product.name)} target="_blank" rel="noreferrer" className="rounded-xl bg-primary py-3 text-center text-sm font-bold text-primary-foreground">اطلبها من المتجر</a>
-        <a onClick={() => ttqTrack("Contact", { content_name: product.name, sample_name: product.name, value: product.price })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى: ${product.name} (${price} ر.س)${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="rounded-xl border-2 border-primary py-3 text-center text-sm font-bold text-primary">اسأل على واتساب</a>
-      </div>
-    </div>
-  );
-}
-
-function TikTokPromo() {
+function LandingPage() {
   const offer = useOffer();
-  return (
-    <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-gold/50 bg-card/85 p-3 text-center shadow-sm backdrop-blur sm:flex-row sm:text-right">
-      <div><b className="block text-primary">{offer ? "لزوّار تيك توك: خصم 20٪ + هدية مجانية للمعلمين" : "هدية مجانية لزوار تيك توك"}</b><span className="text-xs text-muted-foreground">حاسبة نسب الأثر وقوالب تحليل النتائج والخطة العلاجية مجانًا</span></div>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {offer && <CopyCode className="bg-card" />}
-        <a href="#free-gifts" className="rounded-full bg-gold-grad px-4 py-2 text-sm font-bold text-accent-foreground">استلم الهدية المجانية</a>
-      </div>
-    </div>
-  );
-}
-
-function FeaturedServices() {
-  const offer = useOffer();
+  const [requestPreset, setRequestPreset] = useState<SampleRequest>();
   const services = [
     {
-      title: "ملف الإنجاز الإلكتروني المتكامل",
-      description: "ملف إلكتروني منظم باسمك، بفهرس واضح وشواهد مرتبطة بمعايير الأداء الوظيفي.",
-      message: `السلام عليكم نيفاي 🌿\nأرغب بطلب ملف الإنجاز الإلكتروني المتكامل باسمي واسم مدرستي${codeLine(offer)}`,
+      title: "ملف الإنجاز المهني",
+      description: "تنظيم الملف والشواهد في صيغة واضحة تسهّل مراجعته.",
       product: PRODUCTS[0]!,
+      icon: FileCheck2,
     },
     {
-      title: "الخطة العلاجية وتحليل نواتج التعلم",
-      description: "تحليل النتائج وتحديد جوانب التحسين، مع خطة علاجية قابلة للمتابعة.",
-      message: `السلام عليكم نيفاي 🌿\nأرغب بطلب الخطة العلاجية وتحليل نواتج التعلم، وأود معرفة البيانات المطلوبة${codeLine(offer)}`,
+      title: "قياس الأثر والتقارير",
+      description: "تقارير تعليمية تستند إلى البيانات التي تزودنا بها.",
+      product: PRODUCTS[1]!,
+      icon: BarChart3,
     },
     {
-      title: "قياس الأثر التعليمي وتوثيق المبادرات",
-      description: "تقرير أثر مدعوم بالنتائج والشواهد لتوثيق مبادرتك التعليمية.",
-      message: `السلام عليكم نيفاي 🌿\nأرغب بطلب قياس الأثر التعليمي وتوثيق مبادرتي بالشواهد${codeLine(offer)}`,
+      title: "المبادرات والشواهد",
+      description: "توثيق المبادرات والأنشطة في ملف منظم بهوية مدرستك.",
       product: PRODUCTS[7]!,
+      icon: QrCode,
     },
   ];
-  return (
-    <Section id="services" kicker="خدمات مصممة للمعلمين" title="كل ما تحتاجه لملفك وأثر طلابك" sub="اختر خدمتك وابدأ بطلب واضح ومباشر عبر المتجر أو واتساب.">
-      <div className="grid gap-4 md:grid-cols-3">
-        {services.map(({ title, description, message, product }, index) => (
-          <article key={title} className="flex flex-col rounded-3xl border bg-card p-5 shadow-elegant">
-            <span className="mb-3 grid size-10 place-items-center rounded-xl bg-gold/20 font-display text-lg text-primary">{index + 1}</span>
-            <h3 className="font-display text-xl text-primary">{title}</h3>
-            <p className="mt-2 flex-1 text-sm text-muted-foreground">{description}</p>
-            <div className={`mt-5 grid gap-2 ${product ? "sm:grid-cols-2" : ""}`}>
-              <a onClick={() => ttqTrack("Contact", { content_name: title, value: product?.price ?? 0 })} href={waLink(message)} target="_blank" rel="noreferrer" className="rounded-xl bg-secondary px-3 py-3 text-center text-sm font-bold text-secondary-foreground">اطلب عبر واتساب</a>
-              {product && <a onClick={() => ttqTrack("InitiateCheckout", { content_name: title, value: product.price })} href={storeLink(product.url, title)} target="_blank" rel="noreferrer" className="rounded-xl border-2 border-primary px-3 py-3 text-center text-sm font-bold text-primary">شراء فوري من المتجر</a>}
-            </div>
-          </article>
-        ))}
-      </div>
-      <div id="free-gifts" className="mt-5 flex scroll-mt-6 flex-col items-center gap-3 rounded-3xl bg-royal p-5 text-center text-primary-foreground sm:flex-row sm:text-right">
-        <Gift className="size-10 shrink-0 text-gold" />
-        <div className="flex-1"><b className="font-display text-xl">هدية مجانية لزوار تيك توك 🎁</b><p className="text-sm opacity-85">حاسبة نسب الأثر، قالب تحليل النتائج، وقالب الخطة العلاجية — مجانًا.</p></div>
-        <a onClick={() => ttqTrack("Contact", { content_name: "هدايا مجانية" })} href={waLink(`السلام عليكم نيفاي، أبغى الهدية المجانية للمعلمين: حاسبة نسب الأثر وقوالب تحليل النتائج والخطة العلاجية 🎁${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها مجانًا</a>
-      </div>
-    </Section>
-  );
-}
 
-function NivayOneCard() {
   return (
-    <section className="mx-auto max-w-5xl px-4 pt-10">
-      <div className="relative overflow-hidden rounded-3xl bg-royal p-6 text-primary-foreground shadow-elegant sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
-        <div className="absolute -left-10 -top-10 size-40 rounded-full border border-gold/30" aria-hidden="true" />
-        <div className="relative">
-          <span className="inline-flex rounded-full border border-gold/50 bg-gold/10 px-3 py-1 text-xs font-bold text-gold">جديد من نيفاي</span>
-          <h2 className="mt-3 font-display text-2xl sm:text-3xl">نيفاي ون <span dir="ltr">(Nivay One)</span></h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 opacity-85">أول منصة تفاعلية للمعلمين تجمع أدوات وتجارب تعليمية في مكان واحد — اكتشفها وابدأ تجربتك.</p>
-        </div>
-        <a onClick={() => ttqTrack("ClickButton", { content_name: "زيارة نيفاي ون" })} href="https://nivay.one" target="_blank" rel="noreferrer" className="relative mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground sm:mt-0 sm:w-auto sm:shrink-0">
-          اكتشف نيفاي ون <ExternalLink className="size-4" aria-hidden="true" />
-        </a>
-      </div>
-    </section>
-  );
-}
-
-function Index() {
-  const offer = useOffer();
-  return (
-    <GenderProvider>
     <main className="min-h-screen pb-28">
-      <header className="relative overflow-hidden bg-hero text-foreground">
-        <div className="absolute inset-0 paper opacity-60" />
-        <div className="relative mx-auto max-w-5xl px-4 pb-14 pt-5">
-          <nav className="flex items-center justify-between">
-            <span className="font-display text-2xl text-primary">نيفاي <small className="text-xs font-medium tracking-widest text-muted-foreground">NIVAY</small></span>
-            <a onClick={() => ttqTrack("Contact", { content_name: "استفسار عام" })} href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-card/80 px-4 py-1.5 text-sm font-bold text-primary shadow-sm ring-1 ring-primary/15 backdrop-blur"><MessageCircle className="size-4" /> تواصل</a>
-          </nav>
-          <TikTokPromo />
-          <div className="mt-8 grid items-center gap-10 md:grid-cols-[1.15fr_.85fr]">
-            <div className="nv-in text-center md:text-right">
-              <div className="mb-4"><GenderToggle /></div>
-              <h1 className="mt-5 font-display text-[2.15rem] leading-tight text-navy-deep min-[400px]:text-[2.4rem] sm:text-6xl">شواهدك وملفك وأثرك..<br /><span className="bg-gradient-to-l from-secondary to-primary bg-clip-text text-transparent">بضغطة زر</span></h1>
-              <HeroSub />
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row md:justify-start">
-                <a href="#services" className="rounded-2xl bg-gold-grad px-6 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">تصفّح الخدمات واطلب الآن</a>
-                <a href="#impact" className="rounded-2xl border-2 border-primary/30 bg-card/70 px-6 py-4 text-center font-bold text-primary backdrop-blur">جرّب أداة قياس الأثر المجانية ↓</a>
+      <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+          <a
+            href="#home"
+            className="shrink-0 font-display text-lg font-bold text-primary"
+            aria-label="نيفاي ستوديو - الرئيسية"
+          >
+            نيفاي{" "}
+            <span className="text-xs font-medium tracking-widest text-muted-foreground">
+              NIVAY STUDIO
+            </span>
+          </a>
+          <div className="flex items-center gap-2 text-xs font-semibold sm:gap-5 sm:text-sm">
+            <a href="#nivay-one" className="hidden text-foreground hover:text-primary sm:inline">
+              NIVAY ONE
+            </a>
+            <a href="#tools" className="text-foreground hover:text-primary">
+              الأدوات
+            </a>
+            <a href="#samples" className="text-foreground hover:text-primary">
+              النماذج
+            </a>
+            <a href="#services" className="hidden text-foreground hover:text-primary sm:inline">
+              الخدمات
+            </a>
+            <a
+              href="#order"
+              className="rounded-full bg-primary px-3 py-2 text-primary-foreground hover:bg-primary/90 sm:px-4"
+            >
+              ابدأ طلبك
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <header id="home" className="bg-hero px-4 pb-14 pt-10 sm:pb-20 sm:pt-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.05fr_.95fr]">
+          <Reveal className="min-w-0">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3 py-1.5 text-sm font-semibold text-primary">
+              <Sparkles className="size-4" aria-hidden="true" />
+              أدوات وخدمات صُممت لواقع المعلم
+            </div>
+            <h1 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
+              أدوات ذكية وتطبيقات وخدمات
+              <span className="mt-2 block text-primary">ترتقي بعملك التعليمي</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+              جرّب أدوات مجانية، اكتشف تطبيق NIVAY ONE، أو اطلب مساعدة احترافية في ملفك وتقاريرك
+              التعليمية.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row">
+              <a
+                href="#tools"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90"
+              >
+                ابدأ بأداة مجانية <ArrowLeft className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://nivay.one/?try=1"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => ttqTrack("ClickButton", { content_name: "تجربة NIVAY ONE" })}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-secondary/50 bg-card px-5 py-3 font-bold text-foreground transition hover:border-secondary"
+              >
+                جرّب NIVAY ONE <ExternalLink className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+            {offer && (
+              <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-secondary/25 bg-card/80 p-3">
+                <span className="text-sm font-semibold text-foreground">زوار تيك توك: خصم 20٪</span>
+                <CopyCode />
+                <span className="text-xs text-muted-foreground">
+                  يُطبّق على المنتجات المؤهلة في المتجر.
+                </span>
               </div>
-              <Countdown />
-              <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground md:justify-start">
-                <span className="flex items-center gap-1"><Star className="size-4 fill-current text-gold" /> <b className="text-foreground">{SALLA_RATING}</b> من 5 ({SALLA_RATINGS_COUNT} تقييمًا في سلة)</span>
-                <span className="flex items-center gap-1"><Users className="size-4 text-secondary" /> <b className="text-foreground">+{CUSTOMERS_THIS_YEAR}</b> معلم ومعلمة طلبوا هذا العام</span>
-                <span className="flex items-center gap-1"><Clock className="size-4 text-primary" /> نبدأ فور الدفع</span>
-                <span className="flex items-center gap-1"><ShieldCheck className="size-4 text-primary" /> بهوية مدرستك</span>
+            )}
+          </Reveal>
+
+          <Reveal className="relative mx-auto w-full max-w-xl">
+            <div className="overflow-hidden rounded-[2rem] border border-white bg-card p-2 shadow-elegant">
+              <img
+                src="/nivay-one-preview.jpg"
+                alt="لقطة من واجهة NIVAY ONE التجريبية لقياس الأثر؛ البيانات المعروضة توضيحية."
+                width="1280"
+                height="720"
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-video w-full rounded-[1.5rem] object-cover"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-4 sm:px-5">
+                <div>
+                  <p className="font-display text-lg font-bold text-foreground">NIVAY ONE</p>
+                  <p className="text-sm text-muted-foreground">
+                    تطبيق تفاعلي لأعمال المعلم التعليمية
+                  </p>
+                </div>
+                <a
+                  href="https://nivay.one/?try=1"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-sky-blue/15 px-4 py-2 text-sm font-bold text-foreground hover:bg-sky-blue/25"
+                >
+                  ابدأ التجربة <ExternalLink className="size-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
-            <HeroShowcase />
-          </div>
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              معاينة توضيحية من التطبيق الرسمي — لا تمثل بيانات مستخدمين.
+            </p>
+          </Reveal>
         </div>
       </header>
 
-      <NivayOneCard />
-      <FeaturedServices />
-      <section className="mx-auto max-w-5xl px-4 pt-4"><Guarantees /></section>
-      <Section id="samples" kicker="نماذج أعمالنا" title="تصفّح نماذج أعمالنا قبل أن تدفع ريالاً واحداً" sub="هكذا سيبدو تقريرك وملفك أمام المشرف/المشرفة. الأسماء والأرقام في النماذج توضيحية، وتقريرك يُبنى من بياناتك أنت.">
-        <Samples />
-      </Section>
-      <Section id="reviews" kicker="من رسائل عملائنا" title="وش قالوا بعد ما استلموا ملفاتهم" sub="كلامهم كما وصلنا، بدون أسماء.">
-        <Testimonials />
-      </Section>
-      <Section id="impact" kicker="أداة مجانية" title="محاكي قياس الأثر الفوري" sub="ضع درجات طلابك وشاهد أثرك يتحول لأرقام ورسم بياني خلال ثوانٍ.">
-        <ImpactSimulator />
-      </Section>
-      <Section id="time" kicker="راحة بالك" title="حاسبة توفير الوقت والجهد" sub="حرّك المؤشرات وشوف كم ساعة نرجّعها لك كل أسبوع.">
-        <TimeSaver />
-      </Section>
-      <Section id="check" kicker="افحص نفسك" title="هل ملف إنجازك جاهز؟" sub="حدّد ما عندك، ونقولك وش ينقصك قبل ما يسألك أحد.">
-        <Checklist />
-      </Section>
-      <Section id="proof" kicker="الفرق واضح" title="من فوضى الأوراق إلى تقرير يُفتخر به" sub="اسحب الشريط وشوف الفرق بنفسك.">
-        <BeforeAfter />
-      </Section>
-      <Section id="more-products" kicker="خيارات إضافية" title="خدمات أخرى من متجر نيفاي" sub="تصفّح باقي الخدمات، والأسعار والدفع الآمن عبر متجرنا في سلة.">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {PRODUCTS.map((product, index) => index === 0 || index === 7 ? null : <ProductCard key={product.name} product={product} index={index} offer={offer} />)}
+      <Section
+        id="nivay-one"
+        eyebrow="التطبيق الرقمي"
+        title="من الدرجات إلى الشاهد، في مساحة واحدة"
+        description="NIVAY ONE تطبيق مستقل عن خدمات ستوديو، يساعد المعلم على تنظيم أعماله التعليمية وتجربة الأدوات التفاعلية."
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["قياس الأثر", "تابع التحسن من خلال نتائج ما قبل وما بعد.", BarChart3],
+            ["تحليل النتائج", "استكشف ملخصات أداء الفصل والمهارات.", FileText],
+            ["الشواهد وQR", "نظّم الشواهد واربطها بعناصر الأداء.", QrCode],
+            ["ملف الأداء والخطط", "رتّب ملفك وخطط التحسين في التطبيق.", FileCheck2],
+          ].map(([title, text, Icon]) => {
+            const FeatureIcon = Icon as typeof BarChart3;
+            return (
+              <article key={title as string} className="rounded-2xl border bg-card p-5 shadow-sm">
+                <span className="grid size-11 place-items-center rounded-xl bg-sky-blue/15 text-primary">
+                  <FeatureIcon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-display text-lg font-bold text-foreground">
+                  {title as string}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{text as string}</p>
+              </article>
+            );
+          })}
         </div>
-      </Section>
-      <Section id="builder" kicker="طلب ذكي" title="جهّز طلبك في أقل من دقيقة" sub="اختر نوع الملف، عبّئ الأساسيات، ونستلم طلبك على واتساب مرتبًا.">
-        <SmartBuilder />
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-royal p-5 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-7">
+            ابدأ بالتجربة التفاعلية، أو راجع تفاصيل الاشتراكات في الموقع الرسمي للتطبيق.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="https://nivay.one/?try=1"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl bg-white px-4 py-3 text-center text-sm font-bold text-primary"
+            >
+              جرّب التطبيق
+            </a>
+            <a
+              href="https://nivay.one/upgrade"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-white/40 px-4 py-3 text-center text-sm font-bold text-primary-foreground"
+            >
+              الخطط والاشتراكات
+            </a>
+          </div>
+        </div>
       </Section>
 
-      <Section id="requests" kicker="كل ما يطلبه المعلم والمعلمة" title="أي ملف يطلبه منك المشرف.. عندنا" sub={offer ? "اختر طلبك ويوصلنا على واتساب مباشرة مع كود الخصم." : "اختر طلبك ويوصلنا على واتساب مباشرة."}>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {["تقرير قياس أثر التعلم","ملف الإنجاز الشامل","شواهد الأداء الوظيفي الـ 11","تقرير درس تطبيقي","تحليل نتائج نافس","الخطة العلاجية والإثرائية","مبادرة نوعية","شراكة مجتمعية","توثيق الإذاعة المدرسية","يوم التأسيس واليوم الوطني","سجل تواصل أولياء الأمور","خطة النمو المهني","مجتمع التعلم المهني","تبادل الزيارات","سجل متابعة الطلاب","ملف الأداء للإداريات","تحليل الاختبارات","شهادات شكر وتكريم","سيرة ذاتية تربوية"].map((r) => (
-            <a key={r} onClick={() => ttqTrack("Contact", { content_name: r, sample_name: r })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى: ${r} باسم مدرستي${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="rounded-2xl border bg-card p-3 text-center text-sm font-bold text-primary shadow-elegant transition hover:border-gold">📄 {r}</a>
-          ))}
+      <section className="px-4 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="mb-8 rounded-3xl border border-primary/10 bg-sky-blue/10 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+              <div>
+                <p className="text-sm font-bold text-primary">خدمات ستوديو — ينفذها فريق نيفاي</p>
+                <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
+                  دعم عملي يخفف عنك أعمال التوثيق
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
+                  اختر الخدمة المناسبة، وتحقق من السعر والتفاصيل الحالية في صفحة المنتج الرسمية.
+                </p>
+              </div>
+              <a
+                href="https://nivay.store"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground sm:mt-0"
+              >
+                تصفح متجر نيفاي <ExternalLink className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+            <div id="services" className="grid scroll-mt-24 gap-4 md:grid-cols-3">
+              {services.map(({ title, description, product, icon: Icon }) => (
+                <article
+                  key={title}
+                  className="flex min-w-0 flex-col rounded-2xl border bg-card p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-elegant"
+                >
+                  <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-display text-xl font-bold text-foreground">{title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-7 text-muted-foreground">
+                    {description}
+                  </p>
+                  <div className="mt-5 grid gap-2">
+                    <a
+                      href={storeLink(product.url, title)}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() =>
+                        ttqTrack("ClickButton", {
+                          content_id: product.url,
+                          content_type: "product",
+                          content_name: title,
+                        })
+                      }
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-primary-foreground"
+                    >
+                      التفاصيل والشراء <ArrowLeft className="size-4" aria-hidden="true" />
+                    </a>
+                    <a
+                      href="#order"
+                      onClick={() => ttqTrack("ClickButton", { content_name: title })}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 text-center text-sm font-bold text-foreground hover:border-primary"
+                    >
+                      اسأل عن الخدمة <MessageCircle className="size-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Reveal>
         </div>
-      </Section>
-      <Section id="custom" kicker="بتصميمك الخاص" title="ما لقيت طلبك؟ نصمّمه لك من الصفر" sub="أي تقرير أو ملف أو شهادة.. بتصميمك وأفكارك، أو بنموذج مدرستك نفسه.">
-        <div className="rounded-3xl border-2 border-gold/40 bg-card p-6 text-center shadow-elegant">
-          <p className="text-sm text-muted-foreground">أرسل لنا فكرتك أو نموذجًا تحبه أو صورة من مدرستك، ونحوّله لملف A4 احترافي بنفس الشكل والألوان التي تريدها.</p>
-          <a onClick={() => ttqTrack("Contact", { content_name: "تصميم خاص" })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى تقرير/ملف بتصميم خاص حسب طلبي\nالفكرة: ${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-xl bg-gold-grad px-6 py-3 font-bold text-accent-foreground">اطلب تصميمك الخاص على واتساب</a>
+      </section>
+
+      <Section
+        id="tools"
+        eyebrow="ابدأ مجانًا"
+        title="أدوات مفيدة، بدون تسجيل"
+        description="جرّب المحاكي الآن. النتائج تقديرية للتجربة ولا تُرسل أو تُحفظ في الموقع."
+      >
+        <div className="rounded-3xl border bg-card p-4 shadow-sm sm:p-7">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
+              <BarChart3 className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-display text-xl font-bold text-foreground">محاكي قياس الأثر</h3>
+              <p className="text-sm text-muted-foreground">استكشف التغير بين متوسطين قبلي وبعدي.</p>
+            </div>
+          </div>
+          <ImpactSimulator />
+        </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <details className="rounded-2xl border bg-card p-5 shadow-sm">
+            <summary className="flex cursor-pointer list-none items-center gap-3 font-bold text-foreground">
+              <Sparkles className="size-5 text-primary" aria-hidden="true" /> حاسبة توفير الوقت
+            </summary>
+            <p className="mb-4 mt-2 text-sm text-muted-foreground">
+              تقدير توضيحي يعتمد على افتراضات ظاهرة داخل الحاسبة.
+            </p>
+            <TimeSaver />
+          </details>
+          <details className="rounded-2xl border bg-card p-5 shadow-sm">
+            <summary className="flex cursor-pointer list-none items-center gap-3 font-bold text-foreground">
+              <CheckCircle2 className="size-5 text-primary" aria-hidden="true" /> فاحص جاهزية ملف
+              الإنجاز
+            </summary>
+            <p className="mb-4 mt-2 text-sm text-muted-foreground">
+              قائمة تحقق محلية تساعدك على معرفة العناصر التي قد تحتاج إلى استكمال.
+            </p>
+            <Checklist />
+          </details>
         </div>
       </Section>
 
-      <Section id="quality" kicker="طريقة شغلنا" title="كيف نضمن لك ملفًا بلا أخطاء؟" sub="نظام إنتاج داخلي بمقاس A4، وفحص جودة إلزامي قبل أي تسليم.">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[["لا رقم مُختلق","كل رقم في ملفك من درجاتك أنت، أو محسوب بطريقة واضحة."],["بياناتك ناقصة؟ نسألك","لا نخمّن أي شيء، نتواصل معك قبل ما نكمل."],["فحص بصري لكل صفحة","نراجع كل صفحة قبل التسليم: الخط، الأرقام، الاتجاه."],["PDF وWord وExcel","استلم ملفك بالصيغة اللي تحتاجها، جاهز للطباعة والرفع."],["خصوصيتك محفوظة","ملفاتك لا تُشارك مع أحد، ولا تُستخدم في أي نموذج."],["ملفاتك الأصلية سليمة","نشتغل على نسخة، وأصل ملفك ما يتعدّل."]].map(([t,d], i) => (
-            <div key={t} className="flex gap-3 rounded-2xl border bg-card p-4 shadow-elegant"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-royal font-bold text-gold">{i + 1}</span><div><b className="text-primary">{t}</b><p className="text-sm text-muted-foreground">{d}</p></div></div>
+      <Section
+        id="samples"
+        eyebrow="معاينات"
+        title="نماذج من أعمال نيفاي"
+        description="استعرض أغلفة وصفحات داخلية حقيقية من نماذج منشورة، ثم اطلب عملًا مشابهًا أو مخصصًا."
+      >
+        <Samples onRequest={setRequestPreset} />
+        <details className="mt-3 rounded-2xl border bg-card p-5 shadow-sm">
+          <summary className="cursor-pointer font-bold text-primary">
+            شاهد مقارنة توضيحية قبل وبعد
+          </summary>
+          <div className="mt-5">
+            <BeforeAfter />
+          </div>
+        </details>
+      </Section>
+
+      <Section
+        id="order"
+        eyebrow="طلب واضح وآمن"
+        title="أرسل طلبك على واتساب بعد مراجعته"
+        description="أدخل معلومات التواصل، راجع الملخص، ثم انسخه وافتح محادثة واتساب بنفسك. لا تُرسل بيانات الطلاب أو الملفات الحساسة عبر النموذج."
+      >
+        <SmartBuilder preset={requestPreset} />
+      </Section>
+
+      <section className="px-4 py-12">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <Guarantees />
+          </Reveal>
+        </div>
+      </section>
+
+      <Section
+        id="faq"
+        eyebrow="أسئلة شائعة"
+        title="معلومات تساعدك قبل البدء"
+        description="إذا كان لديك سؤال آخر، تواصل معنا عبر واتساب."
+      >
+        <div className="space-y-3">
+          {FAQS.map(([question, answer]) => (
+            <details key={question} className="rounded-2xl border bg-card p-4 shadow-sm">
+              <summary className="cursor-pointer font-bold text-foreground">{question}</summary>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p>
+            </details>
           ))}
         </div>
       </Section>
-      <Section id="faq" kicker="أسئلة شائعة" title="قبل ما تطلب.. هذي أجوبة أسئلتك" sub="كل اللي يدور في بالك، بإجابة قصيرة وواضحة.">
-        <div className="space-y-2">
-          {FAQS.map(([q,a]) => (
-            <details key={q} className="rounded-2xl border bg-card p-4 shadow-elegant"><summary className="cursor-pointer font-bold text-primary">{q}</summary><p className="mt-2 text-sm text-muted-foreground">{a}</p></details>
-          ))}
-        </div>
-      </Section>
+
+      <div className="mx-auto max-w-6xl px-4 pb-8">
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-royal p-6 text-primary-foreground sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <p className="text-sm opacity-85">ابدأ بما يناسب احتياجك</p>
+              <h2 className="mt-1 font-display text-2xl font-bold">
+                تطبيق، أداة مجانية، أو خدمة تعليمية
+              </h2>
+            </div>
+            <a
+              href="#order"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-primary"
+            >
+              ابدأ طلبك <ArrowLeft className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </Reveal>
+      </div>
 
       <TrustFooter />
-
       <StickyBar />
       <FloatingWhatsApp />
     </main>
-    </GenderProvider>
   );
 }

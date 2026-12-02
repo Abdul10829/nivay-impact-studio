@@ -10,7 +10,13 @@ export function Checklist() {
   const [have, setHave] = useState<Set<number>>(new Set());
   const pct = Math.round((have.size / ITEMS.length) * 100);
   const missing = ITEMS.filter((_, i) => !have.has(i));
-  const toggle = (i: number) => setHave((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n; });
+  const toggle = (i: number) =>
+    setHave((current) => {
+      const next = new Set(current);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
   return (
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       <div className="grid gap-3 sm:grid-cols-2">

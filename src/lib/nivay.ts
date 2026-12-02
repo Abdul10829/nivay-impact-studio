@@ -11,15 +11,30 @@ export const TIKTOK_DISCOUNT = 0.2;
 // Must match the coupon's expiry date in Salla.
 export const OFFER_END = new Date("2026-12-31T23:59:59+03:00");
 export const OFFER_END_LABEL = "الخميس 31 ديسمبر";
-export function isOfferActive(now: number = Date.now()) { return now < OFFER_END.getTime(); }
+export function isOfferActive(now: number = Date.now()) {
+  return now < OFFER_END.getTime();
+}
 /** WhatsApp line with the discount code, only while the offer runs. */
-export function codeLine(active: boolean, label = "كود الخصم") { return active ? `\n${label}: ${TIKTOK_CODE}` : ""; }
-export const UPLOAD_URL = "https://library.nivay.store/upload?utm_source=tiktok&utm_medium=bio&utm_campaign=studio_page&utm_content=upload";
+export function codeLine(active: boolean, label = "كود الخصم") {
+  return active ? `\n${label}: ${TIKTOK_CODE}` : "";
+}
 export const SALLA_RATING = "4.8";
 // From Salla reports (2026): average 4.79 over 14 ratings, 102 ordering customers. Update when they change.
 export const SALLA_RATINGS_COUNT = 14;
 export const CUSTOMERS_THIS_YEAR = 100; // shown as "+100"; real count was 102 on 27 Nov 2026
 export const STUDIO_URL = "https://studio.nivay.store";
+export const MARKETING_CONSENT_KEY = "nivay-marketing-consent";
+
+export function hasMarketingConsent() {
+  try {
+    return (
+      typeof window !== "undefined" &&
+      window.localStorage.getItem(MARKETING_CONSENT_KEY) === "accepted"
+    );
+  } catch {
+    return false;
+  }
+}
 
 export function computeImpact(pre: number, post: number, maxScore = 100) {
   const gain = post - pre;
@@ -55,11 +70,17 @@ export const TIKTOK_PIXEL_ID = "DASQOUBC77U5PB60CN10";
 type Ttq = { track?: (e: string, p?: Record<string, unknown>) => void };
 export function ttqTrack(event: string, props?: Record<string, unknown>) {
   try {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !hasMarketingConsent()) return;
     const { value, ...rest } = props ?? {};
     // TikTok warns when an event carries currency without a usable value.
-    const parsed = value == null ? Number.NaN : Number(value);
-    const safeValue = Number.isFinite(parsed) && parsed >= 0 ? parsed : IMPACT_REPORT_PRICE;
-    (window as unknown as { ttq?: Ttq }).ttq?.track?.(event, { currency: "SAR", ...rest, value: safeValue });
-  } catch { /* never break the page */ }
+    const parsed = typeof value === "number" ? value : Number.NaN;
+    const safeValue = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+    (window as unknown as { ttq?: Ttq }).ttq?.track?.(event, {
+      ...rest,
+      value: safeValue,
+      currency: "SAR",
+    });
+  } catch {
+    /* never break the page */
+  }
 }

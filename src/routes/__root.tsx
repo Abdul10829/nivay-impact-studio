@@ -13,8 +13,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { TIKTOK_PIXEL_ID } from "../lib/nivay";
+import { AnalyticsConsent } from "../components/nivay/AnalyticsConsent";
 
-const TIKTOK_PIXEL = `!function (w, d, t) {w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load("${TIKTOK_PIXEL_ID}");ttq.page();}(window, document, "ttq");`;
+const TIKTOK_PIXEL = `!function (w, d, t) {w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load("${TIKTOK_PIXEL_ID}");ttq.track("PageView",{currency:"SAR",value:0});}(window, document, "ttq");`;
 
 function NotFoundComponent() {
   return (
@@ -84,11 +85,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#f6ecff" },
-      { title: "نيفاي NIVAY | شواهدك وملفك وأثرك بضغطة زر" },
-      { name: "description", content: "منصة نيفاي للمعلمين: قياس أثر، ملف إنجاز، شواهد بباركود بأعلى جودة تسليم في المملكة." },
-      { property: "og:title", content: "نيفاي NIVAY" },
-      { property: "og:description", content: "شواهدك وملفك وأثرك.. بضغطة زر" },
+      { name: "theme-color", content: "#eff6ff" },
+      { title: "نيفاي ستوديو | أدوات وخدمات رقمية للمعلمين والمعلمات" },
+      {
+        name: "description",
+        content:
+          "أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات رقمية لإعداد الملفات والتقارير للمعلمين والمعلمات في السعودية.",
+      },
+      { name: "robots", content: "index,follow" },
+      { property: "og:title", content: "نيفاي ستوديو | أدوات رقمية للمعلمين" },
+      { property: "og:description", content: "أدوات تعليمية وتطبيقات وخدمات ترتقي بعمل المعلم." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -99,10 +105,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" },
+      {
+        rel: "preload",
+        as: "style",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
-    scripts: [{ children: TIKTOK_PIXEL }],
+    scripts: [
+      {
+        children: `try { if (window.localStorage.getItem("nivay-marketing-consent") === "accepted") { ${TIKTOK_PIXEL} } } catch {}`,
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -131,6 +149,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <AnalyticsConsent />
     </QueryClientProvider>
   );
 }
