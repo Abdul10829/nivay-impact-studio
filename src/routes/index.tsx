@@ -7,7 +7,7 @@ import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { Samples, HeroShowcase } from "@/components/nivay/Samples";
 import { CopyCode } from "@/components/nivay/Marketing";
 import { TrustFooter } from "@/components/nivay/TrustFooter";
-import { Countdown, TimeSaver, Guarantees, StickyBar } from "@/components/nivay/Boosters";
+import { Countdown, TimeSaver, Guarantees, StickyBar, FloatingWhatsApp } from "@/components/nivay/Boosters";
 import { GenderProvider, GenderToggle, useGender, t } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
 import { Testimonials } from "@/components/nivay/Testimonials";
@@ -69,6 +69,51 @@ function HeroSub() {
   return <p className="mx-auto mt-4 max-w-lg text-lg opacity-90">{t(g, "ندري إن وقتك ضيق والمطالب كثيرة. خلّ التوثيق علينا، وركّز أنت على طلابك.", "ندري إن وقتك ضيق والمطالب كثيرة. خلّي التوثيق علينا، وركّزي أنتِ على طالباتك.")}</p>;
 }
 
+function ProductCard({ product, index, offer }: { product: (typeof PRODUCTS)[number]; index: number; offer: boolean }) {
+  const price = offer ? discounted(product.price) : product.price;
+  return (
+    <div className="relative flex flex-col rounded-3xl border bg-card p-5 shadow-elegant">
+      {index === 1 && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">الأكثر طلبًا</span>}
+      <h3 className="font-display text-lg text-primary">{product.name}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{product.desc}</p>
+      <div className="mt-3 flex flex-wrap items-baseline gap-2"><b className="text-3xl text-secondary">{price}</b><span className="text-sm">ر.س</span>{offer && <><s className="text-sm text-muted-foreground">{product.price}</s><span className="rounded-full bg-gold/25 px-2 py-0.5 text-xs font-bold text-accent-foreground">بكود {TIKTOK_CODE}</span></>}</div>
+      <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+        <a onClick={() => ttqTrack("InitiateCheckout", { content_name: product.name, sample_name: product.name, value: product.price })} href={storeLink(product.url, product.name)} target="_blank" rel="noreferrer" className="rounded-xl bg-primary py-3 text-center text-sm font-bold text-primary-foreground">اطلبها من المتجر</a>
+        <a onClick={() => ttqTrack("Contact", { content_name: product.name, sample_name: product.name, value: product.price })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى: ${product.name} (${price} ر.س)${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="rounded-xl border-2 border-primary py-3 text-center text-sm font-bold text-primary">اسأل على واتساب</a>
+      </div>
+    </div>
+  );
+}
+
+function TikTokPromo() {
+  const offer = useOffer();
+  return (
+    <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-gold/50 bg-card/85 p-3 text-center shadow-sm backdrop-blur sm:flex-row sm:text-right">
+      <div><b className="block text-primary">{offer ? "لزوّار تيك توك: خصم 20٪ + هدية مجانية للمعلمين" : "هدية مجانية لزوار تيك توك"}</b><span className="text-xs text-muted-foreground">حاسبة نسب الأثر وقوالب تحليل النتائج والخطة العلاجية مجانًا</span></div>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {offer && <CopyCode className="bg-card" />}
+        <a href="#free-gifts" className="rounded-full bg-gold-grad px-4 py-2 text-sm font-bold text-accent-foreground">استلم الهدية المجانية</a>
+      </div>
+    </div>
+  );
+}
+
+function FeaturedServices() {
+  const offer = useOffer();
+  return (
+    <Section id="services" kicker="ابدأ من هنا" title="أهم 3 خدمات للمعلم والمعلمة" sub="اختر الخدمة الأقرب لاحتياجك، واطلبها مباشرة من المتجر أو اسألنا على واتساب.">
+      <div className="grid gap-4 md:grid-cols-3">
+        {PRODUCTS.slice(0, 3).map((product, index) => <ProductCard key={product.name} product={product} index={index} offer={offer} />)}
+      </div>
+      <div id="free-gifts" className="mt-5 flex scroll-mt-6 flex-col items-center gap-3 rounded-3xl bg-royal p-5 text-center text-primary-foreground sm:flex-row sm:text-right">
+        <Gift className="size-10 shrink-0 text-gold" />
+        <div className="flex-1"><b className="font-display text-xl">هدية مجانية لزوار تيك توك 🎁</b><p className="text-sm opacity-85">حاسبة نسب الأثر، قالب تحليل النتائج، وقالب الخطة العلاجية — مجانًا.</p></div>
+        <a onClick={() => ttqTrack("Contact", { content_name: "هدايا مجانية" })} href={waLink(`السلام عليكم نيفاي، أبغى الهدية المجانية للمعلمين: حاسبة نسب الأثر وقوالب تحليل النتائج والخطة العلاجية 🎁${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها مجانًا</a>
+      </div>
+    </Section>
+  );
+}
+
 function Index() {
   const offer = useOffer();
   return (
@@ -81,15 +126,15 @@ function Index() {
             <span className="font-display text-2xl text-primary">نيفاي <small className="text-xs font-medium tracking-widest text-muted-foreground">NIVAY</small></span>
             <a onClick={() => ttqTrack("Contact", { content_name: "استفسار عام" })} href={waLink("السلام عليكم نيفاي، عندي استفسار")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-card/80 px-4 py-1.5 text-sm font-bold text-primary shadow-sm ring-1 ring-primary/15 backdrop-blur"><MessageCircle className="size-4" /> تواصل</a>
           </nav>
+          <TikTokPromo />
           <div className="mt-8 grid items-center gap-10 md:grid-cols-[1.15fr_.85fr]">
             <div className="nv-in text-center md:text-right">
               <div className="mb-4"><GenderToggle /></div>
-              <CopyCode />
               <h1 className="mt-5 font-display text-[2.15rem] leading-tight text-navy-deep min-[400px]:text-[2.4rem] sm:text-6xl">شواهدك وملفك وأثرك..<br /><span className="bg-gradient-to-l from-secondary to-primary bg-clip-text text-transparent">بضغطة زر</span></h1>
               <HeroSub />
               <div className="mt-7 flex flex-col gap-3 sm:flex-row md:justify-start">
-                <a href="#impact" className="rounded-2xl bg-gold-grad px-6 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">احسب أثرك مجانًا الآن</a>
-                <a href="#samples" className="rounded-2xl border-2 border-primary/30 bg-card/70 px-6 py-4 text-center font-bold text-primary backdrop-blur">شاهد نماذج التقارير الجاهزة ↓</a>
+                <a href="#services" className="rounded-2xl bg-gold-grad px-6 py-4 text-center font-bold text-accent-foreground shadow-elegant transition active:scale-[.98]">تصفّح الخدمات واطلب الآن</a>
+                <a href="#impact" className="rounded-2xl border-2 border-primary/30 bg-card/70 px-6 py-4 text-center font-bold text-primary backdrop-blur">جرّب أداة قياس الأثر المجانية ↓</a>
               </div>
               <Countdown />
               <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground md:justify-start">
@@ -104,10 +149,11 @@ function Index() {
         </div>
       </header>
 
+      <FeaturedServices />
+      <section className="mx-auto max-w-5xl px-4 pt-4"><Guarantees /></section>
       <Section id="samples" kicker="نماذج أعمالنا" title="تصفّح نماذج أعمالنا قبل أن تدفع ريالاً واحداً" sub="هكذا سيبدو تقريرك وملفك أمام المشرف/المشرفة. الأسماء والأرقام في النماذج توضيحية، وتقريرك يُبنى من بياناتك أنت.">
         <Samples />
       </Section>
-      <section className="mx-auto max-w-5xl px-4 pt-4"><Guarantees /></section>
       <Section id="reviews" kicker="من رسائل عملائنا" title="وش قالوا بعد ما استلموا ملفاتهم" sub="كلامهم كما وصلنا، بدون أسماء.">
         <Testimonials />
       </Section>
@@ -123,25 +169,9 @@ function Index() {
       <Section id="proof" kicker="الفرق واضح" title="من فوضى الأوراق إلى تقرير يُفتخر به" sub="اسحب الشريط وشوف الفرق بنفسك.">
         <BeforeAfter />
       </Section>
-      <Section id="products" kicker="من متجرنا في سلة" title="منتجات نيفاي" sub="الأسعار من متجرنا في سلة، والدفع آمن هناك.">
+      <Section id="more-products" kicker="خيارات إضافية" title="خدمات أخرى من متجر نيفاي" sub="تصفّح باقي الخدمات، والأسعار والدفع الآمن عبر متجرنا في سلة.">
         <div className="grid gap-4 sm:grid-cols-2">
-          {PRODUCTS.map((p, i) => (
-            <div key={p.name} className="relative flex flex-col rounded-3xl border bg-card p-5 shadow-elegant">
-              {i === 1 && <span className="absolute left-4 top-4 rounded-full bg-gold-grad px-3 py-0.5 text-xs text-accent-foreground">الأكثر طلبًا</span>}
-              <h3 className="font-display text-lg text-primary">{p.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
-              <div className="mt-3 flex flex-wrap items-baseline gap-2"><b className="text-3xl text-secondary">{offer ? discounted(p.price) : p.price}</b><span className="text-sm">ر.س</span>{offer && <><s className="text-sm text-muted-foreground">{p.price}</s><span className="rounded-full bg-gold/25 px-2 py-0.5 text-xs font-bold text-accent-foreground">بكود {TIKTOK_CODE}</span></>}</div>
-              <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
-                <a onClick={() => ttqTrack("InitiateCheckout", { content_name: p.name, sample_name: p.name, value: p.price })} href={storeLink(p.url, p.name)} target="_blank" rel="noreferrer" className="rounded-xl bg-primary py-3 text-center text-sm font-bold text-primary-foreground">اطلبها من المتجر</a>
-                <a onClick={() => ttqTrack("Contact", { content_name: p.name, sample_name: p.name, value: p.price })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى: ${p.name} (${p.price} ر.س)${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="rounded-xl border-2 border-primary py-3 text-center text-sm font-bold text-primary">اسأل على واتساب</a>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl bg-royal p-6 text-center text-primary-foreground sm:flex-row sm:text-right">
-          <Gift className="size-10 shrink-0 text-gold" />
-          <div className="flex-1"><b className="font-display text-xl">هدايا مجانية للمعلمين</b><p className="text-sm opacity-80">حاسبة نسب الأثر، قالب تحليل النتائج، وقالب الخطة العلاجية — مجانًا.</p></div>
-          <a onClick={() => ttqTrack("Contact", { content_name: "هدايا مجانية" })} href={waLink("أبغى الهدايا المجانية للمعلمين من نيفاي 🎁")} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها</a>
+          {PRODUCTS.slice(3).map((product, index) => <ProductCard key={product.name} product={product} index={index + 3} offer={offer} />)}
         </div>
       </Section>
       <Section id="builder" kicker="طلب ذكي" title="جهّز طلبك في أقل من دقيقة" sub="اختر نوع الملف، عبّئ الأساسيات، ونستلم طلبك على واتساب مرتبًا.">
@@ -180,6 +210,7 @@ function Index() {
       <TrustFooter />
 
       <StickyBar />
+      <FloatingWhatsApp />
     </main>
     </GenderProvider>
   );
