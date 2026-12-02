@@ -4,7 +4,7 @@ import { ShareWithColleague } from "./Marketing";
 
 // Real store data (Salla store settings, 27 Nov 2026).
 const FREELANCE_NO = "FL-715921113";
-const PHONE = "+966599904143";
+const PHONE = "+966532420360";
 const ASSISTANT_PHONE = "+966532420360";
 const EMAIL = "Nivaystore5@gmail.com";
 

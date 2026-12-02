@@ -11,7 +11,7 @@ describe("nivay rules", () => {
     expect(r.level).toBe("مرتفع");
   });
   it("sends orders to the assistant", () => expect(waLink("x")).toContain("wa.me/966532420360"));
-  it("support reaches the owner", () => expect(supportLink("x")).toContain("wa.me/966599904143"));
+  it("support reaches the owner", () => expect(supportLink("x")).toContain("wa.me/966532420360"));
   it("assistant line is 966532420360", () => expect(assistantLink("x")).toContain("wa.me/966532420360"));
 
   const trackWith = (props?: Record<string, unknown>) => {
