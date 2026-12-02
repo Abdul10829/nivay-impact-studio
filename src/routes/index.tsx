@@ -16,6 +16,7 @@ import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { Samples } from "@/components/nivay/Samples";
 import type { SampleRequest } from "@/components/nivay/sample-types";
+import { Testimonials } from "@/components/nivay/Testimonials";
 import { TrustFooter } from "@/components/nivay/TrustFooter";
 import { FloatingWhatsApp, Guarantees, StickyBar, TimeSaver } from "@/components/nivay/Boosters";
 import { GenderProvider } from "@/components/nivay/Gender";
@@ -166,19 +167,19 @@ function LandingPage() {
   const services = [
     {
       title: "ملف الإنجاز المهني",
-      description: "تنظيم الملف والشواهد في صيغة واضحة تسهّل مراجعته.",
+      description: "بياناتك وشواهدك في ملف مرتب باسمك، جاهز للمراجعة.",
       product: PRODUCTS[0]!,
       icon: FileCheck2,
     },
     {
       title: "قياس الأثر والتقارير",
-      description: "تقارير تعليمية تستند إلى البيانات التي تزودنا بها.",
+      description: "تقرير PDF لمادة واحدة، مبني على نتائج طلابك التي تزودنا بها.",
       product: PRODUCTS[1]!,
       icon: BarChart3,
     },
     {
       title: "المبادرات والشواهد",
-      description: "توثيق المبادرات والأنشطة في ملف منظم بهوية مدرستك.",
+      description: "اختبارات وتقرير أثر وشواهد تساعدك على توثيق أثر مبادرتك.",
       product: PRODUCTS[7]!,
       icon: QrCode,
     },
@@ -236,36 +237,34 @@ function LandingPage() {
               <span className="mt-2 block text-primary">بوقت أقل</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-              أدوات رقمية، تطبيقات، ونماذج عملية تساعد المعلمين والمعلمات على تنظيم أعمالهم
-              التعليمية وإنجازها باحتراف.
+              ابدأ بأداة مجانية، استكشف نماذج أعمالنا، أو اطلب ملف إنجاز أو تقريرًا يناسب احتياجك
+              التعليمي.
             </p>
             <ul className="mt-5 grid gap-2 text-sm font-semibold text-foreground sm:grid-cols-3">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0 text-primary" /> تجربة مجانية بلا تسجيل
+                <CheckCircle2 className="size-4 shrink-0 text-primary" /> أدوات مجانية بلا تسجيل
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0 text-primary" /> أداة أو تطبيق في مكان واحد
+                <CheckCircle2 className="size-4 shrink-0 text-primary" /> عاين نماذج قبل الطلب
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0 text-primary" /> محتوى مصمم للمعلم السعودي
+                <CheckCircle2 className="size-4 shrink-0 text-primary" /> الأسعار في المتجر الرسمي
               </li>
             </ul>
             <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row">
               <a
                 href="#tools"
-                onClick={() => ttqTrack("ClickButton", { content_name: "ابدأ بأداة مجانية" })}
+                onClick={() => ttqTrack("ClickButton", { content_name: "تجربة أداة مجانية" })}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90"
               >
-                ابدأ بأداة مجانية <ArrowLeft className="size-4" aria-hidden="true" />
+                جرّب أداة مجانية <ArrowLeft className="size-4" aria-hidden="true" />
               </a>
               <a
-                href="https://nivay.one/?try=1"
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => ttqTrack("ClickButton", { content_name: "تجربة NIVAY ONE" })}
+                href="#services"
+                onClick={() => ttqTrack("ClickButton", { content_name: "استكشاف الخدمات" })}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-secondary/50 bg-card px-5 py-3 font-bold text-foreground transition hover:border-secondary"
               >
-                جرّب NIVAY ONE <ExternalLink className="size-4" aria-hidden="true" />
+                استكشف الخدمات والأسعار <ArrowLeft className="size-4" aria-hidden="true" />
               </a>
             </div>
             {offer && (
@@ -503,6 +502,15 @@ function LandingPage() {
             <BeforeAfter />
           </div>
         </details>
+      </Section>
+
+      <Section
+        id="testimonials"
+        eyebrow="آراء العملاء"
+        title="كلمات وصلتنا بعد إنجاز الأعمال"
+        description="رسائل حقيقية من معلمات جرّبن خدمات نيفاي."
+      >
+        <Testimonials />
       </Section>
 
       <Section
