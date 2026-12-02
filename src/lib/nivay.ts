@@ -9,8 +9,8 @@ export const TIKTOK_CODE = "TIKTOK20";
 export const TIKTOK_DISCOUNT = 0.2;
 // Real end of the TIKTOK20 offer: end of the autumn break (Sunday 29 Nov 2026, Riyadh time).
 // Must match the coupon's expiry date in Salla.
-export const OFFER_END = new Date("2026-11-29T23:59:59+03:00");
-export const OFFER_END_LABEL = "الأحد 29 نوفمبر";
+export const OFFER_END = new Date("2026-12-31T23:59:59+03:00");
+export const OFFER_END_LABEL = "الخميس 31 ديسمبر";
 export function isOfferActive(now: number = Date.now()) { return now < OFFER_END.getTime(); }
 /** WhatsApp line with the discount code, only while the offer runs. */
 export function codeLine(active: boolean, label = "كود الخصم") { return active ? `\n${label}: ${TIKTOK_CODE}` : ""; }
