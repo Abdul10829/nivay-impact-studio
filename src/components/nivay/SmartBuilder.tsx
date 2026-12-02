@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, Copy, MessageCircle } from "lucide-react";
-import { waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
+import { getCampaignParams, waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 import { useOffer } from "./Offer";
 
 const TYPES = [
@@ -25,9 +25,13 @@ const CUSTOM_REQUEST = "خدمة أخرى";
 type RequestFields = {
   name: string;
   phone: string;
+  email: string;
+  specialization: string;
   type: string;
+  deadline: string;
   details: string;
   sample: string;
+  consent: boolean;
 };
 
 function normalizePhone(value: string) {
@@ -43,12 +47,17 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
   const offer = useOffer();
   const [step, setStep] = useState<"form" | "review">("form");
   const [status, setStatus] = useState("");
+  const [preparing, setPreparing] = useState(false);
   const [fields, setFields] = useState<RequestFields>({
     name: "",
     phone: "",
+    email: "",
+    specialization: "",
     type: TYPES[0]!,
+    deadline: "",
     details: "",
     sample: "",
+    consent: false,
   });
 
   useEffect(() => {
@@ -73,15 +82,33 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
       setStatus("");
     };
 
-  const valid = fields.name.trim().length >= 2 && isValidSaudiPhone(fields.phone);
+  const isValidEmail =
+    !fields.email.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim());
+  const valid =
+    fields.name.trim().length >= 2 &&
+    isValidSaudiPhone(fields.phone) &&
+    fields.specialization.trim().length >= 2 &&
+    isValidEmail &&
+    fields.consent;
+  const campaign = getCampaignParams();
   const summary = [
     "طلب جديد من نيفاي ستوديو",
     `الاسم: ${fields.name.trim()}`,
     `رقم التواصل: ${fields.phone.trim()}`,
+    ...(fields.email.trim() ? [`البريد: ${fields.email.trim()}`] : []),
+    `التخصص أو المادة: ${fields.specialization.trim()}`,
     `الخدمة: ${fields.type}`,
+    ...(fields.deadline.trim() ? [`الموعد المطلوب: ${fields.deadline.trim()}`] : []),
     ...(fields.sample ? [`النموذج المطلوب: ${fields.sample}`] : []),
     `التفاصيل: ${fields.details.trim() || "لا توجد تفاصيل إضافية"}`,
     ...(offer ? [`كود الخصم: ${TIKTOK_CODE}`] : []),
+    ...(Object.values(campaign).length
+      ? [
+          `مصدر الزيارة: ${Object.entries(campaign)
+            .map(([key, value]) => `${key}=${value}`)
+            .join(" | ")}`,
+        ]
+      : []),
   ].join("\n");
   const chatService = fields.type === CUSTOM_REQUEST ? "خدمة مخصصة" : fields.type;
   const chatMessage = fields.sample
@@ -95,12 +122,14 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
     if (!valid) return;
     setStep("review");
     setStatus("");
+    ttqTrack("ClickButton", { content_name: "مراجعة طلب خدمة" });
   };
 
   const copySummary = async () => {
     try {
       await navigator.clipboard.writeText(summary);
       setStatus("تم نسخ ملخص الطلب. الصقه بنفسك في محادثة واتساب.");
+      ttqTrack("ClickButton", { content_name: "نسخ ملخص طلب الخدمة" });
     } catch {
       setStatus("تعذر النسخ تلقائيًا. حدّد الملخص وانسخه يدويًا قبل فتح واتساب.");
     }
@@ -145,6 +174,40 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
                 </span>
               )}
             </label>
+            <label className="block min-w-0">
+              <span className="mb-1.5 block text-sm font-bold text-foreground">
+                البريد الإلكتروني (اختياري)
+              </span>
+              <input
+                className={inputClass}
+                name="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={fields.email}
+                onChange={update("email")}
+                placeholder="name@example.com"
+                aria-describedby={fields.email && !isValidEmail ? "email-error" : undefined}
+              />
+              {fields.email && !isValidEmail && (
+                <span id="email-error" className="mt-1 block text-xs text-destructive">
+                  أدخل بريدًا إلكترونيًا صحيحًا.
+                </span>
+              )}
+            </label>
+            <label className="block min-w-0">
+              <span className="mb-1.5 block text-sm font-bold text-foreground">
+                التخصص أو المادة
+              </span>
+              <input
+                className={inputClass}
+                name="specialization"
+                required
+                value={fields.specialization}
+                onChange={update("specialization")}
+                placeholder="مثال: رياضيات ثالث ابتدائي"
+              />
+            </label>
             <label className="block min-w-0 sm:col-span-2">
               <span className="mb-1.5 block text-sm font-bold text-foreground">
                 الخدمة المطلوبة
@@ -161,6 +224,21 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
                   </option>
                 ))}
               </select>
+            </label>
+            <label className="block min-w-0 sm:col-span-2">
+              <span className="mb-1.5 block text-sm font-bold text-foreground">
+                الموعد المطلوب (اختياري)
+              </span>
+              <input
+                className={inputClass}
+                name="deadline"
+                type="date"
+                value={fields.deadline}
+                onChange={update("deadline")}
+              />
+              <span className="mt-1 block text-xs text-muted-foreground">
+                سنتحقق من إمكانية التسليم قبل تأكيد الطلب والدفع.
+              </span>
             </label>
             <label className="block min-w-0 sm:col-span-2">
               <span className="mb-1.5 block text-sm font-bold text-foreground">
@@ -181,6 +259,21 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
             لا تكتب أسماء الطلاب أو درجاتهم أو أي معلومات حساسة هنا. لن تُرسل البيانات تلقائيًا؛
             ستراجعها وتنسخها بنفسك في الخطوة التالية.
           </p>
+          <label className="mt-4 flex min-h-12 items-start gap-3 rounded-xl border p-3 text-sm leading-6">
+            <input
+              type="checkbox"
+              checked={fields.consent}
+              onChange={(event) =>
+                setFields((current) => ({ ...current, consent: event.target.checked }))
+              }
+              className="mt-1 size-5 shrink-0 accent-[var(--emerald)]"
+              required
+            />
+            <span>
+              أوافق على مشاركة بيانات التواصل هذه مع نيفاي للرد على طلبي وعدم إدخال بيانات طلابية
+              حساسة.
+            </span>
+          </label>
           <button
             type="button"
             disabled={!valid}
@@ -232,10 +325,18 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
               href={chatUrl}
               target="_blank"
               rel="noreferrer"
-              onClick={() => ttqTrack("Contact", { content_name: "بدء محادثة طلب" })}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#006C35] px-4 py-3 text-center font-bold text-white hover:bg-[#00592c]"
+              aria-disabled={preparing}
+              onClick={() => {
+                if (preparing) return;
+                setPreparing(true);
+                setStatus("تم تجهيز المحادثة؛ سيُفتح واتساب في علامة تبويب جديدة.");
+                ttqTrack("Contact", { content_name: "بدء محادثة طلب" });
+                window.setTimeout(() => setPreparing(false), 2000);
+              }}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#006C35] px-4 py-3 text-center font-bold text-white hover:bg-[#00592c] aria-disabled:cursor-wait aria-disabled:opacity-70"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> افتح واتساب
+              <MessageCircle className="size-4" aria-hidden="true" />{" "}
+              {preparing ? "جارٍ فتح واتساب..." : "افتح واتساب"}
             </a>
             <button
               type="button"

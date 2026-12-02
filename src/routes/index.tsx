@@ -50,6 +50,18 @@ const FAQS: [string, string][] = [
     "هل أرسل بيانات الطلاب في النموذج؟",
     "لا. لا تضع أسماء الطلاب أو درجاتهم أو أي معلومات شخصية حساسة في نموذج الطلب.",
   ],
+  [
+    "هل يمكن استخدام الأدوات من الجوال؟",
+    "نعم، الأدوات والمراجعات مصممة للاستخدام من الجوال ومتطلبات النموذج تعمل داخل المتصفح.",
+  ],
+  [
+    "كيف يتم الدفع وموعد التسليم؟",
+    "يُتفق على تفاصيل الطلب والسعر وموعد التسليم عبر واتساب قبل البدء، وتظهر الأسعار المعتمدة في صفحة المتجر عند توفرها.",
+  ],
+  [
+    "هل يمكن طلب عمل مخصص؟",
+    "نعم، اختر «خدمة أخرى» في النموذج ووضّح ما تحتاجه باختصار، ثم تواصل معنا عبر واتساب لمراجعة المتطلبات.",
+  ],
 ];
 
 export const Route = createFileRoute("/")({
@@ -150,6 +162,7 @@ function Section({
 function LandingPage() {
   const offer = useOffer();
   const [requestPreset, setRequestPreset] = useState<SampleRequest>();
+  const [faqQuery, setFaqQuery] = useState("");
   const services = [
     {
       title: "ملف الإنجاز المهني",
@@ -198,6 +211,9 @@ function LandingPage() {
             <a href="#services" className="hidden text-foreground hover:text-primary sm:inline">
               الخدمات
             </a>
+            <a href="#faq" className="hidden text-foreground hover:text-primary lg:inline">
+              الأسئلة الشائعة
+            </a>
             <a
               href="#order"
               className="rounded-full bg-primary px-3 py-2 text-primary-foreground hover:bg-primary/90 sm:px-4"
@@ -216,16 +232,28 @@ function LandingPage() {
               أدوات وخدمات صُممت لواقع المعلم
             </div>
             <h1 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
-              أدوات ذكية وتطبيقات وخدمات
-              <span className="mt-2 block text-primary">ترتقي بعملك التعليمي</span>
+              أنجز أعمالك التعليمية
+              <span className="mt-2 block text-primary">بوقت أقل</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-              جرّب أدوات مجانية، اكتشف تطبيق NIVAY ONE، أو اطلب مساعدة احترافية في ملفك وتقاريرك
-              التعليمية.
+              أدوات رقمية، تطبيقات، ونماذج عملية تساعد المعلمين والمعلمات على تنظيم أعمالهم
+              التعليمية وإنجازها باحتراف.
             </p>
+            <ul className="mt-5 grid gap-2 text-sm font-semibold text-foreground sm:grid-cols-3">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 shrink-0 text-primary" /> تجربة مجانية بلا تسجيل
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 shrink-0 text-primary" /> أداة أو تطبيق في مكان واحد
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 shrink-0 text-primary" /> محتوى مصمم للمعلم السعودي
+              </li>
+            </ul>
             <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row">
               <a
                 href="#tools"
+                onClick={() => ttqTrack("ClickButton", { content_name: "ابدأ بأداة مجانية" })}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90"
               >
                 ابدأ بأداة مجانية <ArrowLeft className="size-4" aria-hidden="true" />
@@ -373,6 +401,9 @@ function LandingPage() {
                   <p className="mt-2 flex-1 text-sm leading-7 text-muted-foreground">
                     {description}
                   </p>
+                  <p className="mt-3 text-sm font-bold text-primary">
+                    تبدأ الخدمة من {product.price} ر.س
+                  </p>
                   <div className="mt-5 grid gap-2">
                     <a
                       href={storeLink(product.url, title)}
@@ -423,7 +454,13 @@ function LandingPage() {
           <ImpactSimulator />
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <details className="rounded-2xl border bg-card p-5 shadow-sm">
+          <details
+            onToggle={(event) => {
+              if (event.currentTarget.open)
+                ttqTrack("ClickButton", { content_name: "فتح حاسبة توفير الوقت" });
+            }}
+            className="rounded-2xl border bg-card p-5 shadow-sm"
+          >
             <summary className="flex cursor-pointer list-none items-center gap-3 font-bold text-foreground">
               <Sparkles className="size-5 text-primary" aria-hidden="true" /> حاسبة توفير الوقت
             </summary>
@@ -432,7 +469,13 @@ function LandingPage() {
             </p>
             <TimeSaver />
           </details>
-          <details className="rounded-2xl border bg-card p-5 shadow-sm">
+          <details
+            onToggle={(event) => {
+              if (event.currentTarget.open)
+                ttqTrack("ClickButton", { content_name: "فتح فاحص جاهزية الملف" });
+            }}
+            className="rounded-2xl border bg-card p-5 shadow-sm"
+          >
             <summary className="flex cursor-pointer list-none items-center gap-3 font-bold text-foreground">
               <CheckCircle2 className="size-5 text-primary" aria-hidden="true" /> فاحص جاهزية ملف
               الإنجاز
@@ -485,13 +528,41 @@ function LandingPage() {
         title="معلومات تساعدك قبل البدء"
         description="إذا كان لديك سؤال آخر، تواصل معنا عبر واتساب."
       >
+        <label className="mb-4 block">
+          <span className="mb-1.5 block text-sm font-bold text-foreground">ابحث في الأسئلة</span>
+          <input
+            type="search"
+            value={faqQuery}
+            onChange={(event) => setFaqQuery(event.target.value)}
+            placeholder="مثال: السعر أو التسليم أو الخصوصية"
+            className="min-h-12 w-full rounded-xl border bg-card px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+          />
+        </label>
         <div className="space-y-3">
-          {FAQS.map(([question, answer]) => (
-            <details key={question} className="rounded-2xl border bg-card p-4 shadow-sm">
+          {FAQS.filter(([question, answer]) =>
+            `${question} ${answer}`.includes(faqQuery.trim()),
+          ).map(([question, answer]) => (
+            <details
+              key={question}
+              onToggle={(event) => {
+                if (event.currentTarget.open) {
+                  ttqTrack("ClickButton", { content_name: `فتح سؤال: ${question}` });
+                }
+              }}
+              className="rounded-2xl border bg-card p-4 shadow-sm"
+            >
               <summary className="cursor-pointer font-bold text-foreground">{question}</summary>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p>
             </details>
           ))}
+          {faqQuery.trim() &&
+            !FAQS.some(([question, answer]) =>
+              `${question} ${answer}`.includes(faqQuery.trim()),
+            ) && (
+              <p className="rounded-2xl border bg-card p-5 text-sm text-muted-foreground">
+                لم نجد إجابة مطابقة. تواصل معنا عبر واتساب وسنساعدك في الوصول إلى الإجابة الصحيحة.
+              </p>
+            )}
         </div>
       </Section>
 

@@ -65,6 +65,16 @@ export function waLink(text: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
+export function getCampaignParams() {
+  if (typeof window === "undefined")
+    return {} as Record<"utm_source" | "utm_medium" | "utm_campaign" | "utm_content", string>;
+  const search = new URLSearchParams(window.location.search);
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
+  return Object.fromEntries(
+    keys.map((key) => [key, search.get(key)?.trim() ?? ""] as const).filter(([, value]) => value),
+  ) as Partial<Record<(typeof keys)[number], string>>;
+}
+
 export const TIKTOK_PIXEL_ID = "DASQOUBC77U5PB60CN10";
 
 type Ttq = { track?: (e: string, p?: Record<string, unknown>) => void };

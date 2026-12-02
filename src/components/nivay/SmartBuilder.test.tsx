@@ -14,6 +14,10 @@ describe("SmartBuilder", () => {
 
     fireEvent.change(screen.getByLabelText("الاسم"), { target: { value: "نورة" } });
     fireEvent.change(screen.getByLabelText("رقم الجوال"), { target: { value: "0532420361" } });
+    fireEvent.change(screen.getByLabelText("التخصص أو المادة"), {
+      target: { value: "رياضيات" },
+    });
+    fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.change(screen.getByLabelText("وصف مختصر للطلب"), {
       target: { value: "تنسيق ملف الإنجاز" },
     });
@@ -38,6 +42,10 @@ describe("SmartBuilder", () => {
 
     fireEvent.change(screen.getByLabelText("الاسم"), { target: { value: "نورة" } });
     fireEvent.change(screen.getByLabelText("رقم الجوال"), { target: { value: "0532420361" } });
+    fireEvent.change(screen.getByLabelText("التخصص أو المادة"), {
+      target: { value: "رياضيات" },
+    });
+    fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: /راجع تفاصيل الطلب/ }));
 
     const link = screen.getByRole("link", { name: /افتح واتساب/ });
@@ -65,11 +73,18 @@ describe("SmartBuilder", () => {
     );
     fireEvent.change(screen.getByLabelText("الاسم"), { target: { value: "نورة" } });
     fireEvent.change(screen.getByLabelText("رقم الجوال"), { target: { value: "0532420361" } });
+    fireEvent.change(screen.getByLabelText("التخصص أو المادة"), {
+      target: { value: "رياضيات" },
+    });
+    fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: /راجع تفاصيل الطلب/ }));
-    expect(track).not.toHaveBeenCalled();
+    expect(track).not.toHaveBeenCalledWith(
+      "Contact",
+      expect.objectContaining({ content_name: "بدء محادثة طلب" }),
+    );
 
     fireEvent.click(screen.getByRole("link", { name: /افتح واتساب/ }));
-    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledTimes(2);
     expect(track).toHaveBeenCalledWith(
       "Contact",
       expect.objectContaining({ content_name: "بدء محادثة طلب", currency: "SAR", value: 0 }),
