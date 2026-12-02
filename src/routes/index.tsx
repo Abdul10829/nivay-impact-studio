@@ -1,6 +1,6 @@
 import { PRODUCTS, storeLink } from "@/lib/products";
 import { createFileRoute } from "@tanstack/react-router";
-import { Star, Gift, MessageCircle, ShieldCheck, Clock, Users } from "lucide-react";
+import { Star, Gift, MessageCircle, ShieldCheck, Clock, Users, ExternalLink } from "lucide-react";
 import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
 import { Checklist } from "@/components/nivay/Checklist";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
@@ -100,10 +100,39 @@ function TikTokPromo() {
 
 function FeaturedServices() {
   const offer = useOffer();
+  const services = [
+    {
+      title: "ملف الإنجاز الإلكتروني المتكامل",
+      description: "ملف إلكتروني منظم باسمك، بفهرس واضح وشواهد مرتبطة بمعايير الأداء الوظيفي.",
+      message: `السلام عليكم نيفاي 🌿\nأرغب بطلب ملف الإنجاز الإلكتروني المتكامل باسمي واسم مدرستي${codeLine(offer)}`,
+      product: PRODUCTS[0]!,
+    },
+    {
+      title: "الخطة العلاجية وتحليل نواتج التعلم",
+      description: "تحليل النتائج وتحديد جوانب التحسين، مع خطة علاجية قابلة للمتابعة.",
+      message: `السلام عليكم نيفاي 🌿\nأرغب بطلب الخطة العلاجية وتحليل نواتج التعلم، وأود معرفة البيانات المطلوبة${codeLine(offer)}`,
+    },
+    {
+      title: "قياس الأثر التعليمي وتوثيق المبادرات",
+      description: "تقرير أثر مدعوم بالنتائج والشواهد لتوثيق مبادرتك التعليمية.",
+      message: `السلام عليكم نيفاي 🌿\nأرغب بطلب قياس الأثر التعليمي وتوثيق مبادرتي بالشواهد${codeLine(offer)}`,
+      product: PRODUCTS[7]!,
+    },
+  ];
   return (
-    <Section id="services" kicker="ابدأ من هنا" title="أهم 3 خدمات للمعلم والمعلمة" sub="اختر الخدمة الأقرب لاحتياجك، واطلبها مباشرة من المتجر أو اسألنا على واتساب.">
+    <Section id="services" kicker="خدمات مصممة للمعلمين" title="كل ما تحتاجه لملفك وأثر طلابك" sub="اختر خدمتك وابدأ بطلب واضح ومباشر عبر المتجر أو واتساب.">
       <div className="grid gap-4 md:grid-cols-3">
-        {PRODUCTS.slice(0, 3).map((product, index) => <ProductCard key={product.name} product={product} index={index} offer={offer} />)}
+        {services.map(({ title, description, message, product }, index) => (
+          <article key={title} className="flex flex-col rounded-3xl border bg-card p-5 shadow-elegant">
+            <span className="mb-3 grid size-10 place-items-center rounded-xl bg-gold/20 font-display text-lg text-primary">{index + 1}</span>
+            <h3 className="font-display text-xl text-primary">{title}</h3>
+            <p className="mt-2 flex-1 text-sm text-muted-foreground">{description}</p>
+            <div className={`mt-5 grid gap-2 ${product ? "sm:grid-cols-2" : ""}`}>
+              <a onClick={() => ttqTrack("Contact", { content_name: title, value: product?.price ?? 0 })} href={waLink(message)} target="_blank" rel="noreferrer" className="rounded-xl bg-secondary px-3 py-3 text-center text-sm font-bold text-secondary-foreground">اطلب عبر واتساب</a>
+              {product && <a onClick={() => ttqTrack("InitiateCheckout", { content_name: title, value: product.price })} href={storeLink(product.url, title)} target="_blank" rel="noreferrer" className="rounded-xl border-2 border-primary px-3 py-3 text-center text-sm font-bold text-primary">شراء فوري من المتجر</a>}
+            </div>
+          </article>
+        ))}
       </div>
       <div id="free-gifts" className="mt-5 flex scroll-mt-6 flex-col items-center gap-3 rounded-3xl bg-royal p-5 text-center text-primary-foreground sm:flex-row sm:text-right">
         <Gift className="size-10 shrink-0 text-gold" />
@@ -111,6 +140,24 @@ function FeaturedServices() {
         <a onClick={() => ttqTrack("Contact", { content_name: "هدايا مجانية" })} href={waLink(`السلام عليكم نيفاي، أبغى الهدية المجانية للمعلمين: حاسبة نسب الأثر وقوالب تحليل النتائج والخطة العلاجية 🎁${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground">احصل عليها مجانًا</a>
       </div>
     </Section>
+  );
+}
+
+function NivayOneCard() {
+  return (
+    <section className="mx-auto max-w-5xl px-4 pt-10">
+      <div className="relative overflow-hidden rounded-3xl bg-royal p-6 text-primary-foreground shadow-elegant sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+        <div className="absolute -left-10 -top-10 size-40 rounded-full border border-gold/30" aria-hidden="true" />
+        <div className="relative">
+          <span className="inline-flex rounded-full border border-gold/50 bg-gold/10 px-3 py-1 text-xs font-bold text-gold">جديد من نيفاي</span>
+          <h2 className="mt-3 font-display text-2xl sm:text-3xl">نيفاي ون <span dir="ltr">(Nivay One)</span></h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 opacity-85">أول منصة تفاعلية للمعلمين تجمع أدوات وتجارب تعليمية في مكان واحد — اكتشفها وابدأ تجربتك.</p>
+        </div>
+        <a onClick={() => ttqTrack("ClickButton", { content_name: "زيارة نيفاي ون" })} href="https://nivay.one" target="_blank" rel="noreferrer" className="relative mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-grad px-5 py-3 font-bold text-accent-foreground sm:mt-0 sm:w-auto sm:shrink-0">
+          اكتشف نيفاي ون <ExternalLink className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -149,6 +196,7 @@ function Index() {
         </div>
       </header>
 
+      <NivayOneCard />
       <FeaturedServices />
       <section className="mx-auto max-w-5xl px-4 pt-4"><Guarantees /></section>
       <Section id="samples" kicker="نماذج أعمالنا" title="تصفّح نماذج أعمالنا قبل أن تدفع ريالاً واحداً" sub="هكذا سيبدو تقريرك وملفك أمام المشرف/المشرفة. الأسماء والأرقام في النماذج توضيحية، وتقريرك يُبنى من بياناتك أنت.">
@@ -171,7 +219,7 @@ function Index() {
       </Section>
       <Section id="more-products" kicker="خيارات إضافية" title="خدمات أخرى من متجر نيفاي" sub="تصفّح باقي الخدمات، والأسعار والدفع الآمن عبر متجرنا في سلة.">
         <div className="grid gap-4 sm:grid-cols-2">
-          {PRODUCTS.slice(3).map((product, index) => <ProductCard key={product.name} product={product} index={index + 3} offer={offer} />)}
+          {PRODUCTS.map((product, index) => index === 0 || index === 7 ? null : <ProductCard key={product.name} product={product} index={index} offer={offer} />)}
         </div>
       </Section>
       <Section id="builder" kicker="طلب ذكي" title="جهّز طلبك في أقل من دقيقة" sub="اختر نوع الملف، عبّئ الأساسيات، ونستلم طلبك على واتساب مرتبًا.">
