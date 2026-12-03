@@ -83,9 +83,11 @@ export function getCampaignParams() {
   }
 }
 
-export function captureCampaignParams() {
+export function captureCampaignParams(
+  overrides?: Partial<Record<"utm_source" | "utm_medium" | "utm_campaign" | "utm_content", string>>,
+) {
   if (typeof window === "undefined") return;
-  const current = getCampaignParams();
+  const current = { ...getCampaignParams(), ...overrides };
   if (!Object.keys(current).length) return;
   try {
     window.localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(current));
