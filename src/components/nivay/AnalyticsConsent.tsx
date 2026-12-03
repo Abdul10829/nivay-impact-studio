@@ -35,7 +35,7 @@ export function AnalyticsConsent() {
     <aside
       role="region"
       aria-label="اختيارات التحليلات"
-      className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl border bg-card p-4 shadow-elegant sm:inset-x-5 sm:bottom-5 sm:p-5"
+      className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-xl rounded-2xl border bg-card p-4 shadow-elegant sm:inset-x-5 sm:bottom-5 sm:p-5"
     >
       <p className="font-bold text-foreground">خيارات الخصوصية</p>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">

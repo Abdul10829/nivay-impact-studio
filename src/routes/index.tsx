@@ -22,7 +22,7 @@ import { FloatingWhatsApp, Guarantees, StickyBar, TimeSaver } from "@/components
 import { GenderProvider } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
 import { OfferProvider, useOffer } from "@/components/nivay/Offer";
-import { CopyCode } from "@/components/nivay/Marketing";
+import { CopyCode, TikTokLandingBanner } from "@/components/nivay/Marketing";
 import { Reveal } from "@/components/nivay/Reveal";
 import { PRODUCTS, storeLink } from "@/lib/products";
 import { isOfferActive, STUDIO_URL, ttqTrack } from "@/lib/nivay";
@@ -224,6 +224,8 @@ function LandingPage() {
           </div>
         </div>
       </nav>
+
+      <TikTokLandingBanner />
 
       <header id="home" className="bg-hero px-4 pb-14 pt-10 sm:pb-20 sm:pt-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.05fr_.95fr]">

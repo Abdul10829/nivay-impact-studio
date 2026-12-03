@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, Copy, MessageCircle } from "lucide-react";
-import { getCampaignParams, waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
+import { getCampaignParams, isTikTokVisitor, waLink, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 import { useOffer } from "./Offer";
 
 const TYPES = [
@@ -45,6 +45,7 @@ function isValidSaudiPhone(value: string) {
 
 export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined }) {
   const offer = useOffer();
+  const [fromTikTok, setFromTikTok] = useState(false);
   const [step, setStep] = useState<"form" | "review">("form");
   const [status, setStatus] = useState("");
   const [preparing, setPreparing] = useState(false);
@@ -59,6 +60,8 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
     sample: "",
     consent: false,
   });
+
+  useEffect(() => setFromTikTok(isTikTokVisitor()), []);
 
   useEffect(() => {
     if (!preset) return;
@@ -139,6 +142,15 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       {step === "form" ? (
         <>
+          {fromTikTok && (
+            <div className="mb-5 rounded-2xl border border-secondary/20 bg-secondary/5 p-4 text-sm leading-6 text-foreground">
+              <p className="font-bold text-secondary">جئت من TikTok؟</p>
+              <p className="mt-1 text-muted-foreground">
+                اكتبي طلبك هنا، وسنراجع التفاصيل معك قبل الدفع. إذا كان طلبك من المنتجات المؤهلة،
+                اذكري كود {TIKTOK_CODE} عند الشراء من المتجر.
+              </p>
+            </div>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block min-w-0">
               <span className="mb-1.5 block text-sm font-bold text-foreground">الاسم</span>
@@ -224,6 +236,9 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
                   </option>
                 ))}
               </select>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                نؤكد السعر والموعد معك قبل بدء التنفيذ، والأسعار المنشورة تجدينها في متجر نيفاي.
+              </span>
             </label>
             <label className="block min-w-0 sm:col-span-2">
               <span className="mb-1.5 block text-sm font-bold text-foreground">
@@ -251,7 +266,7 @@ export function SmartBuilder({ preset }: { preset?: RequestPreset | undefined })
                 aria-label="وصف مختصر للطلب"
                 value={fields.details}
                 onChange={update("details")}
-                placeholder="اكتب ما تحتاجه باختصار"
+                placeholder="مثال: أحتاج تقرير قياس أثر لمادة الرياضيات للصف الثالث، مع توصيات مختصرة"
               />
             </label>
           </div>

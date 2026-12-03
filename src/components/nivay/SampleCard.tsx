@@ -1,4 +1,14 @@
-import { Maximize2, MessageCircle } from "lucide-react";
+import {
+  BarChart3,
+  BookOpenCheck,
+  FileCheck2,
+  FileText,
+  GraduationCap,
+  Lightbulb,
+  Maximize2,
+  MessageCircle,
+  School,
+} from "lucide-react";
 import type { WorkSample } from "./sample-types";
 import { SampleCoverVisual } from "./SampleDocument";
 
@@ -33,6 +43,16 @@ function SampleCardActions({ sample, onPreview, onRequest }: Props) {
 
 export function SampleCard({ sample, onPreview, onRequest }: Props) {
   const cover = sample.pages[0];
+  const CategoryIcon =
+    {
+      "تقارير وقياس الأثر": BarChart3,
+      "ملفات الإنجاز": FileCheck2,
+      "تحليل النتائج": FileText,
+      "الخطط العلاجية والإثرائية": BookOpenCheck,
+      "تقارير البرامج": GraduationCap,
+      "المبادرات التعليمية": Lightbulb,
+      "القيادة المدرسية": School,
+    }[sample.category] ?? FileText;
   return (
     <article className="group grid min-w-0 grid-cols-[7.5rem_minmax(0,1fr)] gap-4 rounded-2xl border bg-card p-3 shadow-sm motion-safe:transition motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-elegant sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-5 sm:p-5">
       <button
@@ -60,7 +80,15 @@ export function SampleCard({ sample, onPreview, onRequest }: Props) {
       </button>
 
       <div className="flex min-w-0 flex-col">
-        <p className="text-xs font-bold text-primary">{sample.category}</p>
+        <div className="flex items-center gap-2 text-xs font-bold text-primary">
+          <span
+            className="grid size-8 place-items-center rounded-lg bg-primary/10"
+            aria-hidden="true"
+          >
+            <CategoryIcon className="size-4" />
+          </span>
+          <span>{sample.category}</span>
+        </div>
         <h3 className="mt-1 font-display text-lg font-bold leading-7 text-foreground sm:text-xl">
           {sample.title}
         </h3>

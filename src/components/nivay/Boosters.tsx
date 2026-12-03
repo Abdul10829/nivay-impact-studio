@@ -20,39 +20,86 @@ export function Countdown() {
   if (!offer || left === null || left <= 0) return null;
   return (
     <div className="mx-auto mt-6 flex max-w-sm flex-col items-center justify-center gap-1 rounded-2xl border border-primary/15 bg-card/75 px-4 py-3 text-center shadow-sm backdrop-blur md:mx-0">
-      <span className="text-xs text-muted-foreground">عرض {TIKTOK_CODE} ينتهي مع نهاية الإجازة ({OFFER_END_LABEL})، باقي</span>
-      <div className="flex items-baseline gap-2 font-display text-secondary tabular-nums" aria-live="off">
-        {days > 0 && <span className="whitespace-nowrap text-xl">{days === 1 ? "يوم" : days === 2 ? "يومين" : `${days} ${days <= 10 ? "أيام" : "يومًا"}`} و</span>}
-        <span dir="ltr" className="whitespace-nowrap text-xl">{`${p((s % 86400) / 3600)}:${p((s % 3600) / 60)}:${p(s % 60)}`}</span>
+      <span className="text-xs text-muted-foreground">
+        عرض {TIKTOK_CODE} ينتهي مع نهاية الإجازة ({OFFER_END_LABEL})، باقي
+      </span>
+      <div
+        className="flex items-baseline gap-2 font-display text-secondary tabular-nums"
+        aria-live="off"
+      >
+        {days > 0 && (
+          <span className="whitespace-nowrap text-xl">
+            {days === 1 ? "يوم" : days === 2 ? "يومين" : `${days} ${days <= 10 ? "أيام" : "يومًا"}`}{" "}
+            و
+          </span>
+        )}
+        <span
+          dir="ltr"
+          className="whitespace-nowrap text-xl"
+        >{`${p((s % 86400) / 3600)}:${p((s % 3600) / 60)}:${p(s % 60)}`}</span>
       </div>
     </div>
   );
 }
 
-export function hoursSaved(classes: number, files: number) { return Math.round(classes * 0.25 + files * 3); }
+export function hoursSaved(classes: number, files: number) {
+  return Math.round(classes * 0.25 + files * 3);
+}
 
 export function TimeSaver() {
   const offer = useOffer();
   const { g } = useGender();
-  const [c, setC] = useState(24); const [f, setF] = useState(4);
+  const [c, setC] = useState(24);
+  const [f, setF] = useState(4);
   const h = hoursSaved(c, f);
   return (
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       <div className="grid gap-6 md:grid-cols-2 md:items-center">
         <div className="space-y-5">
-          {([["عدد حصصك الأسبوعية", c, setC, 30], ["عدد الملفات والتقارير المطلوبة", f, setF, 12]] as const).map(([l, v, s, max]) => (
-            <label key={l} className="block"><div className="mb-1 flex justify-between text-sm"><span>{l}</span><b className="text-secondary">{v}</b></div>
-              <input type="range" min={0} max={max} value={v} onChange={(e) => s(+e.target.value)} className="w-full accent-[var(--emerald)]" /></label>
+          {(
+            [
+              ["عدد حصصك الأسبوعية", c, setC, 30],
+              ["عدد الملفات والتقارير المطلوبة", f, setF, 12],
+            ] as const
+          ).map(([l, v, s, max]) => (
+            <label key={l} className="block">
+              <div className="mb-1 flex justify-between text-sm">
+                <span>{l}</span>
+                <b className="text-secondary">{v}</b>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={max}
+                value={v}
+                onChange={(e) => s(+e.target.value)}
+                className="w-full accent-[var(--emerald)]"
+              />
+            </label>
           ))}
         </div>
         <div className="rounded-2xl bg-royal p-6 text-center text-primary-foreground">
           <div className="text-sm opacity-80">{t(g, "ستوفّر", "ستوفّرين")} تقريبًا</div>
           <div className="font-display text-6xl text-gold">{h}</div>
-          <div className="text-sm">ساعة أسبوعيًا {t(g, "ترتاح", "ترتاحين")} فيها من أعباء التنسيق</div>
-          <p className="mt-3 text-xs opacity-75">طريقة الحساب: ربع ساعة توثيق لكل حصة + 3 ساعات لكل تقرير أو ملف.</p>
+          <div className="text-sm">
+            ساعة أسبوعيًا {t(g, "ترتاح", "ترتاحين")} فيها من أعباء التنسيق
+          </div>
+          <p className="mt-3 text-xs opacity-75">
+            طريقة الحساب: ربع ساعة توثيق لكل حصة + 3 ساعات لكل تقرير أو ملف.
+          </p>
         </div>
       </div>
-      <a onClick={() => ttqTrack("Contact", { content_name: "طلب من حاسبة توفير الوقت" })} href={waLink(`السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي${codeLine(offer)}`)} target="_blank" rel="noreferrer" className="mt-6 block rounded-2xl bg-gold-grad py-4 text-center font-bold text-accent-foreground shadow-elegant">{t(g, "وفّر وقتك واطلب ملفك الآن", "وفّري وقتك واطلبي ملفك الآن")} ←</a>
+      <a
+        onClick={() => ttqTrack("Contact", { content_name: "طلب من حاسبة توفير الوقت" })}
+        href={waLink(
+          `السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي${codeLine(offer)}`,
+        )}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-6 block rounded-2xl bg-gold-grad py-4 text-center font-bold text-accent-foreground shadow-elegant"
+      >
+        {t(g, "وفّر وقتك واطلب ملفك الآن", "وفّري وقتك واطلبي ملفك الآن")} ←
+      </a>
     </div>
   );
 }
@@ -61,14 +108,24 @@ export function Guarantees() {
   const items = [
     [ShieldCheck, "نعدّل حتى يطابق طلبك", "نعدّل على طلبك حتى يطابق ما اتفقنا عليه"],
     [Clock, "نبدأ فور الدفع", "نتفق على المتطلبات أولًا، وبعد الدفع نشتغل على ملفك مباشرة"],
-    [BadgeCheck, "مبنية على عناصر الأداء الوظيفي", "نرتّب شواهدك على عناصر الأداء الوظيفي الأحد عشر"],
+    [
+      BadgeCheck,
+      "مبنية على عناصر الأداء الوظيفي",
+      "نرتّب شواهدك على عناصر الأداء الوظيفي الأحد عشر",
+    ],
   ] as const;
   return (
     <div className="grid gap-3 sm:grid-cols-3">
       {items.map(([I, h, d]) => (
-        <div key={h} className="rounded-3xl border-2 border-gold/60 bg-card p-5 text-center shadow-elegant">
-          <div className="mx-auto grid size-12 place-items-center rounded-full bg-gold-grad text-accent-foreground"><I className="size-6" /></div>
-          <b className="mt-3 block font-display text-lg text-primary">{h}</b><p className="text-sm text-muted-foreground">{d}</p>
+        <div
+          key={h}
+          className="rounded-3xl border-2 border-gold/60 bg-card p-5 text-center shadow-elegant"
+        >
+          <div className="mx-auto grid size-12 place-items-center rounded-full bg-gold-grad text-accent-foreground">
+            <I className="size-6" />
+          </div>
+          <b className="mt-3 block font-display text-lg text-primary">{h}</b>
+          <p className="text-sm text-muted-foreground">{d}</p>
         </div>
       ))}
     </div>
@@ -80,8 +137,22 @@ export function StickyBar() {
   const { g } = useGender();
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border">
-      <a href="#order" className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground">{t(g, "اطلب", "اطلبي")} ملفك الاحترافي{offer ? " بخصم 20٪" : ""}</a>
-      <a onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })} aria-label="واتساب" href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋${codeLine(offer, " كود")}`)} target="_blank" rel="noreferrer" className="hidden place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground sm:grid"><MessageCircle className="size-5" /></a>
+      <a
+        href="#order"
+        className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground"
+      >
+        {t(g, "اطلب", "اطلبي")} ملفك الاحترافي{offer ? " بخصم 20٪" : ""}
+      </a>
+      <a
+        onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })}
+        aria-label="واتساب"
+        href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋${codeLine(offer, " كود")}`)}
+        target="_blank"
+        rel="noreferrer"
+        className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"
+      >
+        <MessageCircle className="size-5" />
+      </a>
       <SoundToggle />
     </div>
   );
@@ -94,10 +165,12 @@ export function FloatingWhatsApp() {
       onClick={() => ttqTrack("Contact", { content_name: "واتساب عائم" })}
       aria-label="تواصل مع نيفاي عبر واتساب"
       title="تواصل معنا عبر واتساب"
-      href={waLink(`السلام عليكم نيفاي 🌿، جيت من تيك توك وأبغى أعرف أنسب خدمة لي.${codeLine(offer, " كود الخصم")}`)}
+      href={waLink(
+        `السلام عليكم نيفاي 🌿، جيت من تيك توك وأبغى أعرف أنسب خدمة لي.${codeLine(offer, " كود الخصم")}`,
+      )}
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl ring-2 ring-white transition hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
+      className="fixed bottom-6 right-6 z-40 hidden size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl ring-2 ring-white transition hover:scale-105 active:scale-95 sm:grid"
     >
       <MessageCircle className="size-7" aria-hidden="true" />
     </a>

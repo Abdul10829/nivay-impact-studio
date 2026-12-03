@@ -24,6 +24,7 @@ export const SALLA_RATINGS_COUNT = 14;
 export const CUSTOMERS_THIS_YEAR = 100; // shown as "+100"; real count was 102 on 27 Nov 2026
 export const STUDIO_URL = "https://studio.nivay.store";
 export const MARKETING_CONSENT_KEY = "nivay-marketing-consent";
+export const CAMPAIGN_STORAGE_KEY = "nivay-campaign-attribution";
 
 export function hasMarketingConsent() {
   try {
@@ -66,13 +67,37 @@ export function waLink(text: string) {
 }
 
 export function getCampaignParams() {
-  if (typeof window === "undefined")
-    return {} as Record<"utm_source" | "utm_medium" | "utm_campaign" | "utm_content", string>;
+  if (typeof window === "undefined") return {};
   const search = new URLSearchParams(window.location.search);
   const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
-  return Object.fromEntries(
+  const current = Object.fromEntries(
     keys.map((key) => [key, search.get(key)?.trim() ?? ""] as const).filter(([, value]) => value),
   ) as Partial<Record<(typeof keys)[number], string>>;
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(CAMPAIGN_STORAGE_KEY) ?? "null");
+    return { ...(stored && typeof stored === "object" ? stored : {}), ...current } as Partial<
+      Record<(typeof keys)[number], string>
+    >;
+  } catch {
+    return current;
+  }
+}
+
+export function captureCampaignParams() {
+  if (typeof window === "undefined") return;
+  const current = getCampaignParams();
+  if (!Object.keys(current).length) return;
+  try {
+    window.localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(current));
+  } catch {
+    /* Attribution is helpful but must never block the page. */
+  }
+}
+
+export function isTikTokVisitor() {
+  if (typeof window === "undefined") return false;
+  const campaign = getCampaignParams();
+  return campaign.utm_source?.toLowerCase() === "tiktok" || /tiktok/i.test(document.referrer);
 }
 
 export const TIKTOK_PIXEL_ID = "DASQOUBC77U5PB60CN10";
