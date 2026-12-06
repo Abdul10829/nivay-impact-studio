@@ -26,49 +26,48 @@ export function Gift() {
   );
 }
 
-const APPS = [
-  {
-    name: "NIVAY ONE",
-    text: "من الدرجات إلى تقرير قياس الأثر والشاهد",
-    href: "https://nivay.one/impact?try=1&utm_source=tiktok&utm_medium=bio&utm_campaign=evaluation&utm_content=apps_one",
-    utm: "apps_one",
-  },
-  {
-    name: "NIVAY Follow",
-    text: "متابعة الطلاب والطالبات ونقاطهم ومهامهم",
-    href: storeUrl(
-      `https://nivay.store/p180189411-${encodeURIComponent("nivay-follow-الاشتراك-السنوي-365-يومًا")}`,
-      "apps_follow",
-    ),
-    utm: "apps_follow",
-  },
-];
+const ONE_TRY =
+  "https://nivay.one/impact?try=1&utm_source=tiktok&utm_medium=bio&utm_campaign=evaluation&utm_content=apps_one";
+const ONE_PLAN = storeUrl(
+  `https://nivay.store/p1016650450-${encodeURIComponent("nivay-one-اشتراك-الفصل-الدراسي-120-يومًا")}`,
+  "apps_one_plan",
+);
 
 export function Apps() {
   return (
     <section aria-labelledby="apps-title">
       <SectionTitle>
-        <span id="apps-title">تطبيقاتنا</span>
+        <span id="apps-title">تطبيقنا</span>
       </SectionTitle>
-      <div className="grid grid-cols-2 gap-2.5">
-        {APPS.map((app) => (
+      <div className="rounded-3xl bg-royal p-5 text-primary-foreground shadow-elegant">
+        <b className="font-display text-2xl" dir="ltr">
+          NIVAY ONE
+        </b>
+        <p className="mt-1 leading-7 text-primary-foreground/90">
+          من الدرجات إلى تقرير قياس الأثر والشاهد في ملف الأداء، بنفسك ومن جوالك.
+        </p>
+        <div className="mt-4 grid grid-cols-2 gap-2">
           <a
-            key={app.name}
-            href={app.href}
+            href={ONE_TRY}
             target="_blank"
             rel="noreferrer"
-            onClick={() => ttqTrack("ClickButton", { content_name: `store_${app.utm}` })}
-            className="flex flex-col rounded-2xl border bg-card p-3.5 shadow-sm"
+            onClick={() => ttqTrack("ClickButton", { content_name: "store_apps_one" })}
+            className="inline-flex min-h-12 items-center justify-center gap-1 rounded-xl bg-white px-3 text-sm font-bold text-primary"
           >
-            <b className="font-display text-foreground" dir="ltr">
-              {app.name}
-            </b>
-            <span className="mt-1 flex-1 text-xs leading-5 text-muted-foreground">{app.text}</span>
-            <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary">
-              اكتشف <ArrowLeft className="size-4" aria-hidden="true" />
-            </span>
+            جرّبه مجانًا <ArrowLeft className="size-4" aria-hidden="true" />
           </a>
-        ))}
+          <a
+            href={ONE_PLAN}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              ttqTrack("ClickButton", { content_name: "store_apps_one_plan", value: 79 })
+            }
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-white/50 px-3 text-sm font-bold text-primary-foreground"
+          >
+            اشتراك الفصل 79 ر.س
+          </a>
+        </div>
       </div>
     </section>
   );
