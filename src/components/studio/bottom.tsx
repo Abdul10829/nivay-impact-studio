@@ -30,7 +30,7 @@ const APPS = [
   {
     name: "NIVAY ONE",
     text: "من الدرجات إلى تقرير قياس الأثر والشاهد",
-    href: "https://nivay.one/?try=1&utm_source=tiktok&utm_medium=bio&utm_campaign=evaluation&utm_content=apps_one",
+    href: "https://nivay.one/impact?try=1&utm_source=tiktok&utm_medium=bio&utm_campaign=evaluation&utm_content=apps_one",
     utm: "apps_one",
   },
   {
@@ -113,27 +113,35 @@ export function Faq() {
 }
 
 export function Contact() {
+  const text = "السلام عليكم، جيت من تيك توك وعندي سؤال قبل الطلب";
   return (
     <section className="text-center" aria-labelledby="contact-title">
       <h2 id="contact-title" className="font-display text-xl font-bold text-foreground">
         عندك سؤال قبل الطلب؟
       </h2>
-      <WaLink
-        place="contact"
-        text="السلام عليكم، جيت من تيك توك وعندي سؤال قبل الطلب"
-        className={`${btnWa} mt-4 text-lg`}
-      >
+      <WaLink place="contact" text={text} className={`${btnWa} mt-4 text-lg`}>
         💬 تواصل على واتساب
       </WaLink>
       <p className="mt-2 text-sm text-muted-foreground">نرد خلال ساعات العمل</p>
-      <WaLink
-        place="contact_second"
-        number={SECOND_WA}
-        text="السلام عليكم، جيت من تيك توك وعندي سؤال قبل الطلب"
-        className="mt-2 inline-flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-[#0f7a40]"
-      >
-        <WaIcon className="size-4" /> أو على الرقم الثاني <span dir="ltr">0599904143</span>
-      </WaLink>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <WaLink
+          place="contact_first"
+          text={text}
+          className="flex flex-col items-center gap-1 rounded-2xl border-2 border-[#0f7a40]/30 bg-card px-2 py-3 font-bold text-foreground"
+        >
+          <WaIcon className="size-5 text-[#0f7a40]" />
+          <span dir="ltr">0532420360</span>
+        </WaLink>
+        <WaLink
+          place="contact_second"
+          number={SECOND_WA}
+          text={text}
+          className="flex flex-col items-center gap-1 rounded-2xl border-2 border-[#0f7a40]/30 bg-card px-2 py-3 font-bold text-foreground"
+        >
+          <WaIcon className="size-5 text-[#0f7a40]" />
+          <span dir="ltr">0599904143</span>
+        </WaLink>
+      </div>
     </section>
   );
 }
@@ -152,6 +160,9 @@ export function Footer() {
         >
           متجر نيفاي في سلة
         </a>
+      </p>
+      <p className="mt-2 text-sm font-semibold text-foreground">
+        واتساب: <span dir="ltr">0532420360</span> · <span dir="ltr">0599904143</span>
       </p>
       <p className="mt-2 text-xs leading-6 text-muted-foreground">
         خدمة تنظيمية مستقلة، والنماذج ببيانات افتراضية.

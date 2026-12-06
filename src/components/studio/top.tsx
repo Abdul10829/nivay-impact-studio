@@ -188,6 +188,26 @@ export function Headline() {
         جهّز ملفك قبل التقييم
       </h1>
       <p className="mt-2 text-base text-muted-foreground">اختر الخدمة، وكمّل طلبك في متجر نيفاي.</p>
+      <div className="mt-4 grid grid-cols-3 gap-2 text-sm font-bold">
+        <a
+          href="#quiz"
+          className="rounded-xl bg-card px-2 py-2.5 text-foreground shadow-sm ring-1 ring-border"
+        >
+          وش أحتاج؟
+        </a>
+        <a
+          href="#samples"
+          className="rounded-xl bg-card px-2 py-2.5 text-foreground shadow-sm ring-1 ring-border"
+        >
+          شوف النماذج
+        </a>
+        <a
+          href="#services"
+          className="rounded-xl bg-primary px-2 py-2.5 text-primary-foreground shadow-sm"
+        >
+          الأسعار
+        </a>
+      </div>
     </div>
   );
 }

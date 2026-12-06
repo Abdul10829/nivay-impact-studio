@@ -17,6 +17,7 @@ import { Samples } from "@/components/studio/Samples";
 import { Checker, Simulator } from "@/components/studio/Tools";
 import { Apps, Contact, Faq, FAQS, Footer, Gift } from "@/components/studio/bottom";
 import { Floating } from "@/components/studio/Floating";
+import { MoreServices } from "@/components/studio/MoreServices";
 import { SectionTitle } from "@/components/studio/common";
 
 const DESCRIPTION =
@@ -102,6 +103,7 @@ function LandingPage() {
             <ServiceCards />
             <Bundle />
           </div>
+          <MoreServices />
           <GuaranteesStrip />
           <Comparison />
           <Reviews />
