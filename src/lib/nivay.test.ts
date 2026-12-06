@@ -61,8 +61,8 @@ describe("nivay rules", () => {
 });
 
 describe("TIKTOK20 offer window", () => {
-  it("runs until the end of Thursday 31 Dec 2026 Riyadh time", () => {
-    expect(isOfferActive(new Date("2026-12-31T23:59:00+03:00").getTime())).toBe(true);
-    expect(isOfferActive(new Date("2027-01-01T00:00:01+03:00").getTime())).toBe(false);
+  it("runs until the end of Sunday 31 Jan 2027 Riyadh time", () => {
+    expect(isOfferActive(new Date("2027-01-31T23:59:00+03:00").getTime())).toBe(true);
+    expect(isOfferActive(new Date("2027-02-01T00:00:01+03:00").getTime())).toBe(false);
   });
 });

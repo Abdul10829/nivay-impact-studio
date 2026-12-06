@@ -167,3 +167,8 @@ input::placeholder, textarea::placeholder { color: var(--color-muted-foreground)
   .has-reveal .reveal,
   .has-reveal .reveal:not(.is-visible) { opacity: 1; transform: none; transition: none; }
 }
+
+/* WhatsApp button: one soft pulse on load only. */
+@keyframes nv-pulse { 0% { box-shadow: 0 0 0 0 rgb(18 140 74 / .55); } 100% { box-shadow: 0 0 0 16px rgb(18 140 74 / 0); } }
+.nv-pulse-once { animation: nv-pulse 1.4s ease-out 1.2s 1 both; }
+@media (prefers-reduced-motion: reduce) { .nv-pulse-once { animation: none; } }

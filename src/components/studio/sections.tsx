@@ -1,0 +1,223 @@
+import { ArrowLeft } from "lucide-react";
+import { afterCode, BUNDLE, SEPARATE_TOTAL, SERVICES, sar, type Service } from "@/lib/studio";
+import { useOffer } from "@/components/nivay/Offer";
+import { btnPrimary, card, Price, SectionTitle, StoreLink, WaIcon, WaLink } from "./common";
+
+export function PromotionCard() {
+  return (
+    <section className="rounded-3xl bg-royal p-5 text-primary-foreground shadow-elegant">
+      <h2 className="font-display text-xl font-bold">تقييمك هذا العام يدخل في ترقيتك</h2>
+      <p className="mt-2 leading-8 text-primary-foreground/90">
+        الترقية تشترط تقييم أداء لا يقل عن «جيد جدًا» في آخر 3 سنوات. خلّ ملفك جاهز قبل التقييم،
+        وركّز أنت على طلابك.
+      </p>
+    </section>
+  );
+}
+
+const MILESTONES = [
+  ["17 يناير", "بداية الفصل", "ابنِ خطتك العلاجية على نتائج الفصل الأول"],
+  ["أبريل", "اختبارات نافس", "3 و6 ابتدائي و3 متوسط (رياضيات، علوم، قراءة)"],
+  ["أبريل–مايو", "التقييم الذاتي ثم تقييم المدير في فارس", "ملفك لازم يكون جاهز قبلها"],
+  ["24 يونيو", "نهاية العام الدراسي", ""],
+] as const;
+
+export function Milestones() {
+  return (
+    <section className={card} aria-labelledby="milestones-title">
+      <h2 id="milestones-title" className="font-display text-xl font-bold text-foreground">
+        📅 أهم محطات الفصل الثاني
+      </h2>
+      <ol className="mt-4 space-y-3 border-r-2 border-primary/25 pr-4">
+        {MILESTONES.map(([date, title, detail]) => (
+          <li key={date} className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute -right-[1.4rem] top-2 size-3 rounded-full bg-primary ring-4 ring-card"
+            />
+            <p className="text-sm font-bold text-primary">{date}</p>
+            <p className="font-bold leading-7 text-foreground">{title}</p>
+            {detail && <p className="text-sm leading-6 text-muted-foreground">{detail}</p>}
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4 text-xs leading-6 text-muted-foreground">
+        مواعيد نافس والتقييم حسب جدول العام الماضي، وتتأكد عند إعلان الوزارة.
+      </p>
+    </section>
+  );
+}
+
+function ServiceCard({ service }: { service: Service }) {
+  return (
+    <article className={card} aria-labelledby={`svc-${service.id}`}>
+      <h3
+        id={`svc-${service.id}`}
+        className="font-display text-xl font-bold leading-8 text-foreground"
+      >
+        {service.emoji} {service.name}
+      </h3>
+      <p className="mt-1 text-sm leading-7 text-muted-foreground">{service.line}</p>
+      <p className="mt-4 text-sm font-bold leading-7 text-foreground">
+        ✔ عشان يطلع «ممتاز» في التحقق، الملف يشمل:
+      </p>
+      <ol className="mt-2 space-y-2">
+        {service.points.map((point, index) => (
+          <li key={point} className="flex gap-2.5 text-sm leading-7 text-foreground">
+            <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+              {index + 1}
+            </span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-4">
+        <Price price={service.price} />
+      </div>
+      <div className="mt-3 grid gap-2">
+        <StoreLink service={service} utm={service.utm} className={btnPrimary}>
+          اطلب من المتجر <ArrowLeft className="size-4" aria-hidden="true" />
+        </StoreLink>
+        <WaLink
+          place={service.utm}
+          text={`السلام عليكم، عندي سؤال عن ${service.name}`}
+          className="inline-flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-[#0f7a40]"
+        >
+          <WaIcon className="size-4" /> عندك سؤال عن هذي الخدمة؟ اسألنا واتساب
+        </WaLink>
+      </div>
+    </article>
+  );
+}
+
+export function ServiceCards() {
+  return (
+    <div className="grid gap-4">
+      <ServiceCard service={SERVICES.portfolio} />
+      <ServiceCard service={SERVICES.impact} />
+      <ServiceCard service={SERVICES.initiative} />
+    </div>
+  );
+}
+
+export function Bundle() {
+  const offer = useOffer();
+  const final = offer ? afterCode(BUNDLE.price) : BUNDLE.price;
+  const saving = Math.round((SEPARATE_TOTAL - final) * 100) / 100;
+  return (
+    <section
+      id="bundle"
+      className="relative scroll-mt-20 rounded-3xl border-2 border-primary bg-card p-5 shadow-elegant"
+      aria-labelledby="bundle-title"
+    >
+      <span className="absolute -top-3.5 left-5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+        الأوفر
+      </span>
+      <h2 id="bundle-title" className="font-display text-xl font-bold text-foreground">
+        📦 {BUNDLE.name}
+      </h2>
+      <ul className="mt-3 space-y-1.5">
+        {BUNDLE.points.map((point) => (
+          <li key={point} className="font-semibold text-foreground">
+            <span className="text-primary">✔</span> {point}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <s className="text-base text-muted-foreground">{SEPARATE_TOTAL} ر.س</s>
+        <span className="font-display text-3xl font-bold tabular-nums text-primary">
+          {sar(final)} <span className="text-base">ر.س</span>
+        </span>
+        {offer && (
+          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
+            بعد الكود
+          </span>
+        )}
+      </div>
+      <p className="mt-1 text-sm font-bold text-[#0f7a40]">توفّر {sar(saving)} ر.س</p>
+      <StoreLink service={BUNDLE} utm="bundle" className={`${btnPrimary} mt-4`}>
+        اطلب الباقة <ArrowLeft className="size-4" aria-hidden="true" />
+      </StoreLink>
+    </section>
+  );
+}
+
+export function GuaranteesStrip() {
+  const items = [
+    ["✏️", "تعديل مجاني خلال 7 أيام"],
+    ["✅", "على عناصر الأداء الـ11"],
+    ["🤝", "نبدأ بعد تأكيد الطلب"],
+  ] as const;
+  return (
+    <ul className="grid grid-cols-3 gap-2" aria-label="مزايا الطلب">
+      {items.map(([icon, text]) => (
+        <li
+          key={text}
+          className="flex flex-col items-center gap-1 rounded-2xl bg-card px-2 py-3 text-center text-xs font-bold leading-5 text-foreground shadow-sm ring-1 ring-border"
+        >
+          <span className="text-xl" aria-hidden="true">
+            {icon}
+          </span>
+          {text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Comparison() {
+  const template = ["تحمّله وتعبّيه بنفسك", "تدوّر على الشواهد", "تنسّق كل صفحة", "ساعات من وقتك"];
+  const nivay = [
+    "نجهّزه باسمك وبياناتك",
+    "مرتب على العناصر الـ11",
+    "شواهد بالباركود",
+    "تعديل مجاني 7 أيام",
+  ];
+  return (
+    <section>
+      <SectionTitle>ليش نيفاي ستوديو؟</SectionTitle>
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="rounded-2xl border bg-muted/50 p-3.5">
+          <p className="font-bold text-muted-foreground">قالب جاهز</p>
+          <ul className="mt-2 space-y-2 text-sm leading-6 text-muted-foreground">
+            {template.map((t) => (
+              <li key={t}>✕ {t}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border-2 border-[#0f7a40] bg-card p-3.5">
+          <p className="font-bold text-foreground">نيفاي ستوديو ✅</p>
+          <ul className="mt-2 space-y-2 text-sm font-semibold leading-6 text-foreground">
+            {nivay.map((t) => (
+              <li key={t}>
+                <span className="text-[#0f7a40]">✓</span> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HowItWorks() {
+  const steps = ["اطلب من المتجر بالكود", "أرسل بياناتك على واتساب", "استلم ملفك جاهزًا"];
+  return (
+    <section>
+      <SectionTitle>كيف تعمل؟</SectionTitle>
+      <ol className="grid gap-2.5">
+        {steps.map((step, index) => (
+          <li
+            key={step}
+            className="flex items-center gap-3 rounded-2xl bg-card p-3.5 shadow-sm ring-1 ring-border"
+          >
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary font-display font-bold text-primary-foreground">
+              {index + 1}
+            </span>
+            <span className="font-bold text-foreground">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
