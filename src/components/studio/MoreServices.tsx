@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { storeUrl } from "@/lib/studio";
 import { btnWa, SectionTitle, trackStore, WaIcon, WaLink } from "./common";
@@ -61,13 +62,67 @@ const ITEMS = [
     ),
     utm: "more_forms",
   },
+  {
+    name: "تقرير قياس الأثر + الشواهد بالباركود",
+    price: 39,
+    url: p(1439490958, "باقة-تقرير-قياس-الأثر-الشواهد-بالباركود-nivay"),
+    image: img(
+      "c5576583-120a-4033-9d84-ebf01625472f-500x500-HFrUet9szQRYCXHSt3pBMCQj6FNe1EcKbA8tfGL6.jpg",
+    ),
+    utm: "more_impact_evidence",
+  },
+  {
+    name: "تقرير أثر متقدم: تحليل لكل مهارة وتوصيات",
+    price: 79,
+    url: p(1804490960, "خدمة-تقرير-أثر-متقدم-تحليل-وتوصيات-نجهّزه-عنك"),
+    image: img(
+      "ce9425d8-b05d-4813-8d3a-00d0449c138d-500x500-Vyyg7YXvLorI06aWFvAGGFSZ8a7ao5bWICgPW1dC.jpg",
+    ),
+    utm: "more_impact_advanced",
+  },
+  {
+    name: "ملف إنجاز إبداعي بتصميم خاص",
+    price: 129,
+    url: p(1092772250, "ملف-إنجاز-إبداعي-بتصميم-خاص-نجهّزه-عنك"),
+    image: "",
+    utm: "more_creative_portfolio",
+  },
+  {
+    name: "نشرة تربوية أو دعوة درس تطبيقي بهوية المدرسة",
+    price: 49,
+    url: p(83778300, "تصميم-نشرة-تربوية-أو-دعوة-درس-تطبيقي-بهوية-المدرسة-nivay"),
+    image: img(
+      "2cb3d6ca-c48e-4e04-95dd-ba16ac3cd797-500x500-fllE1ds0ESIkMR4tgbG5kaEWo2FcvpiWwCq28Eze.png",
+    ),
+    utm: "more_newsletter",
+  },
+  {
+    name: "استبانة قياس أثر النشاط الطلابي (قبلي وبعدي)",
+    price: 29,
+    url: p(1700682799, "خدمة-استبانة-قياس-أثر-النشاط-الطلابي-nivay"),
+    image: img(
+      "16d473c3-8d56-44c4-9bc8-1f17fa3aa59d-500x500-rBTzFlH0DKr0844dVuKjFjVWgQliHqUbhwY9ibit.jpg",
+    ),
+    utm: "more_survey",
+  },
+  {
+    name: "صفحة تصويت إلكترونية لمسابقات المدرسة",
+    price: 49,
+    url: p(1398787345, "صفحة-تصويت-إلكترونية-لمسابقات-المدرسة-نجهّزها-عنك"),
+    image: img(
+      "f3f7da3e-6e32-434a-bb08-46b653ca3ded-500x262.5-IzhUuedU2B6CxittpBZ8l0F1PsQ7OebuMsT7XFPc.jpg",
+    ),
+    utm: "more_vote",
+  },
 ];
 
 export function MoreServices() {
+  const [showAll, setShowAll] = useState(false);
+  const shown = showAll ? ITEMS : ITEMS.slice(0, 6);
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {ITEMS.map((item) => (
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {shown.map((item) => (
           <a
             key={item.utm}
             href={storeUrl(item.url, item.utm)}
@@ -77,15 +132,24 @@ export function MoreServices() {
             onClick={() => trackStore(item.utm, item.price)}
             className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-elegant active:scale-[.98]"
           >
-            <img
-              src={item.image}
-              alt=""
-              width="250"
-              height="250"
-              loading="lazy"
-              decoding="async"
-              className="aspect-square w-full bg-muted object-cover"
-            />
+            {item.image ? (
+              <img
+                src={item.image}
+                alt=""
+                width="250"
+                height="250"
+                loading="lazy"
+                decoding="async"
+                className="aspect-square w-full bg-muted object-cover"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="grid aspect-square w-full place-items-center bg-royal p-4 text-center font-display text-lg font-bold leading-7 text-primary-foreground"
+              >
+                تصميم خاص باسمك
+              </span>
+            )}
             <span className="flex flex-1 flex-col p-3">
               <span className="flex-1 text-sm font-bold leading-6 text-foreground">
                 {item.name}
@@ -100,6 +164,16 @@ export function MoreServices() {
           </a>
         ))}
       </div>
+
+      {!showAll && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-primary bg-card px-4 font-bold text-primary hover:bg-primary/5"
+        >
+          عرض كل الخدمات ({ITEMS.length})
+        </button>
+      )}
 
       <div className="mt-4 rounded-3xl border-2 border-dashed border-primary/40 bg-blush p-5 text-center">
         <h3 className="font-display text-lg font-bold text-foreground">عندك طلب خاص؟</h3>

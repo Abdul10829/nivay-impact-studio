@@ -42,7 +42,7 @@ export function TrustFooter() {
         <ShareWithColleague
           className="mx-auto mb-8 flex w-full max-w-md"
           content="footer"
-          text="شوفي هالصفحة 👇 تحسبين فيها أثرك مجانًا وتشوفين نماذج ملف الإنجاز والتقارير بالباركود"
+          text="صفحة نيفاي للمعلمين والمعلمات: احسب أثرك مجانًا، وتصفّح نماذج ملف الإنجاز والتقارير بالباركود"
         />
 
         <div className="mx-auto grid max-w-md gap-4">

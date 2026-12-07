@@ -90,7 +90,7 @@ export function ImpactSimulator() {
       <ShareWithColleague
         className="mt-3 w-full"
         content="impact_calc"
-        text="جربي حاسبة قياس الأثر المجانية 👇 تحطين متوسط القبلي والبعدي وتطلع لك نسبة التحسن ومستوى الأثر"
+        text="حاسبة قياس الأثر المجانية من نيفاي: اكتب متوسط القبلي والبعدي وتطلع لك نسبة التحسن ومستوى الأثر"
       />
     </div>
   );
