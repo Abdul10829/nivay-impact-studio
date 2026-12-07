@@ -116,7 +116,7 @@ export function Hero() {
               href="#gift"
               className="inline-flex min-h-11 items-center gap-1.5 text-secondary underline-offset-4 hover:underline"
             >
-              <Gift className="size-4" aria-hidden="true" /> أو خذ هديتك المجانية
+              <Gift className="size-4" aria-hidden="true" /> أو حمّل ملفين مجانًا
             </a>
           </div>
         </div>

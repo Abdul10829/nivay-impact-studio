@@ -213,7 +213,7 @@ function LandingPage() {
               href="#gift"
               className="hidden min-h-11 items-center text-foreground hover:text-primary sm:inline-flex"
             >
-              الهدية المجانية
+              ملفات مجانية
             </a>
             <a
               href="#faq"
@@ -249,9 +249,9 @@ function LandingPage() {
       <Section
         id="gift"
         tone="mint"
-        eyebrow="هدية مجانية"
-        title="ابدأ بهدية من نيفاي"
-        description="نماذج مجانية من متجرنا، تحمّلها الآن بدون أي تكلفة."
+        eyebrow="ملفات مجانية للتحميل"
+        title="حمّل ملفين مجانًا من متجر نيفاي"
+        description="قائمة تنظيم ملف الإنجاز ونموذج خطة علاجية 1448، بسعر 0 ر.س في متجرنا. تضيفها للسلة وتحمّلها مباشرة."
       >
         <FreeGifts />
       </Section>
