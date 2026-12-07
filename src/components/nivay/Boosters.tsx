@@ -3,7 +3,6 @@ import { ShieldCheck, Clock, BadgeCheck, MessageCircle } from "lucide-react";
 import { waLink, TIKTOK_CODE, ttqTrack, OFFER_END, OFFER_END_LABEL, codeLine } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
 import { useOffer } from "./Offer";
-import { SoundToggle } from "./SoundToggle";
 
 export function Countdown() {
   const offer = useOffer();
@@ -157,22 +156,21 @@ export function StickyBar() {
       className={`fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur transition-transform duration-300 sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border ${hidden ? "pointer-events-none translate-y-[calc(100%+2rem)]" : ""}`}
     >
       <a
-        href="#order"
-        className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground"
+        href="#services"
+        onClick={() => ttqTrack("ClickButton", { content_name: "الشريط السفلي اطلب الآن" })}
+        className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-primary px-4 text-center text-sm font-bold text-primary-foreground sm:px-6"
       >
-        {t(g, "اطلب", "اطلبي")} ملفك الاحترافي{offer ? " بخصم 20٪" : ""}
+        اطلب الآن{offer ? " بخصم 20٪" : ""}
       </a>
       <a
         onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })}
-        aria-label="واتساب"
         href={waLink(`السلام عليكم نيفاي، عندي سؤال عن خدماتكم${codeLine(offer, " كود")}`)}
         target="_blank"
         rel="noreferrer"
-        className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"
+        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-white"
       >
-        <MessageCircle className="size-5" />
+        <MessageCircle className="size-5" aria-hidden="true" /> واتساب
       </a>
-      <SoundToggle />
     </div>
   );
 }

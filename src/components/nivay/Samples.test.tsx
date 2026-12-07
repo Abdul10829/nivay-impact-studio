@@ -47,7 +47,7 @@ describe("Samples", () => {
       }),
     );
     const dialog = screen.getByRole("dialog");
-    fireEvent.click(within(dialog).getByRole("button", { name: "صفحة 7: الشواهد والتوصيات" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "صفحة 6: الشواهد والتوصيات" }));
     fireEvent.click(within(dialog).getAllByRole("button", { name: "معاينة الشاهد" })[0]!);
     expect(
       within(dialog).getByRole("region", { name: "معاينة سجل تنفيذ البرنامج" }),
@@ -59,6 +59,21 @@ describe("Samples", () => {
       sample: "تقرير قياس أثر برنامج",
     });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("draws every sample page in HTML and puts a typed name on the cover", () => {
+    render(<Samples onRequest={vi.fn()} />);
+    expect(document.querySelector("img")).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "استكشف النموذج: ملف الإنجاز المهني والشواهد" }),
+    );
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).queryByRole("img")).toBeNull();
+    fireEvent.change(within(dialog).getByLabelText("جرّب اسمك على الغلاف"), {
+      target: { value: "أ. هيا" },
+    });
+    expect(within(dialog).getByText("أ. هيا")).toBeInTheDocument();
   });
 
   it("shows the first samples and reveals the rest on request", () => {

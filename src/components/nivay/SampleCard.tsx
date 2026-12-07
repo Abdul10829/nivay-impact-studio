@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import type { WorkSample } from "./sample-types";
 import { SampleCoverVisual } from "./SampleDocument";
+import { DocumentCover } from "./DocumentCover";
 
 type Props = {
   sample: WorkSample;
@@ -72,8 +73,10 @@ export function SampleCard({ sample, onPreview, onRequest }: Props) {
           />
         ) : cover?.kind === "cover" ? (
           <SampleCoverVisual page={cover} compact />
+        ) : cover?.kind === "document" ? (
+          <DocumentCover page={cover} compact />
         ) : null}
-        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-[11px] font-bold text-foreground">
+        <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-[11px] font-bold text-foreground">
           <Maximize2 className="size-3" aria-hidden="true" />
           معاينة تفاعلية
         </span>

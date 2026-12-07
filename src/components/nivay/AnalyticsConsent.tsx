@@ -1,13 +1,22 @@
 import { useEffect, useState } from "react";
 import { MARKETING_CONSENT_KEY } from "@/lib/nivay";
 
-// The panel never pops up by itself: it opens only from the footer's
-// privacy-settings link. Without a choice the TikTok Pixel stays off.
+/**
+ * One slim line above the bottom bar on a first visit, never a box over the
+ * page. The footer's analytics-settings link opens it again. The TikTok
+ * Pixel stays off until the visitor agrees.
+ */
 export function AnalyticsConsent() {
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(MARKETING_CONSENT_KEY);
+      if (saved !== "accepted" && saved !== "rejected") setOpen(true);
+    } catch {
+      /* Storage blocked: stay closed, and the pixel stays off. */
+    }
     const openSettings = () => setOpen(true);
     window.addEventListener("nivay:privacy-settings", openSettings);
     return () => window.removeEventListener("nivay:privacy-settings", openSettings);
@@ -16,9 +25,10 @@ export function AnalyticsConsent() {
   const choose = (next: "accepted" | "rejected") => {
     try {
       window.localStorage.setItem(MARKETING_CONSENT_KEY, next);
-      window.location.reload();
+      if (next === "accepted") window.location.reload();
+      else setOpen(false);
     } catch {
-      setError("تعذر حفظ اختيارك؛ لن يتم تفعيل التحليلات.");
+      setError("تعذر حفظ الاختيار؛ التحليلات تبقى متوقفة.");
     }
   };
 
@@ -28,33 +38,25 @@ export function AnalyticsConsent() {
     <aside
       role="region"
       aria-label="اختيارات التحليلات"
-      className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-xl rounded-2xl border bg-card p-4 shadow-elegant sm:inset-x-5 sm:bottom-5 sm:p-5"
+      className="fixed inset-x-2 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[70] mx-auto flex max-w-xl items-center gap-2 rounded-full border bg-card/95 py-1.5 pe-1.5 ps-4 text-xs shadow-lg backdrop-blur sm:bottom-5"
     >
-      <p className="font-bold text-foreground">خيارات الخصوصية</p>
-      <p className="mt-1 text-sm leading-6 text-muted-foreground">
-        لا يعمل TikTok Pixel إلا بموافقتك. لا نرسل إليه بيانات نموذج الطلب أو معلومات الطلاب.
+      <p className="min-w-0 flex-1 leading-5 text-muted-foreground">
+        {error || "نستخدم تحليلات تيك توك لتحسين إعلاناتنا، بعد موافقتك فقط."}
       </p>
-      {error && (
-        <p role="alert" className="mt-2 text-sm text-destructive">
-          {error}
-        </p>
-      )}
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => choose("accepted")}
-          className="min-h-11 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
-        >
-          موافق على التحليلات
-        </button>
-        <button
-          type="button"
-          onClick={() => choose("rejected")}
-          className="min-h-11 rounded-xl border px-4 py-2 text-sm font-bold text-foreground"
-        >
-          رفض التحليلات
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => choose("accepted")}
+        className="min-h-9 shrink-0 rounded-full bg-primary px-3 font-bold text-primary-foreground"
+      >
+        موافق
+      </button>
+      <button
+        type="button"
+        onClick={() => choose("rejected")}
+        className="min-h-9 shrink-0 rounded-full px-2 font-bold text-foreground hover:bg-muted"
+      >
+        لا
+      </button>
     </aside>
   );
 }

@@ -65,10 +65,7 @@ const ITEMS = [
 
 export function MoreServices() {
   return (
-    <section aria-labelledby="more-title">
-      <SectionTitle sub="من أكثر الخدمات طلبًا في متجر نيفاي.">
-        <span id="more-title">خدمات ثانية يطلبها المعلمون</span>
-      </SectionTitle>
+    <div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {ITEMS.map((item) => (
           <a
@@ -115,6 +112,6 @@ export function MoreServices() {
           </WaLink>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

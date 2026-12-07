@@ -372,6 +372,13 @@ function SampleViewer({
 
 const FIRST_SAMPLES = 4;
 
+export const OPEN_SAMPLE_EVENT = "nivay:open-sample";
+
+/** Opens the interactive viewer on a sample from anywhere on the page. */
+export function openSample(id: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_SAMPLE_EVENT, { detail: id }));
+}
+
 export function Samples({ onRequest }: SamplesProps) {
   const [category, setCategory] = useState("الكل");
   const [active, setActive] = useState<ActiveSample | null>(null);
@@ -381,6 +388,17 @@ export function Samples({ onRequest }: SamplesProps) {
   const filtered =
     category === "الكل" ? SAMPLES : SAMPLES.filter((sample) => sample.category === category);
   const visibleSamples = showAll ? filtered : filtered.slice(0, FIRST_SAMPLES);
+
+  // Other parts of the page (hero, service cards) open a sample by its id.
+  useEffect(() => {
+    const open = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      const sample = SAMPLES.find((item) => item.id === id);
+      if (sample) openPreview(sample);
+    };
+    window.addEventListener(OPEN_SAMPLE_EVENT, open);
+    return () => window.removeEventListener(OPEN_SAMPLE_EVENT, open);
+  });
 
   useEffect(() => {
     if (!active) return;

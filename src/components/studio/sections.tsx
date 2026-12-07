@@ -1,4 +1,5 @@
-import { ArrowLeft, BarChart3, CheckCircle2, FolderOpen, Package, Target } from "lucide-react";
+import { ArrowLeft, BarChart3, CheckCircle2, Eye, FolderOpen, Package, Target } from "lucide-react";
+import { openSample } from "@/components/nivay/Samples";
 import { afterCode, BUNDLE, SEPARATE_TOTAL, SERVICES, sar, type Service } from "@/lib/studio";
 import { useOffer } from "@/components/nivay/Offer";
 import { btnPrimary, card, Price, SectionTitle, StoreLink, WaIcon, WaLink } from "./common";
@@ -48,13 +49,22 @@ export function Milestones() {
   );
 }
 
+/** The interactive sample that shows what each service delivers. */
+const SAMPLE_FOR = {
+  portfolio: "portfolio",
+  impact: "impact",
+  initiative: "initiative",
+  bundle: "portfolio",
+};
+
 const ICONS = { portfolio: FolderOpen, impact: BarChart3, initiative: Target, bundle: Package };
 
 function ServiceCard({ service }: { service: Service }) {
   const Icon = ICONS[service.id];
   return (
     <article
-      className={`${card} flex flex-col transition hover:-translate-y-1 hover:shadow-elegant`}
+      id={`service-${service.id}`}
+      className={`${card} flex scroll-mt-24 flex-col transition hover:-translate-y-1 hover:shadow-elegant`}
       aria-labelledby={`svc-${service.id}`}
     >
       <h3
@@ -84,6 +94,13 @@ function ServiceCard({ service }: { service: Service }) {
           </li>
         ))}
       </ol>
+      <button
+        type="button"
+        onClick={() => openSample(SAMPLE_FOR[service.id])}
+        className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sky-blue/10 px-4 text-sm font-bold text-primary hover:bg-sky-blue/20"
+      >
+        <Eye className="size-4" aria-hidden="true" /> تصفّح نموذجًا تفاعليًا قبل الطلب
+      </button>
       <div className="mt-auto pt-4">
         <Price price={service.price} />
       </div>

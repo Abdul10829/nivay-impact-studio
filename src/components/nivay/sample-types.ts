@@ -25,6 +25,14 @@ export type SampleCoverPage = SamplePageBase & {
   metrics: SampleMetric[];
 };
 
+/** A formal Saudi school-document cover, drawn in HTML (no image). */
+export type SampleDocumentCoverPage = SamplePageBase & {
+  kind: "document";
+  title: string;
+  subtitle: string;
+  details: [label: string, value: string][];
+};
+
 export type SampleSummaryPage = SamplePageBase & {
   kind: "summary";
   title: string;
@@ -77,6 +85,7 @@ export type SampleEvidencePage = SamplePageBase & {
 export type SamplePage =
   | SampleImagePage
   | SampleCoverPage
+  | SampleDocumentCoverPage
   | SampleSummaryPage
   | SampleTablePage
   | SampleChartPage

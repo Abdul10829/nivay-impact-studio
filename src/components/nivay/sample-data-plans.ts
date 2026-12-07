@@ -1,5 +1,4 @@
 import type { WorkSample } from "./sample-types";
-import { image } from "./sample-data-utils";
 
 export const PLAN_SAMPLES: WorkSample[] = [
   {
@@ -11,14 +10,14 @@ export const PLAN_SAMPLES: WorkSample[] = [
     pages: [
       {
         id: "cover",
-        kind: "cover",
+        kind: "document",
         label: "الغلاف",
         title: "خطة علاجية لمهارات الرياضيات",
-        subtitle: "الصف الثالث الابتدائي · نموذج تعليمي توضيحي",
-        theme: "emerald",
-        metrics: [
-          { label: "المادة", value: "الرياضيات" },
-          { label: "المرحلة", value: "الصف الثالث الابتدائي" },
+        subtitle: "الصف الثالث الابتدائي",
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["المادة", "الرياضيات"],
+          ["إعداد", "معلم المادة (اسم افتراضي)"],
         ],
       },
       {
@@ -159,14 +158,14 @@ export const PLAN_SAMPLES: WorkSample[] = [
     pages: [
       {
         id: "cover",
-        kind: "cover",
-        label: "الغلاف التنفيذي",
+        kind: "document",
+        label: "الغلاف",
         title: "تحليل نتائج الطلاب",
         subtitle: "من قراءة المؤشرات إلى قرار تعليمي واضح",
-        theme: "blue",
-        metrics: [
-          { label: "المحتوى", value: "مستويات ومهارات" },
-          { label: "المخرجات", value: "توصيات تعليمية" },
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["المحتوى", "مستويات ومهارات"],
+          ["إعداد", "معلم المادة (اسم افتراضي)"],
         ],
       },
       {

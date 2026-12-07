@@ -8,6 +8,7 @@ import {
   IMPACT_REPORT_PRICE,
   ttqTrack,
   isOfferActive,
+  inTikTokApp,
   MARKETING_CONSENT_KEY,
 } from "./nivay";
 
@@ -64,5 +65,15 @@ describe("TIKTOK20 offer window", () => {
   it("ends with the Salla coupon, Sunday 29 Nov 2026 Riyadh time", () => {
     expect(isOfferActive(new Date("2026-11-29T23:58:00+03:00").getTime())).toBe(true);
     expect(isOfferActive(new Date("2026-11-30T00:00:01+03:00").getTime())).toBe(false);
+  });
+});
+
+describe("TikTok in-app visits", () => {
+  it("recognises TikTok's in-app browser by its user agent", () => {
+    expect(
+      inTikTokApp("Mozilla/5.0 (iPhone) AppleWebKit musical_ly_35.1.0 BytedanceWebview/d8a21c6"),
+    ).toBe(true);
+    expect(inTikTokApp("Mozilla/5.0 (Linux; Android 14) trill_350103 BytedanceWebview")).toBe(true);
+    expect(inTikTokApp("Mozilla/5.0 (iPhone) Version/18.0 Mobile Safari/604.1")).toBe(false);
   });
 });

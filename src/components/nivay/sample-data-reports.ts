@@ -1,5 +1,4 @@
 import type { WorkSample } from "./sample-types";
-import { image } from "./sample-data-utils";
 
 export const REPORT_SAMPLES: WorkSample[] = [
   {
@@ -9,18 +8,19 @@ export const REPORT_SAMPLES: WorkSample[] = [
     description: "رحلة متكاملة من أهداف البرنامج إلى قراءة النتائج وتوثيق الأثر.",
     service: "قياس أثر",
     pages: [
-      image(
-        "cover",
-        "الغلاف التنفيذي",
-        "/work-samples/impact-cover.png",
-        "غلاف تقرير قياس أثر برنامج",
-      ),
-      image(
-        "source-analysis",
-        "صفحة أصلية من النموذج",
-        "/work-samples/impact-inside.png",
-        "صفحة أصلية توضيحية للتحليل الكمي والرسوم البيانية",
-      ),
+      {
+        id: "cover",
+        kind: "document",
+        label: "الغلاف",
+        title: "تقرير قياس أثر برنامج",
+        subtitle: "برنامج «أقرأ وأفهم» لتحسين مهارات الفهم القرائي",
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["الفصل الدراسي", "الأول"],
+          ["إعداد", "معدّ التقرير (اسم افتراضي)"],
+          ["المسؤول عن التنفيذ", "اسم افتراضي"],
+        ],
+      },
       {
         id: "executive-summary",
         kind: "summary",
@@ -152,13 +152,19 @@ export const REPORT_SAMPLES: WorkSample[] = [
     description: "ملف مرتب يربط الأهداف بالإنجازات والشواهد والتطوير المهني.",
     service: "ملف إنجاز",
     pages: [
-      image("cover", "الغلاف", "/work-samples/portfolio-cover.png", "غلاف ملف الإنجاز المهني"),
-      image(
-        "source-evidence",
-        "صفحة أصلية من النموذج",
-        "/work-samples/portfolio-inside.png",
-        "صفحة أصلية توضيحية لشواهد ملف الإنجاز",
-      ),
+      {
+        id: "cover",
+        kind: "document",
+        label: "الغلاف",
+        title: "ملف الإنجاز المهني",
+        subtitle: "شواهد عناصر الأداء الوظيفي الـ11",
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["التخصص", "الرياضيات (افتراضي)"],
+          ["إعداد", "اسم المعلم أو المعلمة"],
+          ["قائد المدرسة", "اسم افتراضي"],
+        ],
+      },
       {
         id: "contents",
         kind: "table",
@@ -297,18 +303,19 @@ export const REPORT_SAMPLES: WorkSample[] = [
     description: "نموذج يجمع تحليل النتائج ومقترحات الخطة العلاجية والإثرائية.",
     service: "تحليل نتائج نافس",
     pages: [
-      image(
-        "cover",
-        "الغلاف",
-        "/work-samples/nafes-cover.png",
-        "الغلاف الأصلي لتقرير تحليل نتائج نافس والخطة العلاجية",
-      ),
-      image(
-        "source-plan",
-        "صفحة أصلية من النموذج",
-        "/work-samples/nafes-inside.png",
-        "صفحة أصلية من الخطة العلاجية والإثرائية",
-      ),
+      {
+        id: "cover",
+        kind: "document",
+        label: "الغلاف",
+        title: "تحليل نتائج نافس",
+        subtitle: "والخطة العلاجية والإثرائية · الصف السادس",
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["المجالات", "الرياضيات · العلوم · القراءة"],
+          ["إعداد", "اسم المعلم أو المعلمة"],
+          ["قائد المدرسة", "اسم افتراضي"],
+        ],
+      },
       {
         id: "diagnosis",
         kind: "chart",

@@ -1,5 +1,4 @@
 import type { WorkSample } from "./sample-types";
-import { image } from "./sample-data-utils";
 
 export const SERVICE_SAMPLES: WorkSample[] = [
   {
@@ -9,13 +8,19 @@ export const SERVICE_SAMPLES: WorkSample[] = [
     description: "توثيق تعريف البرنامج وخطة التنفيذ والإنجاز وقياس الأثر.",
     service: "تقرير برنامج",
     pages: [
-      image("cover", "الغلاف", "/work-samples/program-cover.png", "غلاف تقرير تنفيذ برنامج تعليمي"),
-      image(
-        "source-impact",
-        "صفحة أصلية من النموذج",
-        "/work-samples/program-inside.png",
-        "صفحة أصلية توضيحية لقياس أثر البرنامج",
-      ),
+      {
+        id: "cover",
+        kind: "document",
+        label: "الغلاف",
+        title: "تقرير تنفيذ برنامج",
+        subtitle: "برنامج تعليمي بأهداف ومراحل ومؤشرات أثر",
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["الفئة المستهدفة", "طلاب المرحلة الابتدائية"],
+          ["إعداد", "منسّق البرنامج (اسم افتراضي)"],
+          ["قائد المدرسة", "اسم افتراضي"],
+        ],
+      },
       {
         id: "overview",
         kind: "summary",
@@ -144,18 +149,19 @@ export const SERVICE_SAMPLES: WorkSample[] = [
     description: "عرض فكرة المبادرة ومبرراتها وأهدافها وخطة توثيقها.",
     service: "مبادرة تعليمية",
     pages: [
-      image(
-        "cover",
-        "الغلاف",
-        "/work-samples/initiative-cover.png",
-        "غلاف ملف المبادرات التعليمية",
-      ),
-      image(
-        "source-idea",
-        "صفحة أصلية من النموذج",
-        "/work-samples/initiative-inside.png",
-        "صفحة أصلية توضيحية لفكرة المبادرة وأهدافها",
-      ),
+      {
+        id: "cover",
+        kind: "document",
+        label: "الغلاف",
+        title: "ملف المبادرات التعليمية",
+        subtitle: "مبادرة تنطلق من احتياج وتنتهي بأثر موثّق",
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["مدة المبادرة", "6 أسابيع"],
+          ["إعداد", "اسم المعلم أو المعلمة"],
+          ["قائد المدرسة", "اسم افتراضي"],
+        ],
+      },
       {
         id: "opportunity",
         kind: "summary",
@@ -230,18 +236,19 @@ export const SERVICE_SAMPLES: WorkSample[] = [
     description: "تنظيم نتائج التقويم الذاتي وربطها بالشواهد وخطة التحسين.",
     service: "ملف إنجاز",
     pages: [
-      image(
-        "cover",
-        "الغلاف",
-        "/work-samples/leadership-cover.png",
-        "غلاف ملف التقويم الذاتي المدرسي",
-      ),
-      image(
-        "source-summary",
-        "صفحة أصلية من النموذج",
-        "/work-samples/leadership-inside.png",
-        "صفحة أصلية توضيحية لملخص التقويم الذاتي",
-      ),
+      {
+        id: "cover",
+        kind: "document",
+        label: "الغلاف",
+        title: "ملف التقويم الذاتي المدرسي",
+        subtitle: "مؤشرات مجالات التقويم وشواهدها وخطة التحسين",
+        details: [
+          ["العام الدراسي", "1448هـ"],
+          ["المرحلة", "المتوسطة"],
+          ["إعداد", "فريق التميز (اسم افتراضي)"],
+          ["قائد المدرسة", "اسم افتراضي"],
+        ],
+      },
       {
         id: "self-review",
         kind: "chart",

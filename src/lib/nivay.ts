@@ -88,7 +88,7 @@ export function captureCampaignParams(
   overrides?: Partial<Record<"utm_source" | "utm_medium" | "utm_campaign" | "utm_content", string>>,
 ) {
   if (typeof window === "undefined") return;
-  const current = { ...getCampaignParams(), ...overrides };
+  const current = { ...visitCampaign(), ...overrides };
   if (!Object.keys(current).length) return;
   try {
     window.localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(current));
@@ -97,10 +97,30 @@ export function captureCampaignParams(
   }
 }
 
+/** TikTok's in-app browser sends no referrer, but its user agent names the app. */
+export function inTikTokApp(
+  userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent,
+) {
+  return /musical_ly|BytedanceWebview|TikTok/i.test(userAgent);
+}
+
+/** Campaign tags for this visit: the link's own UTM, or TikTok when opened inside its app. */
+export function visitCampaign() {
+  const current = getCampaignParams();
+  if (!current.utm_source && inTikTokApp()) {
+    return { utm_source: "tiktok", utm_medium: "inapp", ...current };
+  }
+  return current;
+}
+
 export function isTikTokVisitor() {
   if (typeof window === "undefined") return false;
   const campaign = getCampaignParams();
-  return campaign.utm_source?.toLowerCase() === "tiktok" || /tiktok/i.test(document.referrer);
+  return (
+    campaign.utm_source?.toLowerCase() === "tiktok" ||
+    /tiktok/i.test(document.referrer) ||
+    inTikTokApp()
+  );
 }
 
 export const TIKTOK_PIXEL_ID = "DASQOUBC77U5PB60CN10";

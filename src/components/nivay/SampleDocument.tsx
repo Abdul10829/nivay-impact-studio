@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DocumentCover } from "./DocumentCover";
 import type {
   SampleCoverPage,
   SampleEvidencePage,
@@ -100,7 +101,7 @@ export function SampleCoverVisual({
           <p className="mt-4 max-w-xl text-[1em] leading-7 text-white/80">{page.subtitle}</p>
         )}
       </div>
-      <CoverMetrics page={page} compact={compact} />
+      {!compact && <CoverMetrics page={page} compact={compact} />}
       {!compact && <CoverDisclaimer />}
     </div>
   );
@@ -388,6 +389,8 @@ function PageContent({ page }: { page: ContentPage }) {
   switch (page.kind) {
     case "cover":
       return <SampleCoverVisual page={page} />;
+    case "document":
+      return <DocumentCover page={page} />;
     case "summary":
       return <SummaryContent page={page} />;
     case "chart":
