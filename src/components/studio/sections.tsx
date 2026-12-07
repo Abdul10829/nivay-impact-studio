@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, BarChart3, CheckCircle2, FolderOpen, Package, Target } from "lucide-react";
 import { afterCode, BUNDLE, SEPARATE_TOTAL, SERVICES, sar, type Service } from "@/lib/studio";
 import { useOffer } from "@/components/nivay/Offer";
 import { btnPrimary, card, Price, SectionTitle, StoreLink, WaIcon, WaLink } from "./common";
@@ -48,7 +48,10 @@ export function Milestones() {
   );
 }
 
+const ICONS = { portfolio: FolderOpen, impact: BarChart3, initiative: Target, bundle: Package };
+
 function ServiceCard({ service }: { service: Service }) {
+  const Icon = ICONS[service.id];
   return (
     <article
       className={`${card} flex flex-col transition hover:-translate-y-1 hover:shadow-elegant`}
@@ -56,13 +59,20 @@ function ServiceCard({ service }: { service: Service }) {
     >
       <h3
         id={`svc-${service.id}`}
-        className="font-display text-xl font-bold leading-8 text-foreground"
+        className="flex items-start gap-3 font-display text-xl font-bold leading-8 text-foreground"
       >
-        {service.emoji} {service.name}
+        <span
+          className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-blue/15 text-primary"
+          aria-hidden="true"
+        >
+          <Icon className="size-5" />
+        </span>
+        <span>{service.name}</span>
       </h3>
       <p className="mt-1 text-sm leading-7 text-muted-foreground">{service.line}</p>
-      <p className="mt-4 text-sm font-bold leading-7 text-foreground">
-        ✔ عشان يطلع «ممتاز» في التحقق، الملف يشمل:
+      <p className="mt-4 flex items-center gap-2 text-sm font-bold leading-7 text-foreground">
+        <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden="true" />
+        مبني على ما يطلبه التحقق، ويشمل:
       </p>
       <ol className="mt-2 space-y-2">
         {service.points.map((point, index) => (
@@ -116,31 +126,47 @@ export function Bundle() {
       <span className="absolute -top-3.5 left-5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
         الأوفر
       </span>
-      <h2 id="bundle-title" className="font-display text-xl font-bold text-foreground">
-        📦 {BUNDLE.name}
-      </h2>
-      <ul className="mt-3 space-y-1.5">
-        {BUNDLE.points.map((point) => (
-          <li key={point} className="font-semibold text-foreground">
-            <span className="text-primary">✔</span> {point}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <s className="text-base text-muted-foreground">{SEPARATE_TOTAL} ر.س</s>
-        <span className="font-display text-3xl font-bold tabular-nums text-primary">
-          {sar(final)} <span className="text-base">ر.س</span>
-        </span>
-        {offer && (
-          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
-            بعد الكود
-          </span>
-        )}
+      <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+        <div>
+          <h2
+            id="bundle-title"
+            className="flex items-center gap-3 font-display text-xl font-bold text-foreground"
+          >
+            <span
+              className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-blue/15 text-primary"
+              aria-hidden="true"
+            >
+              <Package className="size-5" />
+            </span>
+            {BUNDLE.name}
+          </h2>
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-3 md:grid-cols-1">
+            {BUNDLE.points.map((point) => (
+              <li key={point} className="flex items-center gap-2 font-semibold text-foreground">
+                <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:min-w-72">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <s className="text-base text-muted-foreground">{SEPARATE_TOTAL} ر.س</s>
+            <span className="font-display text-3xl font-bold tabular-nums text-primary">
+              {sar(final)} <span className="text-base">ر.س</span>
+            </span>
+            {offer && (
+              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
+                بعد الكود
+              </span>
+            )}
+          </div>
+          <p className="mt-1 text-sm font-bold text-[#0f7a40]">توفّر {sar(saving)} ر.س</p>
+          <StoreLink service={BUNDLE} utm="bundle" className={`${btnPrimary} mt-4 w-full`}>
+            اطلب الباقة <ArrowLeft className="size-4" aria-hidden="true" />
+          </StoreLink>
+        </div>
       </div>
-      <p className="mt-1 text-sm font-bold text-[#0f7a40]">توفّر {sar(saving)} ر.س</p>
-      <StoreLink service={BUNDLE} utm="bundle" className={`${btnPrimary} mt-4`}>
-        اطلب الباقة <ArrowLeft className="size-4" aria-hidden="true" />
-      </StoreLink>
     </section>
   );
 }

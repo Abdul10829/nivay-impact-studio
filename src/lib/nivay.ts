@@ -9,8 +9,9 @@ export const TIKTOK_CODE = "TIKTOK20";
 export const TIKTOK_DISCOUNT = 0.2;
 // End of the TIKTOK20 offer on the studio page (Sunday 31 Jan 2027, Riyadh time).
 // Must match the coupon's expiry date in Salla.
-export const OFFER_END = new Date("2027-01-31T23:59:59+03:00");
-export const OFFER_END_LABEL = "الأحد 31 يناير";
+// Must match the TIKTOK20 coupon expiry in Salla. Extend both together.
+export const OFFER_END = new Date("2026-11-29T23:59:00+03:00");
+export const OFFER_END_LABEL = "الأحد 29 نوفمبر";
 export function isOfferActive(now: number = Date.now()) {
   return now < OFFER_END.getTime();
 }

@@ -110,11 +110,7 @@ export function MoreServices() {
           تقرير، خطة، مبادرة، ملف لوكيلة أو قائدة، أو أي شي ثاني. أرسل لنا وش تحتاج ونسعّره لك.
         </p>
         <div className="mx-auto mt-4 max-w-sm">
-          <WaLink
-            place="special_order"
-            text="السلام عليكم، جيت من تيك توك وعندي طلب خاص: "
-            className={btnWa}
-          >
+          <WaLink place="special_order" text="السلام عليكم، عندي طلب خاص: " className={btnWa}>
             <WaIcon /> اطلب طلبك الخاص واتساب
           </WaLink>
         </div>

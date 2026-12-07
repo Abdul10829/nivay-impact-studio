@@ -30,13 +30,17 @@ import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 const DESCRIPTION =
   "نيفاي ستوديو مساحة رقمية للمعلمين والمعلمات في السعودية: أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات لإعداد الملفات والتقارير.";
 
+const CODE_FAQ: [string, string] = [
+  `كيف أستخدم كود ${TIKTOK_CODE}؟`,
+  "اكتبه في خانة كود الخصم عند الدفع في متجر نيفاي على سلة.",
+];
+
 const FAQS: [string, string][] = [
   [
     "كيف أطلب خدمة؟",
     "اختر الخدمة من المتجر وادفع، أو املأ نموذج الطلب هنا وأرسله لنا على واتساب لنتفق على التفاصيل قبل البدء.",
   ],
   ["متى أستلم طلبي؟", "نتفق معك على موعد التسليم عند تأكيد الطلب، حسب حجم طلبك، ونبدأ فور الدفع."],
-  [`كيف أستخدم كود ${TIKTOK_CODE}؟`, "اكتبه في خانة كود الخصم عند الدفع في متجر نيفاي على سلة."],
   ["هل أرسل أسماء الطلاب؟", "لا. يكفي المتوسطات أو الدرجات بالأرقام أو الأحرف الأولى بدل الأسماء."],
   ["هل يوجد تعديل؟", "نعم، تعديل مجاني خلال 7 أيام من التسليم."],
   [
@@ -163,6 +167,8 @@ function LandingPage() {
   const offer = useOffer();
   const [requestPreset, setRequestPreset] = useState<SampleRequest>();
   const [faqQuery, setFaqQuery] = useState("");
+  // The code question shows only while the coupon is live in Salla.
+  const faqs = offer ? [FAQS[0]!, FAQS[1]!, CODE_FAQ, ...FAQS.slice(2)] : FAQS;
 
   return (
     <main className="min-h-screen pb-28">
@@ -179,19 +185,34 @@ function LandingPage() {
             </span>
           </a>
           <div className="flex items-center gap-2 text-xs font-semibold sm:gap-5 sm:text-sm">
-            <a href="#samples" className="text-foreground hover:text-primary">
+            <a
+              href="#samples"
+              className="inline-flex min-h-11 items-center text-foreground hover:text-primary"
+            >
               النماذج
             </a>
-            <a href="#services" className="text-foreground hover:text-primary">
+            <a
+              href="#services"
+              className="inline-flex min-h-11 items-center text-foreground hover:text-primary"
+            >
               الخدمات
             </a>
-            <a href="#tools" className="hidden text-foreground hover:text-primary sm:inline">
+            <a
+              href="#tools"
+              className="hidden min-h-11 items-center text-foreground hover:text-primary sm:inline-flex"
+            >
               الأدوات
             </a>
-            <a href="#nivay-one" className="hidden text-foreground hover:text-primary md:inline">
+            <a
+              href="#nivay-one"
+              className="hidden min-h-11 items-center text-foreground hover:text-primary md:inline-flex"
+            >
               NIVAY ONE
             </a>
-            <a href="#faq" className="hidden text-foreground hover:text-primary lg:inline">
+            <a
+              href="#faq"
+              className="hidden min-h-11 items-center text-foreground hover:text-primary lg:inline-flex"
+            >
               الأسئلة الشائعة
             </a>
             <a
@@ -404,9 +425,9 @@ function LandingPage() {
 
       <Section
         id="order"
-        eyebrow="طلب واضح وآمن"
-        title="أرسل طلبك على واتساب بعد مراجعته"
-        description="أدخل معلومات التواصل، راجع الملخص، ثم انسخه وافتح محادثة واتساب بنفسك. لا تُرسل بيانات الطلاب أو الملفات الحساسة عبر النموذج."
+        eyebrow="اطلب في أقل من دقيقة"
+        title="اكتب طلبك، ونكمل معك على واتساب"
+        description="اختر الخدمة واكتب تخصصك، وتجهز رسالتك تلقائيًا. ترسلها بنفسك من واتساب، ونرد عليك بالتفاصيل والسعر."
       >
         <SmartBuilder preset={requestPreset} />
       </Section>
@@ -426,7 +447,7 @@ function LandingPage() {
         title="من الدرجات إلى الشاهد، في مساحة واحدة"
         description="NIVAY ONE تطبيق مستقل عن خدمات ستوديو، يساعد المعلم على تنظيم أعماله التعليمية وتجربة الأدوات التفاعلية."
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[
             ["قياس الأثر", "تابع التحسن من خلال نتائج ما قبل وما بعد.", BarChart3],
             ["تحليل النتائج", "استكشف ملخصات أداء الفصل والمهارات.", FileText],
@@ -435,7 +456,10 @@ function LandingPage() {
           ].map(([title, text, Icon]) => {
             const FeatureIcon = Icon as typeof BarChart3;
             return (
-              <article key={title as string} className="rounded-2xl border bg-card p-5 shadow-sm">
+              <article
+                key={title as string}
+                className="rounded-2xl border bg-card p-4 shadow-sm sm:p-5"
+              >
                 <span className="grid size-11 place-items-center rounded-xl bg-sky-blue/15 text-primary">
                   <FeatureIcon className="size-5" aria-hidden="true" />
                 </span>
@@ -489,24 +513,24 @@ function LandingPage() {
           />
         </label>
         <div className="space-y-3">
-          {FAQS.filter(([question, answer]) =>
-            `${question} ${answer}`.includes(faqQuery.trim()),
-          ).map(([question, answer]) => (
-            <details
-              key={question}
-              onToggle={(event) => {
-                if (event.currentTarget.open) {
-                  ttqTrack("ClickButton", { content_name: `فتح سؤال: ${question}` });
-                }
-              }}
-              className="rounded-2xl border bg-card p-4 shadow-sm"
-            >
-              <summary className="cursor-pointer font-bold text-foreground">{question}</summary>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p>
-            </details>
-          ))}
+          {faqs
+            .filter(([question, answer]) => `${question} ${answer}`.includes(faqQuery.trim()))
+            .map(([question, answer]) => (
+              <details
+                key={question}
+                onToggle={(event) => {
+                  if (event.currentTarget.open) {
+                    ttqTrack("ClickButton", { content_name: `فتح سؤال: ${question}` });
+                  }
+                }}
+                className="rounded-2xl border bg-card p-4 shadow-sm"
+              >
+                <summary className="cursor-pointer font-bold text-foreground">{question}</summary>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p>
+              </details>
+            ))}
           {faqQuery.trim() &&
-            !FAQS.some(([question, answer]) =>
+            !faqs.some(([question, answer]) =>
               `${question} ${answer}`.includes(faqQuery.trim()),
             ) && (
               <p className="rounded-2xl border bg-card p-5 text-sm text-muted-foreground">

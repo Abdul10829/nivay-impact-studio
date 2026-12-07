@@ -61,8 +61,8 @@ describe("nivay rules", () => {
 });
 
 describe("TIKTOK20 offer window", () => {
-  it("runs until the end of Sunday 31 Jan 2027 Riyadh time", () => {
-    expect(isOfferActive(new Date("2027-01-31T23:59:00+03:00").getTime())).toBe(true);
-    expect(isOfferActive(new Date("2027-02-01T00:00:01+03:00").getTime())).toBe(false);
+  it("ends with the Salla coupon, Sunday 29 Nov 2026 Riyadh time", () => {
+    expect(isOfferActive(new Date("2026-11-29T23:58:00+03:00").getTime())).toBe(true);
+    expect(isOfferActive(new Date("2026-11-30T00:00:01+03:00").getTime())).toBe(false);
   });
 });

@@ -102,12 +102,15 @@ export function TrustFooter() {
           <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             <a
               href={`tel:${PHONE}`}
-              className="flex items-center gap-1.5 font-bold text-foreground"
+              className="flex min-h-11 items-center gap-1.5 font-bold text-foreground"
             >
               <Phone className="size-4 text-primary" />
               <span dir="ltr">{PHONE.replace("+966", "0")}</span>
             </a>
-            <a href={`mailto:${EMAIL}`} className="flex items-center gap-1.5 text-foreground">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex min-h-11 items-center gap-1.5 text-foreground"
+            >
               <Mail className="size-4 text-primary" />
               <span dir="ltr">{EMAIL}</span>
             </a>

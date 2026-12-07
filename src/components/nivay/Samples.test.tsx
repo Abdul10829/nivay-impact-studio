@@ -61,8 +61,17 @@ describe("Samples", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("shows the first samples and reveals the rest on request", () => {
+    render(<Samples onRequest={vi.fn()} />);
+    expect(screen.getAllByRole("button", { name: /^استكشف النموذج: / })).toHaveLength(4);
+    fireEvent.click(screen.getByRole("button", { name: /عرض كل النماذج/ }));
+    expect(screen.getAllByRole("button", { name: /^استكشف النموذج: / }).length).toBeGreaterThan(4);
+    expect(screen.queryByRole("button", { name: /عرض كل النماذج/ })).not.toBeInTheDocument();
+  });
+
   it("shows a real page count and an interactive chart for student results", () => {
     render(<Samples onRequest={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: /عرض كل النماذج/ }));
 
     fireEvent.click(
       screen.getByRole("button", {

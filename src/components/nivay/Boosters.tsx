@@ -92,7 +92,7 @@ export function TimeSaver() {
       <a
         onClick={() => ttqTrack("Contact", { content_name: "طلب من حاسبة توفير الوقت" })}
         href={waLink(
-          `السلام عليكم نيفاي 🌿\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي${codeLine(offer)}`,
+          `السلام عليكم نيفاي\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي${codeLine(offer)}`,
         )}
         target="_blank"
         rel="noreferrer"
@@ -132,11 +132,30 @@ export function Guarantees() {
   );
 }
 
+/** Hidden while the order form is on screen, so it never covers a field being typed in. */
+function useOrderInView() {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const order = document.getElementById("order");
+    if (!order || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setInView(!!entry?.isIntersecting), {
+      rootMargin: "0px 0px -20% 0px",
+    });
+    observer.observe(order);
+    return () => observer.disconnect();
+  }, []);
+  return inView;
+}
+
 export function StickyBar() {
   const offer = useOffer();
   const { g } = useGender();
+  const hidden = useOrderInView();
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border">
+    <div
+      inert={hidden}
+      className={`fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur transition-transform duration-300 sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border ${hidden ? "pointer-events-none translate-y-[calc(100%+2rem)]" : ""}`}
+    >
       <a
         href="#order"
         className="flex-1 rounded-xl bg-gold-grad px-4 py-3 text-center text-sm font-bold text-accent-foreground"
@@ -146,7 +165,7 @@ export function StickyBar() {
       <a
         onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })}
         aria-label="واتساب"
-        href={waLink(`السلام عليكم نيفاي، جيت من تيك توك 👋${codeLine(offer, " كود")}`)}
+        href={waLink(`السلام عليكم نيفاي، عندي سؤال عن خدماتكم${codeLine(offer, " كود")}`)}
         target="_blank"
         rel="noreferrer"
         className="grid place-items-center rounded-xl bg-secondary px-4 text-secondary-foreground"
@@ -165,9 +184,7 @@ export function FloatingWhatsApp() {
       onClick={() => ttqTrack("Contact", { content_name: "واتساب عائم" })}
       aria-label="تواصل مع نيفاي عبر واتساب"
       title="تواصل معنا عبر واتساب"
-      href={waLink(
-        `السلام عليكم نيفاي 🌿، جيت من تيك توك وأبغى أعرف أنسب خدمة لي.${codeLine(offer, " كود الخصم")}`,
-      )}
+      href={waLink(`السلام عليكم نيفاي، أبغى أعرف أنسب خدمة لي.${codeLine(offer, " كود الخصم")}`)}
       target="_blank"
       rel="noreferrer"
       className="fixed bottom-6 right-6 z-40 hidden size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl ring-2 ring-white transition hover:scale-105 active:scale-95 sm:grid"

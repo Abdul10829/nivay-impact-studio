@@ -370,13 +370,17 @@ function SampleViewer({
   );
 }
 
+const FIRST_SAMPLES = 4;
+
 export function Samples({ onRequest }: SamplesProps) {
   const [category, setCategory] = useState("الكل");
   const [active, setActive] = useState<ActiveSample | null>(null);
   const [zoom, setZoom] = useState(1);
   const [isFullScreen, setIsFullScreen] = useState(false);
-  const visibleSamples =
+  const [showAll, setShowAll] = useState(false);
+  const filtered =
     category === "الكل" ? SAMPLES : SAMPLES.filter((sample) => sample.category === category);
+  const visibleSamples = showAll ? filtered : filtered.slice(0, FIRST_SAMPLES);
 
   useEffect(() => {
     if (!active) return;
@@ -458,6 +462,15 @@ export function Samples({ onRequest }: SamplesProps) {
           />
         ))}
       </div>
+      {filtered.length > visibleSamples.length && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mx-auto mt-4 flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-xl border border-primary bg-card px-5 py-3 font-bold text-primary hover:bg-primary/5"
+        >
+          عرض كل النماذج ({filtered.length})
+        </button>
+      )}
       <SampleNotice onRequest={requestSample} />
       <SampleViewer
         active={active}
