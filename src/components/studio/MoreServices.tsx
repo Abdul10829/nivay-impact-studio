@@ -69,7 +69,7 @@ export function MoreServices() {
       <SectionTitle sub="من أكثر الخدمات طلبًا في متجر نيفاي.">
         <span id="more-title">خدمات ثانية يطلبها المعلمون</span>
       </SectionTitle>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {ITEMS.map((item) => (
           <a
             key={item.utm}
@@ -78,7 +78,7 @@ export function MoreServices() {
             rel="noreferrer"
             data-store={item.utm}
             onClick={() => trackStore(item.utm, item.price)}
-            className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition active:scale-[.98]"
+            className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-elegant active:scale-[.98]"
           >
             <img
               src={item.image}
@@ -109,7 +109,7 @@ export function MoreServices() {
         <p className="mt-1 text-sm leading-7 text-foreground/85">
           تقرير، خطة، مبادرة، ملف لوكيلة أو قائدة، أو أي شي ثاني. أرسل لنا وش تحتاج ونسعّره لك.
         </p>
-        <div className="mt-4">
+        <div className="mx-auto mt-4 max-w-sm">
           <WaLink
             place="special_order"
             text="السلام عليكم، جيت من تيك توك وعندي طلب خاص: "

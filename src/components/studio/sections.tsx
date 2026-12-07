@@ -50,7 +50,10 @@ export function Milestones() {
 
 function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className={card} aria-labelledby={`svc-${service.id}`}>
+    <article
+      className={`${card} flex flex-col transition hover:-translate-y-1 hover:shadow-elegant`}
+      aria-labelledby={`svc-${service.id}`}
+    >
       <h3
         id={`svc-${service.id}`}
         className="font-display text-xl font-bold leading-8 text-foreground"
@@ -71,7 +74,7 @@ function ServiceCard({ service }: { service: Service }) {
           </li>
         ))}
       </ol>
-      <div className="mt-4">
+      <div className="mt-auto pt-4">
         <Price price={service.price} />
       </div>
       <div className="mt-3 grid gap-2">
@@ -92,7 +95,7 @@ function ServiceCard({ service }: { service: Service }) {
 
 export function ServiceCards() {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-4 md:grid-cols-3">
       <ServiceCard service={SERVICES.portfolio} />
       <ServiceCard service={SERVICES.impact} />
       <ServiceCard service={SERVICES.initiative} />
