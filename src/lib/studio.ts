@@ -2,9 +2,8 @@
 // Everything here is checked by src/lib/studio.test.ts.
 import { TIKTOK_DISCOUNT } from "./nivay";
 
-export const PRIMARY_WA = "966532420360";
-/** Second WhatsApp line: shown in the contact section and in the two-number chooser. */
-export const SECOND_WA = "966599904143";
+/** The only WhatsApp line on the page (0599904143). */
+export const PRIMARY_WA = "966599904143";
 
 /** Start of the second semester: Sunday 17 Jan 2027, 00:00 Riyadh (UTC+3). */
 export const SEMESTER_START = new Date("2027-01-17T00:00:00+03:00");
@@ -24,16 +23,10 @@ export function waUrl(text: string, number = PRIMARY_WA) {
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
-/** 966532420360 -> "0532420360" */
+/** 966599904143 -> "0599904143" */
 export function localNumber(number: string) {
   return `0${number.replace(/^966/, "")}`;
 }
-
-/** Both WhatsApp lines, in the order the chooser shows them. */
-export const WA_LINES = [
-  { number: PRIMARY_WA, label: "الرقم الأول" },
-  { number: SECOND_WA, label: "الرقم الثاني" },
-] as const;
 
 export function afterCode(price: number) {
   return Math.round(price * (1 - TIKTOK_DISCOUNT) * 100) / 100;

@@ -1,6 +1,6 @@
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
-import { PRIMARY_WA, SECOND_WA, storeUrl } from "@/lib/studio";
+import { localNumber, PRIMARY_WA, storeUrl } from "@/lib/studio";
 import { btnWa, SectionTitle, WaIcon, WaLink } from "./common";
 
 export function Gift() {
@@ -130,27 +130,12 @@ export function Contact() {
       <WaLink place="contact" text={text} className={`${btnWa} mt-4 text-lg`}>
         💬 تواصل على واتساب
       </WaLink>
-      <p className="mt-2 text-sm text-muted-foreground">نرد خلال ساعات العمل</p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <WaLink
-          place="contact_first"
-          number={PRIMARY_WA}
-          text={text}
-          className="flex flex-col items-center gap-1 rounded-2xl border-2 border-[#0f7a40]/30 bg-card px-2 py-3 font-bold text-foreground"
-        >
-          <WaIcon className="size-5 text-[#0f7a40]" />
-          <span dir="ltr">0532420360</span>
-        </WaLink>
-        <WaLink
-          place="contact_second"
-          number={SECOND_WA}
-          text={text}
-          className="flex flex-col items-center gap-1 rounded-2xl border-2 border-[#0f7a40]/30 bg-card px-2 py-3 font-bold text-foreground"
-        >
-          <WaIcon className="size-5 text-[#0f7a40]" />
-          <span dir="ltr">0599904143</span>
-        </WaLink>
-      </div>
+      <p className="mt-2 text-sm text-muted-foreground">
+        <span dir="ltr" className="font-bold text-foreground">
+          {localNumber(PRIMARY_WA)}
+        </span>{" "}
+        · نرد خلال ساعات العمل
+      </p>
     </section>
   );
 }
@@ -171,7 +156,7 @@ export function Footer() {
         </a>
       </p>
       <p className="mt-2 text-sm font-semibold text-foreground">
-        واتساب: <span dir="ltr">0532420360</span> · <span dir="ltr">0599904143</span>
+        واتساب: <span dir="ltr">{localNumber(PRIMARY_WA)}</span>
       </p>
       <p className="mt-2 text-xs leading-6 text-muted-foreground">
         خدمة تنظيمية مستقلة، والنماذج ببيانات افتراضية.

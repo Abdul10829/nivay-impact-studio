@@ -13,7 +13,7 @@ import {
   storeUrl,
   timeLeft,
   localNumber,
-  WA_LINES,
+  PRIMARY_WA,
   waUrl,
 } from "./studio";
 
@@ -45,12 +45,9 @@ describe("links", () => {
     expect(u.searchParams.get("utm_content")).toBe("quiz_result");
     expect(u.pathname.startsWith("/p538112779-")).toBe(true);
   });
-  it("opens WhatsApp on the main number with the message", () => {
-    expect(waUrl("أهلًا")).toBe(`https://wa.me/966532420360?text=${encodeURIComponent("أهلًا")}`);
-  });
-  it("offers both WhatsApp lines, first line first", () => {
-    expect(WA_LINES.map((l) => localNumber(l.number))).toEqual(["0532420360", "0599904143"]);
-    expect(waUrl("x", WA_LINES[1].number)).toBe("https://wa.me/966599904143?text=x");
+  it("opens WhatsApp on the one number with the message", () => {
+    expect(waUrl("أهلًا")).toBe(`https://wa.me/966599904143?text=${encodeURIComponent("أهلًا")}`);
+    expect(localNumber(PRIMARY_WA)).toBe("0599904143");
   });
   it("every store link is a full nivay.store address", () => {
     for (const s of [...Object.values(SERVICES), BUNDLE]) {

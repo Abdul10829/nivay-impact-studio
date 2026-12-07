@@ -1,6 +1,5 @@
 import { ArrowLeft } from "lucide-react";
 import { storeUrl } from "@/lib/studio";
-import { PRIMARY_WA, SECOND_WA } from "@/lib/studio";
 import { btnWa, SectionTitle, trackStore, WaIcon, WaLink } from "./common";
 
 const p = (id: number, slug: string) => `https://nivay.store/p${id}-${encodeURIComponent(slug)}`;
@@ -110,22 +109,13 @@ export function MoreServices() {
         <p className="mt-1 text-sm leading-7 text-foreground/85">
           تقرير، خطة، مبادرة، ملف لوكيلة أو قائدة، أو أي شي ثاني. أرسل لنا وش تحتاج ونسعّره لك.
         </p>
-        <div className="mt-4 grid gap-2">
+        <div className="mt-4">
           <WaLink
             place="special_order"
-            number={PRIMARY_WA}
             text="السلام عليكم، جيت من تيك توك وعندي طلب خاص: "
             className={btnWa}
           >
             <WaIcon /> اطلب طلبك الخاص واتساب
-          </WaLink>
-          <WaLink
-            place="special_order_second"
-            number={SECOND_WA}
-            text="السلام عليكم، جيت من تيك توك وعندي طلب خاص: "
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-[#0f7a40]"
-          >
-            <WaIcon className="size-4" /> أو على الرقم الثاني <span dir="ltr">0599904143</span>
           </WaLink>
         </div>
       </div>

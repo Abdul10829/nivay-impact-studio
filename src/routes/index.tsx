@@ -19,7 +19,6 @@ import { Apps, Contact, Faq, FAQS, Footer, Gift } from "@/components/studio/bott
 import { Floating } from "@/components/studio/Floating";
 import { MoreServices } from "@/components/studio/MoreServices";
 import { SectionTitle } from "@/components/studio/common";
-import { WaChooser } from "@/components/studio/WaChooser";
 
 const DESCRIPTION =
   "نيفاي ستوديو: خدمات وأدوات للمعلمين والمعلمات. جهّز ملف الإنجاز وتقرير قياس الأثر والمبادرة قبل التقييم، مع خصم 20٪ لزوار تيك توك.";
@@ -127,7 +126,6 @@ function LandingPage() {
       </main>
       <Footer />
       <Floating />
-      <WaChooser />
     </div>
   );
 }

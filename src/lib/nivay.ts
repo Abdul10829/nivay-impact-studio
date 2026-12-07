@@ -1,5 +1,5 @@
 /** Every order and inquiry button opens the smart assistant. */
-export const WHATSAPP_NUMBER = "966532420360";
+export const WHATSAPP_NUMBER = "966599904143";
 /** A person (the owner), when the assistant is not enough. */
 export const SUPPORT_NUMBER = WHATSAPP_NUMBER;
 /** Second line: the NIVAY smart assistant (instant replies around the clock, owner takes over when needed). */
