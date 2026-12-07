@@ -1,26 +1,19 @@
 import { useEffect, useState } from "react";
 import { MARKETING_CONSENT_KEY } from "@/lib/nivay";
 
-type ConsentChoice = "accepted" | "rejected" | null;
-
+// The panel never pops up by itself: it opens only from the footer's
+// privacy-settings link. Without a choice the TikTok Pixel stays off.
 export function AnalyticsConsent() {
-  const [choice, setChoice] = useState<ConsentChoice>(null);
+  const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(MARKETING_CONSENT_KEY);
-      if (saved === "accepted" || saved === "rejected") setChoice(saved);
-    } catch {
-      setError("تعذر حفظ اختيارك في هذا المتصفح؛ لن يتم تفعيل التحليلات.");
-    }
-
-    const openSettings = () => setChoice(null);
+    const openSettings = () => setOpen(true);
     window.addEventListener("nivay:privacy-settings", openSettings);
     return () => window.removeEventListener("nivay:privacy-settings", openSettings);
   }, []);
 
-  const choose = (next: Exclude<ConsentChoice, null>) => {
+  const choose = (next: "accepted" | "rejected") => {
     try {
       window.localStorage.setItem(MARKETING_CONSENT_KEY, next);
       window.location.reload();
@@ -29,7 +22,7 @@ export function AnalyticsConsent() {
     }
   };
 
-  if (choice === "accepted" || choice === "rejected") return null;
+  if (!open) return null;
 
   return (
     <aside
