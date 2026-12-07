@@ -1,5 +1,7 @@
 import {
   ArrowLeft,
+  Check,
+  X,
   Download,
   FileCheck2,
   Gift,
@@ -113,6 +115,99 @@ export function HowItWorks() {
         الدفع آمن داخل متجر نيفاي على سلة، ونبدأ العمل بعد ظهور الدفع مباشرة. لا نطلب كلمات مرور،
         ولا نحفظ أسماء الطلاب.
       </p>
+    </div>
+  );
+}
+
+/** Season bundle in Salla: 45 SAR instead of 58 (product 122780193). */
+const SEASON = {
+  url: "https://nivay.store/p122780193",
+  price: 45,
+  regular: 58,
+};
+
+export function SeasonBar() {
+  return (
+    <a
+      href={storeUrl(SEASON.url, "season_bar")}
+      target="_blank"
+      rel="noreferrer"
+      onClick={() => trackStore("season_bar", SEASON.price)}
+      className="block bg-primary px-4 py-2 text-center text-xs font-bold leading-6 text-primary-foreground hover:bg-primary/90 sm:text-sm"
+    >
+      باقة نهاية الفصل: محلل النتائج + تقرير الأثر بـ {SEASON.price} بدل {SEASON.regular} ر.س
+      <span className="ms-2 underline underline-offset-4">شوف الباقة</span>
+    </a>
+  );
+}
+
+const TRUST = [
+  { value: "+100", label: "عميل وعميلة طلبوا من متجرنا" },
+  { value: "سلة", label: "دفع آمن داخل متجر نيفاي" },
+  { value: "100%", label: "من بياناتك الحقيقية فقط" },
+  { value: "7 أيام", label: "تعديل مجاني بعد التسليم" },
+];
+
+export function TrustStrip() {
+  return (
+    <section aria-label="لماذا نيفاي" className="border-y bg-card px-4 py-5">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-4 text-center md:grid-cols-4">
+        {TRUST.map(({ value, label }) => (
+          <div key={label}>
+            <dt className="sr-only">{label}</dt>
+            <dd className="font-display text-2xl font-bold text-primary">{value}</dd>
+            <dd className="mt-0.5 text-xs leading-5 text-muted-foreground sm:text-sm">{label}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+const DIY = [
+  ["تدوّر قالبًا مناسبًا وتعدّل عليه", "تصميم مرتّب بهوية مدرستك"],
+  ["تحسب النسب وترسم الرسوم يدويًا", "نحسب النتائج من درجاتك ونراجعها"],
+  ["تجمع الشواهد وتسوي لها باركودات", "شواهدك مربوطة بباركود جاهز"],
+  ["تراجع التنسيق والصفحات أكثر من مرة", "ترسل بياناتك، وتستلم ملفك جاهزًا"],
+];
+
+export function DoItForYou() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <div className="rounded-2xl border bg-card p-5">
+        <p className="font-display text-lg font-bold text-muted-foreground">تسويه بنفسك</p>
+        <ul className="mt-3 space-y-2.5">
+          {DIY.map(([self]) => (
+            <li
+              key={self}
+              className="flex items-start gap-2 text-sm leading-6 text-muted-foreground"
+            >
+              <X className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
+              {self}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="rounded-2xl border-2 border-primary bg-card p-5 shadow-elegant">
+        <p className="font-display text-lg font-bold text-primary">نجهّزه عنك</p>
+        <ul className="mt-3 space-y-2.5">
+          {DIY.map(([, done]) => (
+            <li
+              key={done}
+              className="flex items-start gap-2 text-sm font-semibold leading-6 text-foreground"
+            >
+              <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              {done}
+            </li>
+          ))}
+        </ul>
+        <a
+          href="#services"
+          className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 font-bold text-primary-foreground hover:bg-primary/90"
+        >
+          خلّها علينا: اختر خدمتك
+        </a>
+      </div>
     </div>
   );
 }

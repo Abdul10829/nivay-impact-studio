@@ -25,7 +25,14 @@ import { Reveal } from "@/components/nivay/Reveal";
 import { Bundle, Milestones, PromotionCard, ServiceCards } from "@/components/studio/sections";
 import { MoreServices } from "@/components/studio/MoreServices";
 import { Hero } from "@/components/studio/Hero";
-import { FreeGifts, HowItWorks } from "@/components/studio/Extras";
+import {
+  DoItForYou,
+  FreeGifts,
+  HowItWorks,
+  SeasonBar,
+  TrustStrip,
+} from "@/components/studio/Extras";
+import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 
 const DESCRIPTION =
@@ -176,6 +183,7 @@ function LandingPage() {
 
   return (
     <main className="min-h-screen pb-28">
+      <SeasonBar />
       <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
           <a
@@ -224,6 +232,7 @@ function LandingPage() {
       </nav>
 
       <Hero />
+      <TrustStrip />
 
       <Section
         id="services"
@@ -255,6 +264,18 @@ function LandingPage() {
         description="كل نموذج يفتح كاملًا: قلّب صفحاته، وجرّب الرسوم والشواهد، واكتب اسمك على الغلاف. البيانات افتراضية للعرض."
       >
         <Samples onRequest={setRequestPreset} />
+      </Section>
+
+      <Section
+        id="why"
+        eyebrow="ليش «نجهّزه عنك»؟"
+        title="وقتك أثمن من التنسيق"
+        description="نفس بياناتك، بإخراج مختلف. اسحب الشريط وشوف الفرق، ثم قارن بنفسك."
+      >
+        <BeforeAfter />
+        <div className="mt-6">
+          <DoItForYou />
+        </div>
       </Section>
 
       <Section
