@@ -37,4 +37,11 @@ describe("studio page content", () => {
     );
     expect(offenders).toEqual([]);
   });
+
+  it("offers no free downloadable store products", () => {
+    const offenders = sourceFiles(join(__dirname, "..", "..")).filter((file) =>
+      /1029879372|961936258|#gift|ملفين مجانًا|FreeGifts/.test(readFileSync(file, "utf8")),
+    );
+    expect(offenders).toEqual([]);
+  });
 });

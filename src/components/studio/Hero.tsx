@@ -1,4 +1,4 @@
-import { BarChart3, FolderOpen, Gift, MousePointerClick, Target } from "lucide-react";
+import { BarChart3, FolderOpen, MousePointerClick, Target } from "lucide-react";
 import { CopyCode } from "@/components/nivay/Marketing";
 import { DocumentCover } from "@/components/nivay/DocumentCover";
 import { openSample } from "@/components/nivay/Samples";
@@ -111,12 +111,6 @@ export function Hero() {
               className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline"
             >
               متردد؟ ابدأ بتقرير قياس الأثر بـ {SERVICES.impact.price} ر.س
-            </a>
-            <a
-              href="#gift"
-              className="inline-flex min-h-11 items-center gap-1.5 text-secondary underline-offset-4 hover:underline"
-            >
-              <Gift className="size-4" aria-hidden="true" /> أو حمّل ملفين مجانًا
             </a>
           </div>
         </div>

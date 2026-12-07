@@ -25,13 +25,7 @@ import { Reveal } from "@/components/nivay/Reveal";
 import { Bundle, Milestones, PromotionCard, ServiceCards } from "@/components/studio/sections";
 import { MoreServices } from "@/components/studio/MoreServices";
 import { Hero } from "@/components/studio/Hero";
-import {
-  DoItForYou,
-  FreeGifts,
-  HowItWorks,
-  SeasonBar,
-  TrustStrip,
-} from "@/components/studio/Extras";
+import { DoItForYou, HowItWorks, SeasonBar, TrustStrip } from "@/components/studio/Extras";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
 
@@ -210,12 +204,6 @@ function LandingPage() {
               النماذج
             </a>
             <a
-              href="#gift"
-              className="hidden min-h-11 items-center text-foreground hover:text-primary sm:inline-flex"
-            >
-              ملفات مجانية
-            </a>
-            <a
               href="#faq"
               className="hidden min-h-11 items-center text-foreground hover:text-primary md:inline-flex"
             >
@@ -244,16 +232,6 @@ function LandingPage() {
         <div className="mt-6">
           <Bundle />
         </div>
-      </Section>
-
-      <Section
-        id="gift"
-        tone="mint"
-        eyebrow="ملفات مجانية للتحميل"
-        title="حمّل ملفين مجانًا من متجر نيفاي"
-        description="قائمة تنظيم ملف الإنجاز ونموذج خطة علاجية 1448، بسعر 0 ر.س في متجرنا. تضيفها للسلة وتحمّلها مباشرة."
-      >
-        <FreeGifts />
       </Section>
 
       <Section
