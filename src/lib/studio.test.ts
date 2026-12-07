@@ -12,6 +12,8 @@ import {
   SERVICES,
   storeUrl,
   timeLeft,
+  localNumber,
+  WA_LINES,
   waUrl,
 } from "./studio";
 
@@ -45,6 +47,15 @@ describe("links", () => {
   });
   it("opens WhatsApp on the main number with the message", () => {
     expect(waUrl("أهلًا")).toBe(`https://wa.me/966532420360?text=${encodeURIComponent("أهلًا")}`);
+  });
+  it("offers both WhatsApp lines, first line first", () => {
+    expect(WA_LINES.map((l) => localNumber(l.number))).toEqual(["0532420360", "0599904143"]);
+    expect(waUrl("x", WA_LINES[1].number)).toBe("https://wa.me/966599904143?text=x");
+  });
+  it("every store link is a full nivay.store address", () => {
+    for (const s of [...Object.values(SERVICES), BUNDLE]) {
+      expect(s.url.startsWith("https://nivay.store/p")).toBe(true);
+    }
   });
   it("store links point at the right products", () => {
     expect(SERVICES.portfolio.url).toContain("/p1663764573-");

@@ -1,6 +1,6 @@
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
-import { SECOND_WA, storeUrl } from "@/lib/studio";
+import { PRIMARY_WA, SECOND_WA, storeUrl } from "@/lib/studio";
 import { btnWa, SectionTitle, WaIcon, WaLink } from "./common";
 
 export function Gift() {
@@ -26,6 +26,8 @@ export function Gift() {
   );
 }
 
+export const ONE_HOME =
+  "https://nivay.one/?utm_source=tiktok&utm_medium=bio&utm_campaign=evaluation&utm_content=apps_one_title";
 const ONE_TRY =
   "https://nivay.one/impact?try=1&utm_source=tiktok&utm_medium=bio&utm_campaign=evaluation&utm_content=apps_one";
 const ONE_PLAN = storeUrl(
@@ -40,9 +42,16 @@ export function Apps() {
         <span id="apps-title">تطبيقنا</span>
       </SectionTitle>
       <div className="rounded-3xl bg-royal p-5 text-primary-foreground shadow-elegant">
-        <b className="font-display text-2xl" dir="ltr">
+        <a
+          href={ONE_HOME}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => ttqTrack("ClickButton", { content_name: "store_apps_one_title" })}
+          className="font-display text-2xl font-bold underline-offset-4 hover:underline"
+          dir="ltr"
+        >
           NIVAY ONE
-        </b>
+        </a>
         <p className="mt-1 leading-7 text-primary-foreground/90">
           من الدرجات إلى تقرير قياس الأثر والشاهد في ملف الأداء، بنفسك ومن جوالك.
         </p>
@@ -125,6 +134,7 @@ export function Contact() {
       <div className="mt-4 grid grid-cols-2 gap-2">
         <WaLink
           place="contact_first"
+          number={PRIMARY_WA}
           text={text}
           className="flex flex-col items-center gap-1 rounded-2xl border-2 border-[#0f7a40]/30 bg-card px-2 py-3 font-bold text-foreground"
         >

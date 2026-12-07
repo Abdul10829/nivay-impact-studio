@@ -23,7 +23,13 @@ export function trackStore(utm: string, price = 0) {
   });
 }
 
-/** Green WhatsApp link with a ready message. */
+export const WA_CHOOSE_EVENT = "nivay:wa-choose";
+export type WaChoice = { text: string; place: string };
+
+/**
+ * WhatsApp link with a ready message. With `number` it opens that line directly; without it,
+ * a tap offers both lines (the href stays on the first line for when scripts are off).
+ */
 export function WaLink({
   text,
   place,
@@ -46,7 +52,16 @@ export function WaLink({
       rel="noreferrer"
       aria-label={label}
       data-wa={place}
-      onClick={() => trackWa(place)}
+      onClick={(event) => {
+        if (number) {
+          trackWa(place);
+          return;
+        }
+        event.preventDefault();
+        window.dispatchEvent(
+          new CustomEvent<WaChoice>(WA_CHOOSE_EVENT, { detail: { text, place } }),
+        );
+      }}
       className={className}
     >
       {children}

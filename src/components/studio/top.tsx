@@ -208,6 +208,18 @@ export function Headline() {
           الأسعار
         </a>
       </div>
+      <a
+        href={ONE_HOME_TOP}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => ttqTrack("ClickButton", { content_name: "store_headline_one" })}
+        className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary underline underline-offset-4"
+      >
+        تطبيق <span dir="ltr">NIVAY ONE</span>: جرّبه مجانًا ←
+      </a>
     </div>
   );
 }
+
+const ONE_HOME_TOP =
+  "https://nivay.one/impact?try=1&utm_source=tiktok&utm_medium=bio&utm_campaign=evaluation&utm_content=headline_one";

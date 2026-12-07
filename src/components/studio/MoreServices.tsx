@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { storeUrl } from "@/lib/studio";
-import { SECOND_WA } from "@/lib/studio";
+import { PRIMARY_WA, SECOND_WA } from "@/lib/studio";
 import { btnWa, SectionTitle, trackStore, WaIcon, WaLink } from "./common";
 
 const p = (id: number, slug: string) => `https://nivay.store/p${id}-${encodeURIComponent(slug)}`;
@@ -113,6 +113,7 @@ export function MoreServices() {
         <div className="mt-4 grid gap-2">
           <WaLink
             place="special_order"
+            number={PRIMARY_WA}
             text="السلام عليكم، جيت من تيك توك وعندي طلب خاص: "
             className={btnWa}
           >
