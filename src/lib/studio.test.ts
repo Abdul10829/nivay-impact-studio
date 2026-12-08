@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  attributeStoreLink,
   afterCode,
   BUNDLE,
   checkerResult,
@@ -136,5 +137,27 @@ describe("checker wording", () => {
     const r = checkerResult(new Set(all));
     expect(r.message).toContain("ينقصك عنصر واحد: تحليل نتائج المتعلمين");
     expect(r.message).not.toContain("أهمها");
+  });
+});
+
+describe("attributeStoreLink", () => {
+  const link = storeUrl("https://nivay.store/p1", "card");
+  it("keeps TikTok when there is no referrer", () => {
+    expect(attributeStoreLink(link, {}, "")).toBe(link);
+    expect(attributeStoreLink(link, {}, "https://www.tiktok.com/@nivay")).toBe(link);
+  });
+  it("uses the visit's own UTM", () => {
+    const u = new URL(attributeStoreLink(link, { utm_source: "snapchat", utm_medium: "story" }));
+    expect(u.searchParams.get("utm_source")).toBe("snapchat");
+    expect(u.searchParams.get("utm_medium")).toBe("story");
+    expect(u.searchParams.get("utm_content")).toBe("card");
+  });
+  it("credits another site as a referral", () => {
+    const u = new URL(attributeStoreLink(link, {}, "https://www.google.com/"));
+    expect(u.searchParams.get("utm_source")).toBe("google.com");
+    expect(u.searchParams.get("utm_medium")).toBe("referral");
+  });
+  it("leaves other links alone", () => {
+    expect(attributeStoreLink("https://wa.me/1", { utm_source: "x" })).toBe("https://wa.me/1");
   });
 });

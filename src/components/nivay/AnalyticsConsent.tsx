@@ -11,15 +11,25 @@ export function AnalyticsConsent() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const onScroll = () => {
+      setOpen(true);
+      window.removeEventListener("scroll", onScroll);
+    };
     try {
       const saved = window.localStorage.getItem(MARKETING_CONSENT_KEY);
-      if (saved !== "accepted" && saved !== "rejected") setOpen(true);
+      if (saved !== "accepted" && saved !== "rejected") {
+        // Wait for the first scroll, so the line never covers the first screen's buttons.
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
     } catch {
       /* Storage blocked: stay closed, and the pixel stays off. */
     }
     const openSettings = () => setOpen(true);
     window.addEventListener("nivay:privacy-settings", openSettings);
-    return () => window.removeEventListener("nivay:privacy-settings", openSettings);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("nivay:privacy-settings", openSettings);
+    };
   }, []);
 
   const choose = (next: "accepted" | "rejected") => {
@@ -55,7 +65,7 @@ export function AnalyticsConsent() {
         onClick={() => choose("rejected")}
         className="min-h-9 shrink-0 rounded-full px-2 font-bold text-foreground hover:bg-muted"
       >
-        لا
+        رفض
       </button>
     </aside>
   );

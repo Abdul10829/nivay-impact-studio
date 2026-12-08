@@ -49,7 +49,7 @@ export function Checklist() {
       <div className="mt-6">
         <div className="mb-2 flex justify-between text-sm">
           <span>جاهزية ملفك</span>
-          <b>{pct}٪</b>
+          <b>{have.size ? `${pct}٪` : "—"}</b>
         </div>
         <div className="h-3 overflow-hidden rounded-full bg-muted">
           <div
@@ -58,9 +58,11 @@ export function Checklist() {
           />
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          {missing.length
-            ? `ينقصك ${missing.length} من ${ITEMS.length} عناصر، ولا تشيل هم، نكمّلها عنك.`
-            : "ملفك مكتمل! نقدر نرفعه لمستوى احترافي بهوية مدرستك."}
+          {!have.size
+            ? "اضغط على كل عنصر عندك، ونقول لك وش ينقص ملفك."
+            : missing.length
+              ? `ينقصك ${missing.length} من ${ITEMS.length} عناصر، ولا تشيل هم، نكمّلها عنك.`
+              : "ملفك مكتمل! نقدر نرفعه لمستوى احترافي بهوية مدرستك."}
         </p>
       </div>
       <a

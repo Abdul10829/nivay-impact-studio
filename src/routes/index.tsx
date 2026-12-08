@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -27,7 +27,8 @@ import { MoreServices } from "@/components/studio/MoreServices";
 import { Hero } from "@/components/studio/Hero";
 import { DoItForYou, HowItWorks, SeasonBar, TrustStrip } from "@/components/studio/Extras";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
-import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack } from "@/lib/nivay";
+import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack, visitCampaign } from "@/lib/nivay";
+import { attributeStoreLink } from "@/lib/studio";
 
 const DESCRIPTION =
   "نيفاي ستوديو مساحة رقمية للمعلمين والمعلمات في السعودية: أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات لإعداد الملفات والتقارير.";
@@ -55,7 +56,7 @@ const FAQS: [string, string][] = [
   ],
   [
     "هل أقدر أشوف نماذج قبل الطلب؟",
-    "نعم، افتح أي نموذج في قسم «نماذج من أعمال نيفاي» وتصفّح صفحاته كاملة، ثم اطلب عملًا مشابهًا.",
+    "نعم، افتح أي نموذج في قسم «تصفّح الملف قبل ما تطلبه» وتصفّح صفحاته كاملة، ثم اطلب عملًا مشابهًا.",
   ],
   [
     "هل يمكن طلب عمل مخصص؟",
@@ -124,6 +125,15 @@ export const Route = createFileRoute("/")({
 
 function Page() {
   const { offerActive } = Route.useLoaderData();
+  useEffect(() => {
+    // Rewrite a store link's source just before it opens (see attributeStoreLink).
+    const onClick = (event: MouseEvent) => {
+      const a = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (a) a.href = attributeStoreLink(a.href, visitCampaign(), document.referrer);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
   return (
     <OfferProvider initial={offerActive}>
       <GenderProvider>
@@ -266,6 +276,36 @@ function LandingPage() {
       </Section>
 
       <Section
+        id="tools"
+        tone="sky"
+        eyebrow="أدوات مجانية"
+        title="جرّب بنفسك، بدون تسجيل"
+        description="أدوات تقديرية للتجربة، لا تُرسل ولا تُحفظ نتائجها."
+      >
+        <div className="grid gap-3 md:grid-cols-2">
+          <ToolPanel title="محاكي قياس الأثر" Icon={BarChart3} track="فتح محاكي قياس الأثر">
+            <ImpactSimulator />
+          </ToolPanel>
+          <ToolPanel
+            title="فاحص جاهزية ملف الإنجاز"
+            Icon={CheckCircle2}
+            track="فتح فاحص جاهزية الملف"
+          >
+            <Checklist />
+          </ToolPanel>
+          <ToolPanel title="حاسبة توفير الوقت" Icon={Sparkles} track="فتح حاسبة توفير الوقت">
+            <TimeSaver />
+          </ToolPanel>
+          <ToolPanel title="محطات العام الدراسي" Icon={CalendarDays} track="فتح محطات العام">
+            <div className="grid gap-4">
+              <PromotionCard />
+              <Milestones />
+            </div>
+          </ToolPanel>
+        </div>
+      </Section>
+
+      <Section
         id="how"
         tone="sky"
         eyebrow="كيف نشتغل"
@@ -332,36 +372,6 @@ function LandingPage() {
               ما لقينا جوابًا مطابقًا. راسلنا على واتساب ونجاوبك.
             </p>
           )}
-        </div>
-      </Section>
-
-      <Section
-        id="tools"
-        tone="sky"
-        eyebrow="أدوات مجانية"
-        title="جرّب بنفسك، بدون تسجيل"
-        description="أدوات تقديرية للتجربة، لا تُرسل ولا تُحفظ نتائجها."
-      >
-        <div className="grid gap-3 md:grid-cols-2">
-          <ToolPanel title="محاكي قياس الأثر" Icon={BarChart3} track="فتح محاكي قياس الأثر">
-            <ImpactSimulator />
-          </ToolPanel>
-          <ToolPanel
-            title="فاحص جاهزية ملف الإنجاز"
-            Icon={CheckCircle2}
-            track="فتح فاحص جاهزية الملف"
-          >
-            <Checklist />
-          </ToolPanel>
-          <ToolPanel title="حاسبة توفير الوقت" Icon={Sparkles} track="فتح حاسبة توفير الوقت">
-            <TimeSaver />
-          </ToolPanel>
-          <ToolPanel title="محطات العام الدراسي" Icon={CalendarDays} track="فتح محطات العام">
-            <div className="grid gap-4">
-              <PromotionCard />
-              <Milestones />
-            </div>
-          </ToolPanel>
         </div>
       </Section>
 

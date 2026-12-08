@@ -19,6 +19,39 @@ export function storeUrl(base: string, content: string) {
   return url.toString();
 }
 
+type Campaign = Partial<Record<"utm_source" | "utm_medium" | "utm_campaign", string>>;
+
+/**
+ * Store links are built for the TikTok bio (tiktok/bio). At click time, a visit
+ * that came with its own UTM, or from another site, keeps its real source.
+ * A visit with no referrer stays TikTok: the bio link in the app sends none.
+ */
+export function attributeStoreLink(href: string, campaign: Campaign, referrer = "") {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return href;
+  }
+  if (url.hostname !== "nivay.store" || !url.searchParams.has("utm_source")) return href;
+  if (campaign.utm_source) {
+    url.searchParams.set("utm_source", campaign.utm_source);
+    url.searchParams.set("utm_medium", campaign.utm_medium || "referral");
+    if (campaign.utm_campaign) url.searchParams.set("utm_campaign", campaign.utm_campaign);
+    return url.toString();
+  }
+  let from = "";
+  try {
+    from = referrer ? new URL(referrer).hostname.replace(/^www\./, "") : "";
+  } catch {
+    /* A malformed referrer counts as none. */
+  }
+  if (!from || /tiktok\.com$/.test(from) || /(^|\.)nivay\.store$/.test(from)) return href;
+  url.searchParams.set("utm_source", from);
+  url.searchParams.set("utm_medium", "referral");
+  return url.toString();
+}
+
 export function waUrl(text: string, number = PRIMARY_WA) {
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
