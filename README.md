@@ -35,6 +35,10 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://nivay-impact-studio.lovable.app
 
+## Branch Lovable publishes
+
+Lovable tracks `claude/nivay-studio-follow-removal-ra8l51`, kept identical to `main`. Push every change to both.
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4ab7af29-3f29-4f27-ad58-30a16d2a5ec9).
