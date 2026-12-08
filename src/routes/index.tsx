@@ -28,7 +28,7 @@ import { Hero } from "@/components/studio/Hero";
 import { DoItForYou, HowItWorks, SeasonBar, TrustStrip } from "@/components/studio/Extras";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack, visitCampaign } from "@/lib/nivay";
-import { attributeStoreLink } from "@/lib/studio";
+import { attributeStoreLink, BUNDLE, SERVICES } from "@/lib/studio";
 
 const DESCRIPTION =
   "نيفاي ستوديو مساحة رقمية للمعلمين والمعلمات في السعودية: أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات لإعداد الملفات والتقارير.";
@@ -106,6 +106,19 @@ export const Route = createFileRoute("/")({
               sameAs: ["https://nivay.store", "https://nivay.one", "https://library.nivay.store"],
             },
             { "@type": "WebSite", name: "نيفاي ستوديو", url: STUDIO_URL, inLanguage: "ar-SA" },
+            ...[...Object.values(SERVICES), BUNDLE].map((service) => ({
+              "@type": "Product",
+              name: service.name,
+              description: service.line,
+              brand: { "@type": "Brand", name: "نيفاي NIVAY" },
+              offers: {
+                "@type": "Offer",
+                price: service.price,
+                priceCurrency: "SAR",
+                availability: "https://schema.org/InStock",
+                url: service.url,
+              },
+            })),
             {
               "@type": "FAQPage",
               mainEntity: FAQS.map(([question, answer]) => ({

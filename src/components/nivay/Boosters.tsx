@@ -41,57 +41,52 @@ export function Countdown() {
   );
 }
 
-export function hoursSaved(classes: number, files: number) {
-  return Math.round(classes * 0.25 + files * 3);
+/** Conservative: about 3 hours of formatting per file or report, over the semester. */
+export function hoursSaved(files: number) {
+  return files * 3;
 }
 
 export function TimeSaver() {
   const offer = useOffer();
   const { g } = useGender();
-  const [c, setC] = useState(24);
   const [f, setF] = useState(4);
-  const h = hoursSaved(c, f);
+  const h = hoursSaved(f);
   return (
     <div className="rounded-3xl border bg-card p-5 shadow-elegant sm:p-8">
       <div className="grid gap-6 md:grid-cols-2 md:items-center">
         <div className="space-y-5">
-          {(
-            [
-              ["عدد حصصك الأسبوعية", c, setC, 30],
-              ["عدد الملفات والتقارير المطلوبة", f, setF, 12],
-            ] as const
-          ).map(([l, v, s, max]) => (
-            <label key={l} className="block">
-              <div className="mb-1 flex justify-between text-sm">
-                <span>{l}</span>
-                <b className="text-secondary">{v}</b>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={max}
-                value={v}
-                onChange={(e) => s(+e.target.value)}
-                className="w-full accent-[var(--emerald)]"
-              />
-            </label>
-          ))}
+          {([["عدد الملفات والتقارير المطلوبة منك هذا الفصل", f, setF, 12]] as const).map(
+            ([l, v, s, max]) => (
+              <label key={l} className="block">
+                <div className="mb-1 flex justify-between text-sm">
+                  <span>{l}</span>
+                  <b className="text-secondary">{v}</b>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={max}
+                  value={v}
+                  onChange={(e) => s(+e.target.value)}
+                  className="w-full accent-[var(--emerald)]"
+                />
+              </label>
+            ),
+          )}
         </div>
         <div className="rounded-2xl bg-royal p-6 text-center text-primary-foreground">
           <div className="text-sm opacity-80">{t(g, "ستوفّر", "ستوفّرين")} تقريبًا</div>
           <div className="font-display text-6xl text-gold">{h}</div>
-          <div className="text-sm">
-            ساعة أسبوعيًا {t(g, "ترتاح", "ترتاحين")} فيها من أعباء التنسيق
-          </div>
+          <div className="text-sm">ساعة خلال الفصل {t(g, "ترتاح", "ترتاحين")} فيها من التنسيق</div>
           <p className="mt-3 text-xs opacity-75">
-            طريقة الحساب: ربع ساعة توثيق لكل حصة + 3 ساعات لكل تقرير أو ملف.
+            طريقة الحساب: نحو 3 ساعات تنسيق لكل ملف أو تقرير. تقدير تقريبي.
           </p>
         </div>
       </div>
       <a
         onClick={() => ttqTrack("Contact", { content_name: "طلب من حاسبة توفير الوقت" })}
         href={waLink(
-          `السلام عليكم نيفاي\nأبغى أوفر ${h} ساعة أسبوعيًا وأطلب ملفي${codeLine(offer)}`,
+          `السلام عليكم نيفاي\nأبغى أوفر ${h} ساعة هذا الفصل وأطلب ملفي${codeLine(offer)}`,
         )}
         target="_blank"
         rel="noreferrer"

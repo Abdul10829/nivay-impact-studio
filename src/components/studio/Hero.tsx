@@ -7,6 +7,7 @@ import type { SampleDocumentCoverPage } from "@/components/nivay/sample-types";
 import { useOffer } from "@/components/nivay/Offer";
 import { ttqTrack } from "@/lib/nivay";
 import { SERVICES } from "@/lib/studio";
+import { StoreLink } from "./common";
 
 const PICKS = [
   {
@@ -106,12 +107,16 @@ export function Hero() {
           </nav>
 
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
-            <a
-              href="#service-impact"
-              className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline"
+            <StoreLink
+              service={SERVICES.impact}
+              utm="hero_start"
+              className="inline-flex min-h-11 items-center rounded-full border-2 border-primary px-4 text-primary transition hover:bg-primary hover:text-primary-foreground"
             >
               متردد؟ ابدأ بتقرير قياس الأثر بـ {SERVICES.impact.price} ر.س
-            </a>
+            </StoreLink>
+            <span className="inline-flex min-h-11 items-center font-normal text-muted-foreground">
+              تعديل مجاني خلال 7 أيام من التسليم
+            </span>
           </div>
         </div>
 
