@@ -108,7 +108,7 @@ export const SERVICES: Record<Exclude<ServiceId, "bundle">, Service> = {
     emoji: "📊",
     name: "خدمة تقرير قياس أثر جاهز",
     line: "تقرير PDF لمادة واحدة من نتائج طلابك",
-    price: 29,
+    price: 39,
     url: slug(538112779, "خدمة-تقرير-قياس-أثر-جاهز-نجهّزه-عنك"),
     utm: "card_impact",
     points: [

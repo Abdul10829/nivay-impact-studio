@@ -6,12 +6,28 @@ import { btnWa, SectionTitle, trackStore, WaIcon, WaLink } from "./common";
 const p = (id: number, slug: string) => `https://nivay.store/p${id}-${encodeURIComponent(slug)}`;
 const img = (path: string) => `https://cdn.salla.sa/pQAXdX/${path}`;
 
-// Store products teachers order most (Salla orders, Oct–Dec 2026). Prices are the store's own.
-const ITEMS = [
+// Store products teachers order most (Salla orders, Oct–Dec 2026). Prices follow the store (catalog of 11 Dec 2026).
+const ITEMS: {
+  name: string;
+  price: number;
+  url: string;
+  image: string;
+  /** Shown on the card when the product has no photo. */
+  label?: string;
+  utm: string;
+}[] = [
+  {
+    name: "باقة الأثر والشواهد لمادة وحدة — نجهّزها عنك",
+    price: 79,
+    url: p(1278999305, "باقة-الأثر-والشواهد-نجهّزها-عنك"),
+    image: "",
+    label: "تقرير الأثر + الشواهد",
+    utm: "more_impact_bundle",
+  },
   {
     name: "تقريرا قياس أثر + الشواهد (صفّين)",
-    price: 60,
-    url: p(764667607, "تقرير-قياس-أثر-الشواهد-تقريرين"),
+    price: 89,
+    url: p(764667607, "تقرير-قياس-أثر-الشواهد-لصفّين-تقريرين"),
     image: img(
       "11f4288c-bddc-4c90-8749-6411130dc857-500x500-l0LA2Yv2seGTkfOetAHYvs4MpwHdPGoYT7OkzSbb.jpg",
     ),
@@ -36,8 +52,16 @@ const ITEMS = [
     utm: "more_lesson",
   },
   {
-    name: "قياس أثر البرامج المدرسية (للمدرسة)",
-    price: 300,
+    name: "قياس أثر البرامج المدرسية — الباقة المختصرة (حتى 3 برامج)",
+    price: 149,
+    url: "https://nivay.store/p1776751760",
+    image: "",
+    label: "حتى 3 برامج",
+    utm: "more_school_short",
+  },
+  {
+    name: "قياس أثر البرامج المدرسية — الكامل مع باركود الشواهد",
+    price: 299,
     url: p(561712267, "عرض-قياس-أثر-البرامج-المدرسية"),
     image: img(
       "0905b23e-54e7-459f-998c-baefd5a59c2a-500x500-MKSZjBHVaYXGfZqHOg9eqsiMJke0Z0vjHZgedAWN.jpg",
@@ -64,7 +88,7 @@ const ITEMS = [
   },
   {
     name: "تقرير قياس الأثر + الشواهد بالباركود",
-    price: 39,
+    price: 49,
     url: p(1439490958, "باقة-تقرير-قياس-الأثر-الشواهد-بالباركود-nivay"),
     image: img(
       "c5576583-120a-4033-9d84-ebf01625472f-500x500-HFrUet9szQRYCXHSt3pBMCQj6FNe1EcKbA8tfGL6.jpg",
@@ -82,9 +106,9 @@ const ITEMS = [
   },
   {
     name: "ملف إنجاز إبداعي بتصميم خاص",
-    price: 129,
+    price: 199,
     url: p(1092772250, "ملف-إنجاز-إبداعي-بتصميم-خاص-نجهّزه-عنك"),
-    image: "",
+    image: "/store-assets/creative-portfolio.png",
     utm: "more_creative_portfolio",
   },
   {
@@ -147,7 +171,7 @@ export function MoreServices() {
                 aria-hidden="true"
                 className="grid aspect-square w-full place-items-center bg-royal p-4 text-center font-display text-lg font-bold leading-7 text-primary-foreground"
               >
-                تصميم خاص باسمك
+                {item.label ?? "تصميم خاص باسمك"}
               </span>
             )}
             <span className="flex flex-1 flex-col p-3">

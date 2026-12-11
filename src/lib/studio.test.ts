@@ -21,10 +21,10 @@ import {
 describe("prices", () => {
   it("matches the store prices", () => {
     expect(SERVICES.portfolio.price).toBe(149);
-    expect(SERVICES.impact.price).toBe(29);
+    expect(SERVICES.impact.price).toBe(39);
     expect(SERVICES.initiative.price).toBe(149);
     expect(BUNDLE.price).toBe(299);
-    expect(SEPARATE_TOTAL).toBe(327);
+    expect(SEPARATE_TOTAL).toBe(337);
   });
   it("applies 20% and formats two decimals", () => {
     expect(sar(afterCode(149))).toBe("119.20");

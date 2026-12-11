@@ -4,7 +4,7 @@ export const WHATSAPP_NUMBER = "966599904143";
 export const SUPPORT_NUMBER = WHATSAPP_NUMBER;
 /** Second line: the NIVAY smart assistant (instant replies around the clock, owner takes over when needed). */
 export const ASSISTANT_NUMBER = WHATSAPP_NUMBER;
-export const IMPACT_REPORT_PRICE = 29;
+export const IMPACT_REPORT_PRICE = 39;
 export const TIKTOK_CODE = "TIKTOK20";
 export const TIKTOK_DISCOUNT = 0.2;
 // End of the TIKTOK20 offer on the studio page (Sunday 31 Jan 2027, Riyadh time).

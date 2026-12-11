@@ -13,7 +13,7 @@ import {
 } from "./nivay";
 
 describe("nivay rules", () => {
-  it("impact report costs 29 SAR", () => expect(IMPACT_REPORT_PRICE).toBe(29));
+  it("impact report costs 39 SAR", () => expect(IMPACT_REPORT_PRICE).toBe(39));
   it("TIKTOK20 takes 20% off", () => expect(discounted(100)).toBe(80));
   it("computes gain percent from pre/post", () => {
     const r = computeImpact(50, 80);

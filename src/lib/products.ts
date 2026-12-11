@@ -10,13 +10,13 @@ export const PRODUCTS: Product[] = [
   {
     name: "تقرير قياس أثر جاهز",
     desc: "من نتائج طلابك الحقيقية، PDF لمادة واحدة",
-    price: 29,
+    price: 39,
     url: "https://nivay.store/p538112779-%D8%AE%D8%AF%D9%85%D8%A9-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D9%82%D9%8A%D8%A7%D8%B3-%D8%A3%D8%AB%D8%B1-%D8%AC%D8%A7%D9%87%D8%B2-%D9%86%D8%AC%D9%87%D9%91%D8%B2%D9%87-%D8%B9%D9%86%D9%83",
   },
   {
     name: "تقرير قياس الأثر + الشواهد بالباركود",
     desc: "التقرير وملحق الشواهد في ملف واحد",
-    price: 39,
+    price: 49,
     url: "https://nivay.store/p1439490958-%D8%A8%D8%A7%D9%82%D8%A9-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D9%82%D9%8A%D8%A7%D8%B3-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1-%D8%A7%D9%84%D8%B4%D9%88%D8%A7%D9%87%D8%AF-%D8%A8%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-nivay",
   },
   {
@@ -34,13 +34,13 @@ export const PRODUCTS: Product[] = [
   {
     name: "تقريرا قياس أثر + الشواهد (صفّين)",
     desc: "مقارنة قبلي وبعدي ورسوم بيانية",
-    price: 60,
+    price: 89,
     url: "https://nivay.store/p764667607-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D9%82%D9%8A%D8%A7%D8%B3-%D8%A3%D8%AB%D8%B1-%D8%A7%D9%84%D8%B4%D9%88%D8%A7%D9%87%D8%AF-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%D9%8A%D9%86",
   },
   {
     name: "ملف إنجاز إبداعي بتصميم خاص",
     desc: "بالألوان والصيغة التي تختارها",
-    price: 129,
+    price: 199,
     url: "https://nivay.store/p1092772250-%D9%85%D9%84%D9%81-%D8%A5%D9%86%D8%AC%D8%A7%D8%B2-%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%AE%D8%A7%D8%B5-%D9%86%D8%AC%D9%87%D9%91%D8%B2%D9%87-%D8%B9%D9%86%D9%83",
   },
   {

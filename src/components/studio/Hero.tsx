@@ -6,8 +6,9 @@ import { SAMPLES } from "@/components/nivay/sample-data";
 import type { SampleDocumentCoverPage } from "@/components/nivay/sample-types";
 import { useOffer } from "@/components/nivay/Offer";
 import { ttqTrack } from "@/lib/nivay";
-import { SERVICES } from "@/lib/studio";
-import { StoreLink } from "./common";
+import { SERVICES, storeUrl } from "@/lib/studio";
+import { StoreLink, trackStore } from "./common";
+import { SEASON } from "./Extras";
 
 const PICKS = [
   {
@@ -118,6 +119,34 @@ export function Hero() {
               تعديل مجاني خلال 7 أيام من التسليم
             </span>
           </div>
+
+          <a
+            href={storeUrl(SEASON.url, "hero_season")}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackStore("hero_season", SEASON.price)}
+            className="mt-5 block rounded-3xl bg-royal p-5 text-primary-foreground shadow-elegant motion-safe:transition hover:-translate-y-0.5"
+          >
+            <span className="block text-xs font-bold opacity-85">
+              متاحة لين آخر يوم في الفصل ({SEASON.until})
+            </span>
+            <span className="mt-1 block font-display text-xl font-bold">
+              باقة نهاية الفصل الأول
+            </span>
+            <span className="mt-1 block text-sm leading-6 opacity-90">
+              محلل نتائج الطلاب + تقرير قياس الأثر لمادة وحدة
+            </span>
+            <span className="mt-3 flex items-center justify-between gap-3">
+              <span>
+                <b className="font-display text-2xl">{SEASON.price}</b>{" "}
+                <span className="text-sm">ر.س</span>{" "}
+                <s className="text-sm opacity-75">{SEASON.regular} ر.س</s>
+              </span>
+              <span className="inline-flex min-h-11 items-center rounded-full bg-primary-foreground px-4 text-sm font-bold text-primary">
+                اطلب الباقة
+              </span>
+            </span>
+          </a>
         </div>
 
         <CoverFan />

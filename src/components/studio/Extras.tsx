@@ -46,11 +46,14 @@ export function HowItWorks() {
   );
 }
 
-/** Season bundle in Salla: 45 SAR instead of 58 (product 122780193). */
-const SEASON = {
-  url: "https://nivay.store/p122780193",
-  price: 45,
-  regular: 58,
+/** Season bundle in Salla: 49 SAR instead of 68 (product 122780193), until the last school day. */
+export const SEASON = {
+  url: `https://nivay.store/p122780193-${encodeURIComponent(
+    "باقة-نهاية-الفصل-الأول-محلل-نتائج-الطلاب-تقرير-قياس-الأثر-nivay",
+  )}`,
+  price: 49,
+  regular: 68,
+  until: "الخميس 7 يناير",
 };
 
 export function SeasonBar() {
@@ -62,7 +65,8 @@ export function SeasonBar() {
       onClick={() => trackStore("season_bar", SEASON.price)}
       className="block bg-primary px-4 py-2 text-center text-xs font-bold leading-6 text-primary-foreground hover:bg-primary/90 sm:text-sm"
     >
-      باقة نهاية الفصل: محلل النتائج + تقرير الأثر بـ {SEASON.price} بدل {SEASON.regular} ر.س
+      باقة نهاية الفصل: محلل النتائج + تقرير الأثر بـ {SEASON.price} بدل {SEASON.regular} ر.س · لين
+      7 يناير
       <span className="ms-2 underline underline-offset-4">شوف الباقة</span>
     </a>
   );

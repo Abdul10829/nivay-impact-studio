@@ -13,7 +13,7 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("MoreServices", () => {
-  it("shows six store services first, then all twelve", () => {
+  it("shows six store services first, then all fourteen", () => {
     render(<MoreServices />);
     const storeLinks = () =>
       screen
@@ -21,7 +21,7 @@ describe("MoreServices", () => {
         .filter((link) => link.getAttribute("href")?.includes("nivay.store/p"));
     expect(storeLinks()).toHaveLength(6);
     fireEvent.click(screen.getByRole("button", { name: /عرض كل الخدمات/ }));
-    expect(storeLinks()).toHaveLength(12);
+    expect(storeLinks()).toHaveLength(14);
     for (const link of storeLinks()) {
       const url = new URL(link.getAttribute("href")!);
       expect(url.host).toBe("nivay.store");
