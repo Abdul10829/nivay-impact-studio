@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TtRouteImport } from './routes/tt'
 import { Route as SamplesIdRouteImport } from './routes/samples/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TtRoute = TtRouteImport.update({
+  id: '/tt',
+  path: '/tt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SamplesIdRoute = SamplesIdRouteImport.update({
@@ -25,27 +31,31 @@ const SamplesIdRoute = SamplesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/tt': typeof TtRoute
   '/samples/$id': typeof SamplesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/tt': typeof TtRoute
   '/samples/$id': typeof SamplesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/tt': typeof TtRoute
   '/samples/$id': typeof SamplesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/samples/$id'
+  fullPaths: '/' | '/tt' | '/samples/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/samples/$id'
-  id: '__root__' | '/' | '/samples/$id'
+  to: '/' | '/tt' | '/samples/$id'
+  id: '__root__' | '/' | '/tt' | '/samples/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TtRoute: typeof TtRoute
   SamplesIdRoute: typeof SamplesIdRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tt': {
+      id: '/tt'
+      path: '/tt'
+      fullPath: '/tt'
+      preLoaderRoute: typeof TtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/samples/$id': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TtRoute: TtRoute,
   SamplesIdRoute: SamplesIdRoute,
 }
 export const routeTree = rootRouteImport
