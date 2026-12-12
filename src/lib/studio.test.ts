@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   attributeStoreLink,
+  ar,
+  bundleSaving,
   afterCode,
   BUNDLE,
   checkerResult,
@@ -17,6 +19,16 @@ import {
   PRIMARY_WA,
   waUrl,
 } from "./studio";
+
+describe("bundle saving", () => {
+  it("shows the amount and the percent against the three services", () => {
+    expect(bundleSaving()).toEqual({ amount: 38, percent: 11 });
+  });
+  it("writes Arabic-Indic digits", () => expect(ar("149 و 7")).toBe("١٤٩ و ٧"));
+  it("gives every service an expected delivery time", () => {
+    for (const s of [...Object.values(SERVICES), BUNDLE]) expect(s.delivery).toMatch(/[٠-٩]/);
+  });
+});
 
 describe("prices", () => {
   it("matches the store prices", () => {
@@ -40,8 +52,8 @@ describe("prices", () => {
 describe("links", () => {
   it("adds the campaign tags", () => {
     const u = new URL(storeUrl(SERVICES.impact.url, "quiz_result"));
-    expect(u.searchParams.get("utm_source")).toBe("tiktok");
-    expect(u.searchParams.get("utm_medium")).toBe("bio");
+    expect(u.searchParams.get("utm_source")).toBe("direct");
+    expect(u.searchParams.get("utm_medium")).toBe("studio");
     expect(u.searchParams.get("utm_campaign")).toBe("evaluation");
     expect(u.searchParams.get("utm_content")).toBe("quiz_result");
     expect(u.pathname.startsWith("/p538112779-")).toBe(true);
@@ -142,9 +154,18 @@ describe("checker wording", () => {
 
 describe("attributeStoreLink", () => {
   const link = storeUrl("https://nivay.store/p1", "card");
-  it("keeps TikTok when there is no referrer", () => {
+  it("counts a visit with no source as direct", () => {
     expect(attributeStoreLink(link, {}, "")).toBe(link);
-    expect(attributeStoreLink(link, {}, "https://www.tiktok.com/@nivay")).toBe(link);
+    expect(new URL(link).searchParams.get("utm_source")).toBe("direct");
+  });
+  it("credits tiktok.com as TikTok", () => {
+    const u = new URL(attributeStoreLink(link, {}, "https://www.tiktok.com/@nivay"));
+    expect(u.searchParams.get("utm_source")).toBe("tiktok");
+  });
+  it("keeps a WhatsApp share visit as WhatsApp", () => {
+    const u = new URL(attributeStoreLink(link, { utm_source: "whatsapp", utm_medium: "share" }));
+    expect(u.searchParams.get("utm_source")).toBe("whatsapp");
+    expect(u.searchParams.get("utm_medium")).toBe("share");
   });
   it("uses the visit's own UTM", () => {
     const u = new URL(attributeStoreLink(link, { utm_source: "snapchat", utm_medium: "story" }));

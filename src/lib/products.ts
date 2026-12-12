@@ -78,7 +78,7 @@ export const PRODUCTS: Product[] = [
 export function storeLink(url: string, content: string) {
   return (
     url +
-    "?utm_source=tiktok&utm_medium=bio&utm_campaign=studio_page&utm_content=" +
+    "?utm_source=direct&utm_medium=studio&utm_campaign=studio_page&utm_content=" +
     encodeURIComponent(content)
   );
 }

@@ -8,7 +8,8 @@ export const PRIMARY_WA = "966599904143";
 /** Start of the second semester: Sunday 17 Jan 2027, 00:00 Riyadh (UTC+3). */
 export const SEMESTER_START = new Date("2027-01-17T00:00:00+03:00");
 
-export const UTM = { source: "tiktok", medium: "bio", campaign: "evaluation" } as const;
+/** Default tags on store links: a visit with no known source counts as direct. */
+export const UTM = { source: "direct", medium: "studio", campaign: "evaluation" } as const;
 
 export function storeUrl(base: string, content: string) {
   const url = new URL(base);
@@ -22,9 +23,10 @@ export function storeUrl(base: string, content: string) {
 type Campaign = Partial<Record<"utm_source" | "utm_medium" | "utm_campaign", string>>;
 
 /**
- * Store links are built for the TikTok bio (tiktok/bio). At click time, a visit
- * that came with its own UTM, or from another site, keeps its real source.
- * A visit with no referrer stays TikTok: the bio link in the app sends none.
+ * Store links are built as direct/studio. At click time they take the visit's real source:
+ * the visit's own UTM (carried onto the order link), TikTok for tiktok.com, another site as
+ * a referral, and direct when there is none. Links shared on WhatsApp carry
+ * utm_source=whatsapp, so those visits arrive with their own UTM.
  */
 export function attributeStoreLink(href: string, campaign: Campaign, referrer = "") {
   let url: URL;
@@ -46,7 +48,12 @@ export function attributeStoreLink(href: string, campaign: Campaign, referrer = 
   } catch {
     /* A malformed referrer counts as none. */
   }
-  if (!from || /tiktok\.com$/.test(from) || /(^|\.)nivay\.store$/.test(from)) return href;
+  if (!from || /(^|\.)nivay\.store$/.test(from)) return href;
+  if (/tiktok\.com$/.test(from)) {
+    url.searchParams.set("utm_source", "tiktok");
+    url.searchParams.set("utm_medium", "bio");
+    return url.toString();
+  }
   url.searchParams.set("utm_source", from);
   url.searchParams.set("utm_medium", "referral");
   return url.toString();
@@ -65,6 +72,11 @@ export function afterCode(price: number) {
   return Math.round(price * (1 - TIKTOK_DISCOUNT) * 100) / 100;
 }
 
+/** Western digits to Arabic-Indic ones for text the visitor reads: "149" -> "١٤٩". */
+export function ar(value: number | string) {
+  return String(value).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]!);
+}
+
 /** 119.2 -> "119.20", 149 -> "149" */
 export function sar(value: number) {
   return Number.isInteger(value) ? String(value) : value.toFixed(2);
@@ -81,6 +93,8 @@ export type Service = {
   price: number;
   url: string;
   utm: string;
+  /** Expected working days from the day the payment and all the data arrive. */
+  delivery: string;
   points: string[];
 };
 
@@ -95,6 +109,7 @@ export const SERVICES: Record<Exclude<ServiceId, "bundle">, Service> = {
     price: 149,
     url: "https://nivay.store/p1663764573-portfolio-done-for-you",
     utm: "card_portfolio",
+    delivery: "٣–٥ أيام عمل",
     points: [
       "العناصر الـ11 مرتبة بأوزانها الرسمية (9 عناصر بـ10٪ وعنصران بـ5٪)",
       "شاهد مؤرخ لكل عنصر من الفصلين، وليس الفصل الأول فقط",
@@ -111,6 +126,7 @@ export const SERVICES: Record<Exclude<ServiceId, "bundle">, Service> = {
     price: 39,
     url: slug(538112779, "خدمة-تقرير-قياس-أثر-جاهز-نجهّزه-عنك"),
     utm: "card_impact",
+    delivery: "١–٢ يوم عمل",
     points: [
       "اختبار قبلي وبعدي لنفس الطلاب ونفس المهارات",
       "متوسط كل اختبار ونسبة التحسن برسم بياني واضح",
@@ -127,6 +143,7 @@ export const SERVICES: Record<Exclude<ServiceId, "bundle">, Service> = {
     price: 149,
     url: slug(1305267236, "خدمة-مبادرة-كاملة-اختبارات-وتقرير-أثر-وشواهد-نجهّزه-عنك"),
     utm: "card_initiative",
+    delivery: "٥–٧ أيام عمل",
     points: [
       "مشكلة محددة من نتائج الفصل الأول أو مهارات نافس",
       "هدف قابل للقياس ومدة زمنية واضحة",
@@ -145,12 +162,19 @@ export const BUNDLE: Service = {
   price: 299,
   url: slug(136214682, "الباقة-الكاملة-ملف-الإنجاز-تقرير-قياس-الأثر-مبادرة-كاملة-نجهّزها-عنك"),
   utm: "bundle",
+  delivery: "٧–١٠ أيام عمل",
   points: ["ملف الإنجاز المهني", "تقرير قياس الأثر", "مبادرة بقبلي وبعدي وشواهد"],
 };
 
 /** Sum of the three services before any discount. */
 export const SEPARATE_TOTAL =
   SERVICES.portfolio.price + SERVICES.impact.price + SERVICES.initiative.price;
+
+/** What the bundle saves against ordering the three services one by one. */
+export function bundleSaving(final = BUNDLE.price) {
+  const amount = Math.round((SEPARATE_TOTAL - final) * 100) / 100;
+  return { amount, percent: Math.round((amount / SEPARATE_TOTAL) * 100) };
+}
 
 export function serviceById(id: ServiceId): Service {
   return id === "bundle" ? BUNDLE : SERVICES[id];

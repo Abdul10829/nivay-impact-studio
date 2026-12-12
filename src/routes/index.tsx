@@ -6,9 +6,6 @@ import {
   CalendarDays,
   CheckCircle2,
   ExternalLink,
-  FileCheck2,
-  FileText,
-  QrCode,
   Sparkles,
 } from "lucide-react";
 import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
@@ -22,10 +19,16 @@ import { GenderProvider } from "@/components/nivay/Gender";
 import { SmartBuilder } from "@/components/nivay/SmartBuilder";
 import { OfferProvider, useOffer } from "@/components/nivay/Offer";
 import { Reveal } from "@/components/nivay/Reveal";
-import { Bundle, Milestones, PromotionCard, ServiceCards } from "@/components/studio/sections";
+import {
+  Bundle,
+  Milestones,
+  PromotionCard,
+  SeasonCard,
+  ServiceCards,
+} from "@/components/studio/sections";
 import { MoreServices } from "@/components/studio/MoreServices";
 import { Hero } from "@/components/studio/Hero";
-import { DoItForYou, HowItWorks, SeasonBar, TrustStrip } from "@/components/studio/Extras";
+import { HowItWorks, TrustStrip } from "@/components/studio/Extras";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack, visitCampaign } from "@/lib/nivay";
 import { attributeStoreLink, BUNDLE, SERVICES } from "@/lib/studio";
@@ -41,11 +44,14 @@ const CODE_FAQ: [string, string] = [
 const FAQS: [string, string][] = [
   [
     "كيف أطلب خدمة؟",
-    "اختر الخدمة من المتجر وادفع، أو املأ نموذج الطلب هنا وأرسله لنا على واتساب لنتفق على التفاصيل قبل البدء.",
+    "اختر الخدمة من المتجر وادفع، أو املأ نموذج الطلب هنا وأرسله لنا على واتساب، ونراجع بياناتك ونبدأ أول ما تكتمل.",
   ],
-  ["متى أستلم طلبي؟", "نتفق معك على موعد التسليم عند تأكيد الطلب، حسب حجم طلبك، ونبدأ فور الدفع."],
+  [
+    "متى أستلم طلبي؟",
+    "المدة المتوقعة مكتوبة على كل خدمة، وتبدأ من يوم الدفع واكتمال بياناتك: تقرير قياس الأثر ١–٢ يوم عمل، ملف الإنجاز ٣–٥ أيام عمل، المبادرة الكاملة ٥–٧ أيام عمل، والباقة الكاملة ٧–١٠ أيام عمل.",
+  ],
   ["هل أرسل أسماء الطلاب؟", "لا. يكفي المتوسطات أو الدرجات بالأرقام أو الأحرف الأولى بدل الأسماء."],
-  ["هل يوجد تعديل؟", "نعم، تعديل مجاني خلال 7 أيام من التسليم."],
+  ["هل يوجد تعديل؟", "نعم، تعديل مجاني خلال ٧ أيام من التسليم."],
   [
     "هل أقدر أقسّط؟",
     "حاليًا الدفع في المتجر بمدى أو البطاقة الائتمانية أو Apple Pay، وما فيه تقسيط.",
@@ -200,7 +206,6 @@ function LandingPage() {
 
   return (
     <main className="min-h-screen pb-28">
-      <SeasonBar />
       <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
           <a
@@ -249,12 +254,22 @@ function LandingPage() {
         id="services"
         eyebrow="خدمات نيفاي ستوديو"
         title="نجهّز ملفك، وأنت تركّز على طلابك"
-        description="الأسعار والدفع في متجر نيفاي على سلة. نبدأ بعد الدفع مباشرة، والتعديل مجاني خلال 7 أيام."
+        description="كل خدمة مبنية على ما يطلبه التحقق. الدفع في متجر نيفاي على سلة، ونبدأ من يوم الدفع واكتمال بياناتك، والتعديل مجاني خلال ٧ أيام."
       >
+        <SeasonCard />
         <ServiceCards />
         <div className="mt-6">
           <Bundle />
         </div>
+      </Section>
+
+      <Section
+        id="testimonials"
+        eyebrow="آراء المعلمين والمعلمات"
+        title="آراء المعلمين والمعلمات"
+        description="كلمات وصلتنا بعد التسليم، ننشرها بإذن أصحابها وبدون أسماء."
+      >
+        <Testimonials />
       </Section>
 
       <Section
@@ -271,21 +286,12 @@ function LandingPage() {
         id="why"
         eyebrow="ليش «نجهّزه عنك»؟"
         title="وقتك أثمن من التنسيق"
-        description="نفس بياناتك، بإخراج مختلف. اسحب الشريط وشوف الفرق، ثم قارن بنفسك."
+        description="نفس بياناتك، بإخراج مختلف. اسحب الشريط وشوف الفرق، وبعدها ثلاث خطوات وملفك جاهز."
       >
         <BeforeAfter />
         <div className="mt-6">
-          <DoItForYou />
+          <HowItWorks />
         </div>
-      </Section>
-
-      <Section
-        id="testimonials"
-        eyebrow="آراء العملاء"
-        title="كلمات وصلتنا بعد التسليم"
-        description="رسائل حقيقية من معلمات تعاملن مع نيفاي، ننشرها بإذن أصحابها وبدون أسماء."
-      >
-        <Testimonials />
       </Section>
 
       <Section
@@ -316,16 +322,6 @@ function LandingPage() {
             </div>
           </ToolPanel>
         </div>
-      </Section>
-
-      <Section
-        id="how"
-        tone="sky"
-        eyebrow="كيف نشتغل"
-        title="ثلاث خطوات وملفك جاهز"
-        description="بدون تسجيل ولا تعقيد."
-      >
-        <HowItWorks />
       </Section>
 
       <Section
@@ -388,63 +384,21 @@ function LandingPage() {
         </div>
       </Section>
 
-      <Section
-        id="nivay-one"
-        eyebrow="التطبيق الرقمي"
-        title="NIVAY ONE: نظّم شغلك بنفسك"
-        description="تطبيق مستقل عن خدمات ستوديو، تجرّب فيه قياس الأثر وتحليل النتائج والشواهد بنفسك."
-      >
-        <div className="grid items-center gap-6 rounded-3xl border bg-card p-4 shadow-sm sm:p-6 md:grid-cols-2">
-          <img
-            src="/nivay-one-preview.jpg"
-            alt="لقطة من واجهة NIVAY ONE التجريبية لقياس الأثر؛ البيانات المعروضة توضيحية."
-            width="1280"
-            height="720"
-            loading="lazy"
-            decoding="async"
-            className="aspect-video w-full rounded-2xl object-cover ring-1 ring-border"
-          />
-          <div>
-            <ul className="grid grid-cols-2 gap-2 text-sm font-semibold text-foreground">
-              {[
-                ["قياس الأثر", BarChart3],
-                ["تحليل النتائج", FileText],
-                ["الشواهد وQR", QrCode],
-                ["ملف الأداء والخطط", FileCheck2],
-              ].map(([title, Icon]) => {
-                const FeatureIcon = Icon as typeof BarChart3;
-                return (
-                  <li
-                    key={title as string}
-                    className="flex items-center gap-2 rounded-xl bg-sky-blue/10 p-3"
-                  >
-                    <FeatureIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                    {title as string}
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <a
-                href="https://nivay.one/?try=1"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground"
-              >
-                جرّب التطبيق <ExternalLink className="size-4" aria-hidden="true" />
-              </a>
-              <a
-                href="https://nivay.one/upgrade"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center rounded-xl border px-4 text-sm font-bold text-foreground hover:border-primary"
-              >
-                الخطط والاشتراكات
-              </a>
-            </div>
-          </div>
-        </div>
-      </Section>
+      <div id="nivay-one" className="mx-auto max-w-6xl px-4 pb-6">
+        <a
+          href="https://nivay.one/?try=1"
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => ttqTrack("ClickButton", { content_name: "رابط NIVAY ONE" })}
+          className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border bg-card px-4 py-3 text-sm font-bold text-foreground hover:border-primary"
+        >
+          <span>
+            تبي تنظّم شغلك بنفسك؟ جرّب تطبيق NIVAY ONE{" "}
+            <span className="font-normal text-muted-foreground">(تطبيق مستقل، تجربة مجانية)</span>
+          </span>
+          <ExternalLink className="size-4 shrink-0 text-primary" aria-hidden="true" />
+        </a>
+      </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-8">
         <Reveal>

@@ -16,7 +16,7 @@ const STEPS = [
   {
     Icon: FileCheck2,
     title: "استلم ملفك",
-    text: "يصلك PDF مرتّب باسمك، والتعديل مجاني خلال 7 أيام من التسليم.",
+    text: "يصلك PDF مرتّب باسمك في المدة المكتوبة على كل خدمة، والتعديل مجاني خلال ٧ أيام من التسليم.",
   },
 ];
 
@@ -53,7 +53,7 @@ export const SEASON = {
   )}`,
   price: 49,
   regular: 68,
-  until: "الخميس 7 يناير",
+  until: "الخميس ٧ يناير",
 };
 
 export function SeasonBar() {
@@ -73,10 +73,10 @@ export function SeasonBar() {
 }
 
 const TRUST = [
-  { value: "+100", label: "عميل وعميلة طلبوا من متجرنا" },
+  { value: "واتساب", label: "نتابع طلبك معك مباشرة" },
   { value: "سلة", label: "دفع آمن داخل متجر نيفاي" },
   { value: "بياناتك", label: "كل رقم من بياناتك الحقيقية فقط" },
-  { value: "7 أيام", label: "تعديل مجاني بعد التسليم" },
+  { value: "٧ أيام", label: "تعديل مجاني بعد التسليم" },
 ];
 
 export function TrustStrip() {

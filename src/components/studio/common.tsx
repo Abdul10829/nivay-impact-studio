@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ttqTrack } from "@/lib/nivay";
-import { afterCode, sar, storeUrl, waUrl, type Service } from "@/lib/studio";
+import { afterCode, ar, sar, storeUrl, waUrl, type Service } from "@/lib/studio";
 import { useOffer } from "@/components/nivay/Offer";
 
 export function WaIcon({ className = "size-5" }: { className?: string }) {
@@ -87,17 +87,17 @@ export function Price({ price, size = "lg" }: { price: number; size?: "lg" | "md
   if (!offer) {
     return (
       <p className={`font-display font-bold text-foreground ${big}`}>
-        {sar(price)} <span className="text-base">ر.س</span>
+        {ar(sar(price))} <span className="text-base">ر.س</span>
       </p>
     );
   }
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <s className="text-base text-muted-foreground" aria-label={`السعر قبل الخصم ${price} ريال`}>
-        {sar(price)} ر.س
+        {ar(sar(price))} ر.س
       </s>
       <span className={`font-display font-bold text-primary ${big} tabular-nums`}>
-        {sar(afterCode(price))} <span className="text-base">ر.س</span>
+        {ar(sar(afterCode(price)))} <span className="text-base">ر.س</span>
       </span>
       <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
         بعد الكود

@@ -1,26 +1,47 @@
 import { ArrowLeft, BarChart3, CheckCircle2, Eye, FolderOpen, Package, Target } from "lucide-react";
 import { openSample } from "@/components/nivay/Samples";
-import { afterCode, BUNDLE, SEPARATE_TOTAL, SERVICES, sar, type Service } from "@/lib/studio";
+import {
+  afterCode,
+  ar,
+  BUNDLE,
+  bundleSaving,
+  SEPARATE_TOTAL,
+  SERVICES,
+  sar,
+  storeUrl,
+  type Service,
+} from "@/lib/studio";
+import { SEASON } from "./Extras";
 import { useOffer } from "@/components/nivay/Offer";
-import { btnPrimary, card, Price, SectionTitle, StoreLink, WaIcon, WaLink } from "./common";
+import {
+  btnPrimary,
+  card,
+  Price,
+  SectionTitle,
+  StoreLink,
+  trackStore,
+  WaIcon,
+  WaLink,
+} from "./common";
 
 export function PromotionCard() {
   return (
     <section className="rounded-3xl bg-royal p-5 text-primary-foreground shadow-elegant">
       <h2 className="font-display text-xl font-bold">تقييمك هذا العام يدخل في ترقيتك</h2>
       <p className="mt-2 leading-8 text-primary-foreground/90">
-        الترقية تشترط تقييم أداء لا يقل عن «جيد جدًا» في آخر 3 سنوات. خلّ ملفك جاهز قبل التقييم،
-        وركّز أنت على طلابك.
+        الترقية إلى معلم متقدم أو خبير تشترط ألا يقل تقويم الأداء الوظيفي في آخر ٣ سنوات عن «جيد
+        جدًا». خلّ ملفك جاهز قبل التقييم، وركّز أنت على طلابك.
       </p>
     </section>
   );
 }
 
+// Semester dates: Ministry calendar 1448 (mid-year break ends Sat 16 Jan 2027, year ends Thu 24 Jun 2027).
 const MILESTONES = [
-  ["17 يناير", "بداية الفصل", "ابنِ خطتك العلاجية على نتائج الفصل الأول"],
-  ["أبريل", "اختبارات نافس", "3 و6 ابتدائي و3 متوسط (رياضيات، علوم، قراءة)"],
-  ["أبريل–مايو", "التقييم الذاتي ثم تقييم المدير في فارس", "ملفك لازم يكون جاهز قبلها"],
-  ["24 يونيو", "نهاية العام الدراسي", ""],
+  ["الأحد ١٧ يناير", "بداية الفصل الثاني", "ابنِ خطتك العلاجية على نتائج الفصل الأول"],
+  ["أبريل (متوقع)", "اختبارات نافس", "٣ و٦ ابتدائي و٣ متوسط (رياضيات، علوم، قراءة)"],
+  ["أبريل–مايو (متوقع)", "التقييم الذاتي ثم تقييم المدير في فارس", "ملفك لازم يكون جاهز قبلها"],
+  ["الخميس ٢٤ يونيو", "نهاية العام الدراسي", ""],
 ] as const;
 
 export function Milestones() {
@@ -82,13 +103,13 @@ function ServiceCard({ service }: { service: Service }) {
       <p className="mt-1 text-sm leading-7 text-muted-foreground">{service.line}</p>
       <p className="mt-4 flex items-center gap-2 text-sm font-bold leading-7 text-foreground">
         <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden="true" />
-        مبني على ما يطلبه التحقق، ويشمل:
+        يشمل:
       </p>
       <ol className="mt-2 space-y-2">
         {service.points.map((point, index) => (
           <li key={point} className="flex gap-2.5 text-sm leading-7 text-foreground">
             <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-              {index + 1}
+              {ar(index + 1)}
             </span>
             <span>{point}</span>
           </li>
@@ -103,6 +124,9 @@ function ServiceCard({ service }: { service: Service }) {
       </button>
       <div className="mt-auto pt-4">
         <Price price={service.price} />
+        <p className="mt-1 text-sm font-semibold text-muted-foreground">
+          التسليم المتوقع: {service.delivery} من اكتمال بياناتك
+        </p>
       </div>
       <div className="mt-3 grid gap-2">
         <StoreLink service={service} utm={service.utm} className={btnPrimary}>
@@ -120,6 +144,39 @@ function ServiceCard({ service }: { service: Service }) {
   );
 }
 
+/** The season bundle, moved here from the top bar and the hero. */
+export function SeasonCard() {
+  return (
+    <a
+      href={storeUrl(SEASON.url, "season_card")}
+      target="_blank"
+      rel="noreferrer"
+      onClick={() => trackStore("season_card", SEASON.price)}
+      className="mb-4 flex flex-col gap-3 rounded-3xl bg-royal p-5 text-primary-foreground shadow-elegant motion-safe:transition hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <span>
+        <span className="block text-xs font-bold opacity-85">
+          عرض موسمي لين آخر يوم في الفصل ({SEASON.until})
+        </span>
+        <span className="mt-1 block font-display text-xl font-bold">باقة نهاية الفصل الأول</span>
+        <span className="mt-1 block text-sm leading-6 opacity-90">
+          محلل نتائج الطلاب + تقرير قياس الأثر لمادة وحدة
+        </span>
+      </span>
+      <span className="flex items-center justify-between gap-4">
+        <span>
+          <b className="font-display text-2xl">{ar(SEASON.price)}</b>{" "}
+          <span className="text-sm">ر.س</span>{" "}
+          <s className="text-sm opacity-75">{ar(SEASON.regular)} ر.س</s>
+        </span>
+        <span className="inline-flex min-h-11 items-center rounded-full bg-primary-foreground px-4 text-sm font-bold text-primary">
+          اطلب الباقة
+        </span>
+      </span>
+    </a>
+  );
+}
+
 export function ServiceCards() {
   return (
     <div className="grid gap-4 md:grid-cols-3">
@@ -133,7 +190,7 @@ export function ServiceCards() {
 export function Bundle() {
   const offer = useOffer();
   const final = offer ? afterCode(BUNDLE.price) : BUNDLE.price;
-  const saving = Math.round((SEPARATE_TOTAL - final) * 100) / 100;
+  const saving = bundleSaving(final);
   return (
     <section
       id="bundle"
@@ -167,18 +224,31 @@ export function Bundle() {
           </ul>
         </div>
         <div className="md:min-w-72">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <s className="text-base text-muted-foreground">{SEPARATE_TOTAL} ر.س</s>
-            <span className="font-display text-3xl font-bold tabular-nums text-primary">
-              {sar(final)} <span className="text-base">ر.س</span>
+          <dl className="grid gap-1.5 rounded-2xl bg-muted/60 p-3 text-sm">
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted-foreground">لو طلبتها منفصلة</dt>
+              <dd>
+                <s className="text-muted-foreground">{ar(SEPARATE_TOTAL)} ر.س</s>
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="font-bold text-foreground">بالباقة{offer ? " بعد الكود" : ""}</dt>
+              <dd className="font-display text-2xl font-bold tabular-nums text-primary">
+                {ar(sar(final))} <span className="text-base">ر.س</span>
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-[#0f7a40]">
+            <span className="rounded-full bg-[#0f7a40]/10 px-2.5 py-0.5">
+              توفّر {ar(sar(saving.amount))} ر.س
             </span>
-            {offer && (
-              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
-                بعد الكود
-              </span>
-            )}
-          </div>
-          <p className="mt-1 text-sm font-bold text-[#0f7a40]">توفّر {sar(saving)} ر.س</p>
+            <span className="rounded-full bg-[#0f7a40]/10 px-2.5 py-0.5">
+              يعني {ar(saving.percent)}٪ أقل
+            </span>
+          </p>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            طلب واحد ودفعة واحدة للخدمات الثلاث بدل ثلاث طلبات. التسليم المتوقع: {BUNDLE.delivery}.
+          </p>
           <StoreLink service={BUNDLE} utm="bundle" className={`${btnPrimary} mt-4 w-full`}>
             اطلب الباقة <ArrowLeft className="size-4" aria-hidden="true" />
           </StoreLink>

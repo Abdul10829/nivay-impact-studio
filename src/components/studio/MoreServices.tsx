@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { storeUrl } from "@/lib/studio";
+import { ar, storeUrl } from "@/lib/studio";
 import { btnWa, SectionTitle, trackStore, WaIcon, WaLink } from "./common";
 
 const p = (id: number, slug: string) => `https://nivay.store/p${id}-${encodeURIComponent(slug)}`;
@@ -180,7 +180,7 @@ export function MoreServices() {
               </span>
               <span className="mt-2 flex items-center justify-between">
                 <b className="font-display text-lg text-primary">
-                  {item.price} <span className="text-xs">ر.س</span>
+                  {ar(item.price)} <span className="text-xs">ر.س</span>
                 </b>
                 <ArrowLeft className="size-4 text-primary" aria-hidden="true" />
               </span>
@@ -195,7 +195,7 @@ export function MoreServices() {
           onClick={() => setShowAll(true)}
           className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-primary bg-card px-4 font-bold text-primary hover:bg-primary/5"
         >
-          عرض كل الخدمات ({ITEMS.length})
+          عرض كل الخدمات ({ar(ITEMS.length)})
         </button>
       )}
 
