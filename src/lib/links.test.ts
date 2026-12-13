@@ -19,10 +19,10 @@ describe("store links", () => {
       utm_content: "hero",
     });
   });
-  it("count a visit without tags as studio/web with the season's campaign", () => {
+  it("count a visit without tags as direct/studio with the season's campaign", () => {
     expect(tags(storeUrl(1, {}, "f2_1448", "x"))).toEqual({
-      utm_source: "studio",
-      utm_medium: "web",
+      utm_source: "direct",
+      utm_medium: "studio",
       utm_campaign: "f2_1448",
       utm_content: "x",
     });

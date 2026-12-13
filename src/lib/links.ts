@@ -5,13 +5,13 @@ export type Campaign = Partial<Record<"utm_source" | "utm_medium" | "utm_campaig
 
 /**
  * The visit's own tags pass through as they came. A visit with no source counts as
- * studio/web, and the season fills in a missing campaign.
+ * direct/studio, and the season fills in a missing campaign.
  */
 export function visitTags(campaign: Campaign, season: SeasonId) {
   const tagged = Boolean(campaign.utm_source);
   return {
-    utm_source: campaign.utm_source || "studio",
-    utm_medium: (tagged && campaign.utm_medium) || "web",
+    utm_source: campaign.utm_source || "direct",
+    utm_medium: tagged ? campaign.utm_medium || "web" : "studio",
     utm_campaign: (tagged && campaign.utm_campaign) || season,
   };
 }
