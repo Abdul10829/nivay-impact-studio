@@ -36,7 +36,7 @@ import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack, visitCampaign } from 
 import { attributeStoreLink, BUNDLE, isSeasonActive, SERVICES } from "@/lib/studio";
 
 const DESCRIPTION =
-  "نيفاي ستوديو مساحة رقمية للمعلمين والمعلمات في السعودية: أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات لإعداد الملفات والتقارير.";
+  "تقارير قياس الأثر وملفات الإنجاز نجهّزها عنك من بياناتك الحقيقية، وأدوات جاهزة لتحليل النتائج، للمعلم والمعلمة في السعودية.";
 
 const CODE_FAQ: [string, string] = [
   `كيف أستخدم كود ${TIKTOK_CODE}؟`,

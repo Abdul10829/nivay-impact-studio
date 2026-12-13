@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات رقمية لإعداد الملفات والتقارير للمعلمين والمعلمات في السعودية.",
+          "تقارير قياس الأثر وملفات الإنجاز نجهّزها عنك من بياناتك الحقيقية، للمعلم والمعلمة في السعودية.",
       },
       { name: "robots", content: "index,follow" },
       { property: "og:title", content: "نيفاي ستوديو | أدوات رقمية للمعلمين" },

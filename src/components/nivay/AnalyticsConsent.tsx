@@ -48,7 +48,7 @@ export function AnalyticsConsent() {
     <aside
       role="region"
       aria-label="اختيارات التحليلات"
-      className="fixed inset-x-2 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[70] mx-auto flex max-w-xl items-center gap-2 rounded-full border bg-card/95 py-1.5 pe-1.5 ps-4 text-xs shadow-lg backdrop-blur sm:bottom-5"
+      className="fixed inset-x-2 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[70] mx-auto flex max-w-xl items-center gap-2 rounded-full border bg-card/95 py-1.5 pe-1.5 ps-4 text-xs shadow-lg backdrop-blur sm:bottom-28 lg:bottom-5"
     >
       <p className="min-w-0 flex-1 leading-5 text-muted-foreground">
         {error || "نستخدم تحليلات تيك توك لتحسين إعلاناتنا، بعد موافقتك فقط."}
