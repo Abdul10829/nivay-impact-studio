@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ar, couponActive, daysWord, seasonAt, seasonProduct, timeLeft } from "./season";
+import { ar, couponActive, daysWord, seasonAt, seasonProduct, stationAt, timeLeft } from "./season";
 
 const at = (date: string) => Date.parse(`${date}+03:00`);
 
@@ -10,7 +10,8 @@ describe("season by Riyadh date", () => {
     ["2027-01-08T00:00:00", "f2_1448", 538112779],
     ["2027-02-28T23:59:59", "f2_1448", 538112779],
     ["2027-03-01T00:00:00", "nafs1448", 1346502741],
-    ["2027-06-01T00:00:00", "nafs1448", 1346502741],
+    ["2027-04-30T23:59:59", "nafs1448", 1346502741],
+    ["2027-05-01T00:00:00", "taqyeem1448", 538112779],
   ])("%s shows %s", (date, id, productId) => {
     const season = seasonAt(at(date), null);
     expect(season.id).toBe(id);
@@ -44,5 +45,17 @@ describe("countdown", () => {
   it("writes days in Arabic", () => {
     expect([1, 2, 5, 25].map(daysWord)).toEqual(["يوم", "يومين", "٥ أيام", "٢٥ يوم"]);
     expect(ar("4.8")).toBe("٤٫٨");
+  });
+});
+
+describe("year map", () => {
+  const at = (day: string) => stationAt(Date.parse(`${day}+03:00`));
+  it("lights the station of the Riyadh day, first and last days included", () => {
+    expect(at("2026-12-13T12:00:00")).toBe(0);
+    expect(at("2027-01-16T23:30:00")).toBe(0);
+    expect(at("2027-01-17T00:30:00")).toBe(1);
+    expect(at("2027-03-01T00:00:00")).toBe(2);
+    expect(at("2027-06-24T23:59:00")).toBe(3);
+    expect(at("2027-06-25T00:00:00")).toBe(-1);
   });
 });

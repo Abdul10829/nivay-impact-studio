@@ -5,13 +5,13 @@ import { Hero, TopStrip } from "@/components/home/Hero";
 import { Samples } from "@/components/home/Samples";
 import {
   Faq,
-  FinalCta,
   Floating,
+  FreeTools,
   HowItWorks,
   MainCards,
-  Milestones,
   MoreLists,
   Reviews,
+  YearMap,
 } from "@/components/home/Sections";
 import { SiteProvider } from "@/components/home/site";
 import { STUDIO_URL } from "@/lib/nivay";
@@ -87,14 +87,14 @@ function Page() {
       <TopStrip />
       <Hero />
       <main>
-        <Reviews />
-        <HowItWorks />
+        <YearMap />
         <MainCards />
         <Samples />
+        <HowItWorks />
+        <FreeTools />
         <MoreLists />
-        <Milestones />
+        <Reviews />
         <Faq />
-        <FinalCta />
       </main>
       <Footer />
       <Floating />

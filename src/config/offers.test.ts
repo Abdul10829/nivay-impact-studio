@@ -5,7 +5,7 @@ import {
   FAQS,
   FIRST_ROW,
   FORCE_SEASON,
-  MILESTONES,
+  FREE_TOOLS,
   MORE_SERVICES,
   PREVIEW_DATE,
   product,
@@ -13,6 +13,7 @@ import {
   READY_TOOLS,
   REVIEWS,
   SEASONS,
+  YEAR_MAP,
   type Product,
 } from "./offers";
 
@@ -74,7 +75,8 @@ describe("copy rules", () => {
     const texts = [
       ...all.flatMap((p) => [p.name, p.line, p.delivery ?? ""]),
       ...SEASONS.flatMap((s) => [s.headline, s.strip, s.promise, s.metaTitle, s.metaDescription]),
-      ...MILESTONES.flatMap((m) => [m.when, m.title, m.text]),
+      ...YEAR_MAP.flatMap((m) => [m.when, m.title, m.need]),
+      ...FREE_TOOLS.flatMap((t) => [t.title, t.text]),
       ...REVIEWS.flatMap((r) => [r.text, r.who, r.source]),
       ...FAQS.flat(),
     ];
