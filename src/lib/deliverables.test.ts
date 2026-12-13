@@ -12,7 +12,7 @@ describe("deliverables", () => {
       impactEvidence: 49,
       impactAdvanced: 79,
       impactTwo: 89,
-      portfolio: 149,
+      portfolio: 99,
       creative: 199,
       initiative: 149,
       initiativeFile: 69,

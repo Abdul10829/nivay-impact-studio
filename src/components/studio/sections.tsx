@@ -160,7 +160,7 @@ export function SeasonCard() {
         </span>
         <span className="mt-1 block font-display text-xl font-bold">باقة نهاية الفصل الأول</span>
         <span className="mt-1 block text-sm leading-6 opacity-90">
-          محلل نتائج الطلاب + تقرير قياس الأثر لمادة وحدة
+          محلل نتائج الطلاب + تقرير قياس الأثر + خطة علاجية لفصلك
         </span>
       </span>
       <span className="flex items-center justify-between gap-4">
@@ -190,16 +190,18 @@ export function ServiceCards() {
 export function Bundle() {
   const offer = useOffer();
   const final = offer ? afterCode(BUNDLE.price) : BUNDLE.price;
-  const saving = bundleSaving(final);
+  const saving = bundleSaving();
   return (
     <section
       id="bundle"
       className="relative scroll-mt-20 rounded-3xl border-2 border-primary bg-card p-5 shadow-elegant"
       aria-labelledby="bundle-title"
     >
-      <span className="absolute -top-3.5 left-5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
-        الأوفر
-      </span>
+      {saving && (
+        <span className="absolute -top-3.5 left-5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+          الأوفر
+        </span>
+      )}
       <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
         <div>
           <h2
@@ -225,12 +227,16 @@ export function Bundle() {
         </div>
         <div className="md:min-w-72">
           <dl className="grid gap-1.5 rounded-2xl bg-muted/60 p-3 text-sm">
-            <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">لو طلبتها منفصلة</dt>
-              <dd>
-                <s className="text-muted-foreground">{ar(SEPARATE_TOTAL)} ر.س</s>
-              </dd>
-            </div>
+            {saving && (
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">لو طلبتها منفصلة</dt>
+                <dd>
+                  <s className="text-muted-foreground">
+                    {ar(sar(offer ? afterCode(SEPARATE_TOTAL) : SEPARATE_TOTAL))} ر.س
+                  </s>
+                </dd>
+              </div>
+            )}
             <div className="flex justify-between gap-3">
               <dt className="font-bold text-foreground">بالباقة{offer ? " بعد الكود" : ""}</dt>
               <dd className="font-display text-2xl font-bold tabular-nums text-primary">
@@ -238,14 +244,16 @@ export function Bundle() {
               </dd>
             </div>
           </dl>
-          <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-[#0f7a40]">
-            <span className="rounded-full bg-[#0f7a40]/10 px-2.5 py-0.5">
-              توفّر {ar(sar(saving.amount))} ر.س
-            </span>
-            <span className="rounded-full bg-[#0f7a40]/10 px-2.5 py-0.5">
-              يعني {ar(saving.percent)}٪ أقل
-            </span>
-          </p>
+          {saving && (
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-[#0f7a40]">
+              <span className="rounded-full bg-[#0f7a40]/10 px-2.5 py-0.5">
+                توفّر {ar(sar(offer ? afterCode(saving.amount) : saving.amount))} ر.س
+              </span>
+              <span className="rounded-full bg-[#0f7a40]/10 px-2.5 py-0.5">
+                يعني {ar(saving.percent)}٪ أقل
+              </span>
+            </p>
+          )}
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             طلب واحد ودفعة واحدة للخدمات الثلاث بدل ثلاث طلبات. التسليم المتوقع: {BUNDLE.delivery}.
           </p>

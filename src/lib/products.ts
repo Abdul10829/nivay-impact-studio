@@ -4,7 +4,7 @@ export const PRODUCTS: Product[] = [
   {
     name: "«ملفك جاهز باسمك» — ملف إنجاز نرتّبه عنك",
     desc: "بياناتك وشواهدك تصلنا، ونسلّمك ملفًا مرتبًا باسمك",
-    price: 149,
+    price: 99,
     url: "https://nivay.store/p1663764573-portfolio-done-for-you",
   },
   {

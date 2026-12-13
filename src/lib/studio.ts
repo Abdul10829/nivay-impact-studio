@@ -112,7 +112,7 @@ export const SERVICES: Record<Exclude<ServiceId, "bundle">, Service> = {
     emoji: "📁",
     name: "خدمة «ملفك جاهز باسمك» — ملف الإنجاز المهني",
     line: "ملف مرتّب باسمك على عناصر الأداء الوظيفي الـ11",
-    price: 149,
+    price: 99,
     url: "https://nivay.store/p1663764573-portfolio-done-for-you",
     utm: "card_portfolio",
     delivery: "٣–٥ أيام عمل",
@@ -176,10 +176,14 @@ export const BUNDLE: Service = {
 export const SEPARATE_TOTAL =
   SERVICES.portfolio.price + SERVICES.impact.price + SERVICES.initiative.price;
 
-/** What the bundle saves against ordering the three services one by one. */
-export function bundleSaving(final = BUNDLE.price) {
-  const amount = Math.round((SEPARATE_TOTAL - final) * 100) / 100;
-  return { amount, percent: Math.round((amount / SEPARATE_TOTAL) * 100) };
+/**
+ * What the bundle saves against ordering the three services one by one, or null when it is not
+ * cheaper. The discount code lowers both sides equally, so plain store prices are compared.
+ */
+export function bundleSaving(price = BUNDLE.price, separate = SEPARATE_TOTAL) {
+  const amount = Math.round((separate - price) * 100) / 100;
+  if (amount <= 0) return null;
+  return { amount, percent: Math.round((amount / separate) * 100) };
 }
 
 export function serviceById(id: ServiceId): Service {

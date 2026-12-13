@@ -21,8 +21,12 @@ import {
 } from "./studio";
 
 describe("bundle saving", () => {
-  it("shows the amount and the percent against the three services", () => {
-    expect(bundleSaving()).toEqual({ amount: 38, percent: 11 });
+  it("shows the amount and the percent when the bundle is cheaper", () => {
+    expect(bundleSaving(299, 337)).toEqual({ amount: 38, percent: 11 });
+  });
+  it("claims no saving when the three services cost less than the bundle", () => {
+    expect(bundleSaving()).toBeNull();
+    expect(bundleSaving(299, 299)).toBeNull();
   });
   it("writes Arabic-Indic digits", () => expect(ar("149 و 7")).toBe("١٤٩ و ٧"));
   it("gives every service an expected delivery time", () => {
@@ -32,20 +36,17 @@ describe("bundle saving", () => {
 
 describe("prices", () => {
   it("matches the store prices", () => {
-    expect(SERVICES.portfolio.price).toBe(149);
+    expect(SERVICES.portfolio.price).toBe(99);
     expect(SERVICES.impact.price).toBe(39);
     expect(SERVICES.initiative.price).toBe(149);
     expect(BUNDLE.price).toBe(299);
-    expect(SEPARATE_TOTAL).toBe(337);
+    expect(SEPARATE_TOTAL).toBe(287);
   });
   it("applies 20% and formats two decimals", () => {
     expect(sar(afterCode(149))).toBe("119.20");
     expect(sar(afterCode(29))).toBe("23.20");
     expect(sar(afterCode(299))).toBe("239.20");
     expect(sar(Math.round((327 - afterCode(299)) * 100) / 100)).toBe("87.80");
-  });
-  it("bundle after code is cheaper than the three services after code", () => {
-    expect(afterCode(299)).toBeLessThan(afterCode(149) * 2 + afterCode(29));
   });
 });
 
