@@ -1,20 +1,12 @@
 import { useEffect, useState } from "react";
-import { COUPON, HERO_PAGES, priceLine } from "@/config/offers";
-import { ar, countdownTo, couponActive, daysWord, timeLeft, today } from "@/lib/season";
+import { HERO_PAGES, priceLine } from "@/config/offers";
+import { ar, countdownTo, daysWord, timeLeft, today } from "@/lib/season";
 import { Buy, Price, SampleLink, StoreHome, useSite } from "./site";
 
-/** Thin top strip: the coupon on exam days, otherwise the season's offer with its countdown. */
+/** Thin top strip: the season's offer with its countdown. */
 export function TopStrip() {
   const { now, season, offer } = useSite();
   const ends = countdownTo(season);
-  if (couponActive(now)) {
-    return (
-      <p className="bg-royal px-4 py-2 text-center text-base font-bold text-primary-foreground">
-        كود <span dir="ltr">{COUPON.code}</span> {COUPON.text}
-        <span className="font-normal"> ({COUPON.note})</span>
-      </p>
-    );
-  }
   return (
     <div className="flex min-h-11 flex-wrap items-center justify-center gap-x-2 bg-royal px-2 py-1.5 text-center text-base leading-7 text-primary-foreground">
       <b>{priceLine(offer)}</b>

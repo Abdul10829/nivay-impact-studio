@@ -1,7 +1,6 @@
 // Which offer is live now. Pure functions, checked by src/lib/season.test.ts.
 import { ar } from "./digits";
 import {
-  COUPON,
   FIRST_ROW,
   FORCE_SEASON,
   PREVIEW_DATE,
@@ -55,11 +54,6 @@ export function firstRow(season: Season, now: number) {
 
 export function seasonProduct(season: Season): Product {
   return product(season.product);
-}
-
-/** The coupon strip runs on exam days only. */
-export function couponActive(now: number) {
-  return now >= Date.parse(COUPON.from) && now < Date.parse(COUPON.to);
 }
 
 export function timeLeft(now: number, target: string) {

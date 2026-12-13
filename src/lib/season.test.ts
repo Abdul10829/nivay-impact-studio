@@ -1,14 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  ar,
-  countdownTo,
-  couponActive,
-  daysWord,
-  seasonAt,
-  stationAt,
-  timeLeft,
-  visibleKeys,
-} from "./season";
+import { ar, countdownTo, daysWord, seasonAt, stationAt, timeLeft, visibleKeys } from "./season";
 
 const at = (date: string) => Date.parse(`${date}+03:00`);
 
@@ -42,15 +33,6 @@ describe("season by Riyadh date", () => {
   });
   it("can be pinned by hand", () => {
     expect(seasonAt(at("2026-12-13T12:00:00"), "nafs1448").id).toBe("nafs1448");
-  });
-});
-
-describe("coupon strip", () => {
-  it("shows from 3 to 7 January only", () => {
-    expect(couponActive(at("2027-01-02T23:59:59"))).toBe(false);
-    expect(couponActive(at("2027-01-03T00:00:00"))).toBe(true);
-    expect(couponActive(at("2027-01-07T23:59:59"))).toBe(true);
-    expect(couponActive(at("2027-01-08T00:00:00"))).toBe(false);
   });
 });
 
