@@ -9,7 +9,7 @@ import {
   countWord,
   ELEMENTS,
   improvement,
-  quizResult,
+  isSeasonActive,
   sar,
   SEPARATE_TOTAL,
   SERVICES,
@@ -74,19 +74,10 @@ describe("links", () => {
   });
 });
 
-describe("quiz", () => {
-  it("maps the main concern", () => {
-    expect(quizResult(["portfolio", "secondary", "scattered"]).service).toBe("portfolio");
-    expect(quizResult(["results", "secondary", "almost"]).service).toBe("impact");
-    expect(quizResult(["initiative", "secondary", "almost"]).service).toBe("initiative");
-    expect(quizResult(["all", "secondary", "almost"]).service).toBe("bundle");
-  });
-  it("sends a file not started yet to the bundle", () =>
-    expect(quizResult(["impact", "secondary", "none"]).service).toBe("bundle"));
-  it("adds the Nafes line for primary and middle only", () => {
-    expect(quizResult(["portfolio", "primary", "almost"]).nafesLine).toContain("صفوف نافس");
-    expect(quizResult(["portfolio", "middle", "almost"]).nafesLine).toContain("ثالث متوسط");
-    expect(quizResult(["portfolio", "secondary", "almost"]).nafesLine).toBeNull();
+describe("season line", () => {
+  it("stops by itself when the semester ends", () => {
+    expect(isSeasonActive(new Date("2027-01-07T23:00:00+03:00").getTime())).toBe(true);
+    expect(isSeasonActive(new Date("2027-01-08T00:00:00+03:00").getTime())).toBe(false);
   });
 });
 

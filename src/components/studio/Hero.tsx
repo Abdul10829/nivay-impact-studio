@@ -47,7 +47,7 @@ function CoverFan() {
   );
 }
 
-export function Hero() {
+export function Hero({ season }: { season: boolean }) {
   const offer = useOffer();
   return (
     <header id="home" className="bg-hero px-4 pb-12 pt-8 sm:pb-20 sm:pt-14">
@@ -56,7 +56,12 @@ export function Hero() {
           <p className="inline-flex rounded-full border border-primary/15 bg-card/80 px-3 py-1.5 text-sm font-semibold text-primary">
             للمعلمين والمعلمات في السعودية
           </p>
-          <h1 className="mt-4 font-display text-[2rem] leading-[1.25] text-foreground sm:text-5xl lg:text-[3.4rem]">
+          {season && (
+            <p className="mt-3 font-display text-lg font-bold text-primary">
+              نهاية الفصل الأول — نجهّزه عنك
+            </p>
+          )}
+          <h1 className="mt-3 font-display text-[2rem] leading-[1.25] text-foreground sm:text-5xl lg:text-[3.4rem]">
             ملف إنجازك وتقرير قياس الأثر
             <span className="mt-1 block text-primary">جاهز باسمك قبل التقييم</span>
           </h1>
@@ -87,11 +92,11 @@ export function Hero() {
             </StoreLink>
           </div>
           <a
-            href="#services"
-            onClick={() => ttqTrack("ClickButton", { content_name: "hero_more_services" })}
+            href="#quiz"
+            onClick={() => ttqTrack("ClickButton", { content_name: "hero_quiz" })}
             className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-primary underline-offset-4 hover:underline"
           >
-            تحتاج ملف إنجاز أو مبادرة أو باقة؟ شوف باقي الخدمات ↓
+            مو متأكد أي تقرير يناسبك؟ جاوب على ٣ أسئلة ↓
           </a>
         </div>
 

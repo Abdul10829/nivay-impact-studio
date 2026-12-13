@@ -3,6 +3,8 @@ import { ShieldCheck, Clock, BadgeCheck, MessageCircle } from "lucide-react";
 import { waLink, TIKTOK_CODE, ttqTrack, OFFER_END, OFFER_END_LABEL, codeLine } from "@/lib/nivay";
 import { useGender, t } from "./Gender";
 import { useOffer } from "./Offer";
+import { StoreLink, WaIcon, WaLink } from "@/components/studio/common";
+import { afterCode, ar, sar, SERVICES } from "@/lib/studio";
 
 export function Countdown() {
   const offer = useOffer();
@@ -141,31 +143,31 @@ function useOrderInView() {
   return inView;
 }
 
+/** The main offer, always one tap from the store, with a small WhatsApp button beside it. */
 export function StickyBar() {
   const offer = useOffer();
-  const { g } = useGender();
   const hidden = useOrderInView();
   return (
     <div
       inert={hidden}
-      className={`fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 p-3 backdrop-blur transition-transform duration-300 sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border ${hidden ? "pointer-events-none translate-y-[calc(100%+2rem)]" : ""}`}
+      className={`fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-card/95 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 motion-reduce:transition-none sm:inset-x-auto sm:bottom-4 sm:left-6 sm:rounded-2xl sm:border sm:pb-3 ${hidden ? "pointer-events-none translate-y-[calc(100%+2rem)]" : ""}`}
     >
-      <a
-        href="#services"
-        onClick={() => ttqTrack("ClickButton", { content_name: "الشريط السفلي اطلب الآن" })}
-        className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-primary px-4 text-center text-sm font-bold text-primary-foreground sm:px-6"
+      <StoreLink
+        service={SERVICES.impact}
+        utm="sticky_offer"
+        className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-center text-sm font-bold text-primary-foreground sm:px-6"
       >
-        اطلب الآن{offer ? " بخصم 20٪" : ""}
-      </a>
-      <a
-        onClick={() => ttqTrack("Contact", { content_name: "واتساب الشريط السفلي" })}
-        href={waLink(`السلام عليكم نيفاي، عندي سؤال عن خدماتكم${codeLine(offer, " كود")}`)}
-        target="_blank"
-        rel="noreferrer"
-        className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-white"
+        اطلب تقرير الأثر —{" "}
+        {ar(sar(offer ? afterCode(SERVICES.impact.price) : SERVICES.impact.price))} ر.س
+      </StoreLink>
+      <WaLink
+        place="sticky"
+        text="السلام عليكم نيفاي، عندي سؤال عن خدماتكم"
+        label="تواصل معنا على واتساب"
+        className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#0f7a40] text-white"
       >
-        <MessageCircle className="size-5" aria-hidden="true" /> واتساب
-      </a>
+        <WaIcon className="size-6" />
+      </WaLink>
     </div>
   );
 }

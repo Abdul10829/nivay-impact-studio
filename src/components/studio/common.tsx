@@ -60,7 +60,7 @@ export function StoreLink({
   className,
   children,
 }: {
-  service: Service;
+  service: Pick<Service, "url" | "price">;
   utm: string;
   className: string;
   children: ReactNode;

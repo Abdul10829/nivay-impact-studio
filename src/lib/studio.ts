@@ -8,6 +8,12 @@ export const PRIMARY_WA = "966599904143";
 /** Start of the second semester: Sunday 17 Jan 2027, 00:00 Riyadh (UTC+3). */
 export const SEMESTER_START = new Date("2027-01-17T00:00:00+03:00");
 
+/** Last school day before the mid-year break: Thursday 7 Jan 2027, end of day in Riyadh. */
+export const SEASON_END = new Date("2027-01-08T00:00:00+03:00");
+export function isSeasonActive(now: number = Date.now()) {
+  return now < SEASON_END.getTime();
+}
+
 /** Default tags on store links: a visit with no known source counts as direct. */
 export const UTM = { source: "direct", medium: "studio", campaign: "evaluation" } as const;
 
@@ -178,59 +184,6 @@ export function bundleSaving(final = BUNDLE.price) {
 
 export function serviceById(id: ServiceId): Service {
   return id === "bundle" ? BUNDLE : SERVICES[id];
-}
-
-// ---------- Quiz ----------
-export type QuizAnswers = [string, string, string];
-
-export const QUIZ = [
-  {
-    q: "وش أكثر شيء شاغلك هالفصل؟",
-    options: [
-      { v: "portfolio", label: "ملف الأداء الوظيفي قبل التقييم" },
-      { v: "results", label: "نتائج طلابي وقياس الأثر" },
-      { v: "initiative", label: "مبادرة أو خطة علاجية (نافس)" },
-      { v: "all", label: "كلها 😅" },
-    ],
-  },
-  {
-    q: "وش تدرّس؟",
-    options: [
-      { v: "primary", label: "ابتدائي" },
-      { v: "middle", label: "متوسط" },
-      { v: "secondary", label: "ثانوي" },
-    ],
-  },
-  {
-    q: "وش وضع ملفك الحين؟",
-    options: [
-      { v: "none", label: "ما بدأت" },
-      { v: "scattered", label: "عندي أشياء متفرقة" },
-      { v: "almost", label: "شبه جاهز وأبي ترتيب" },
-    ],
-  },
-] as const;
-
-export function quizResult([concern, stage, status]: QuizAnswers): {
-  service: ServiceId;
-  nafesLine: string | null;
-} {
-  let service: ServiceId =
-    concern === "portfolio"
-      ? "portfolio"
-      : concern === "results"
-        ? "impact"
-        : concern === "initiative"
-          ? "initiative"
-          : "bundle";
-  if (status === "none") service = "bundle";
-  const nafesLine =
-    stage === "primary"
-      ? "إذا تدرّس ثالث أو سادس ابتدائي: صفّك من صفوف نافس، والمبادرة العلاجية تفيدك"
-      : stage === "middle"
-        ? "إذا تدرّس ثالث متوسط: صفّك من صفوف نافس، والمبادرة العلاجية تفيدك"
-        : null;
-  return { service, nafesLine };
 }
 
 // ---------- Readiness checker ----------

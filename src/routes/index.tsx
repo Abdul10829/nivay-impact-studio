@@ -29,9 +29,11 @@ import {
 import { MoreServices } from "@/components/studio/MoreServices";
 import { Hero } from "@/components/studio/Hero";
 import { HowItWorks, TrustStrip } from "@/components/studio/Extras";
+import { Quiz } from "@/components/studio/Quiz";
+import { Receive } from "@/components/studio/Receive";
 import { BeforeAfter } from "@/components/nivay/BeforeAfter";
 import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack, visitCampaign } from "@/lib/nivay";
-import { attributeStoreLink, BUNDLE, SERVICES } from "@/lib/studio";
+import { attributeStoreLink, BUNDLE, isSeasonActive, SERVICES } from "@/lib/studio";
 
 const DESCRIPTION =
   "نيفاي ستوديو مساحة رقمية للمعلمين والمعلمات في السعودية: أدوات تعليمية مجانية، تطبيق NIVAY ONE، وخدمات لإعداد الملفات والتقارير.";
@@ -138,12 +140,12 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  loader: () => ({ offerActive: isOfferActive() }),
+  loader: () => ({ offerActive: isOfferActive(), seasonActive: isSeasonActive() }),
   component: Page,
 });
 
 function Page() {
-  const { offerActive } = Route.useLoaderData();
+  const { offerActive, seasonActive } = Route.useLoaderData();
   useEffect(() => {
     // Rewrite a store link's source just before it opens (see attributeStoreLink).
     const onClick = (event: MouseEvent) => {
@@ -156,7 +158,7 @@ function Page() {
   return (
     <OfferProvider initial={offerActive}>
       <GenderProvider>
-        <LandingPage />
+        <LandingPage season={seasonActive} />
       </GenderProvider>
     </OfferProvider>
   );
@@ -194,7 +196,7 @@ function Section({
   );
 }
 
-function LandingPage() {
+function LandingPage({ season }: { season: boolean }) {
   const offer = useOffer();
   const [requestPreset, setRequestPreset] = useState<SampleRequest>();
   const [faqQuery, setFaqQuery] = useState("");
@@ -247,8 +249,18 @@ function LandingPage() {
         </div>
       </nav>
 
-      <Hero />
+      <Hero season={season} />
       <TrustStrip />
+
+      <Section
+        id="quiz"
+        tone="mint"
+        eyebrow="اختبار سريع"
+        title="أي تقرير يناسبك؟"
+        description="ثلاثة أسئلة قصيرة، ونعطيك خيارًا واحدًا يناسبك."
+      >
+        <Quiz />
+      </Section>
 
       <Section
         id="services"
@@ -256,11 +268,21 @@ function LandingPage() {
         title="نجهّز ملفك، وأنت تركّز على طلابك"
         description="كل خدمة مبنية على ما يطلبه التحقق. الدفع في متجر نيفاي على سلة، ونبدأ من يوم الدفع واكتمال بياناتك، والتعديل مجاني خلال ٧ أيام."
       >
-        <SeasonCard />
+        {season && <SeasonCard />}
         <ServiceCards />
         <div className="mt-6">
           <Bundle />
         </div>
+      </Section>
+
+      <Section
+        id="receive"
+        tone="sky"
+        eyebrow="قبل ما تطلب"
+        title="وش تستلم؟"
+        description="اختر الخدمة وشوف وش يوصلك ومتى."
+      >
+        <Receive />
       </Section>
 
       <Section
