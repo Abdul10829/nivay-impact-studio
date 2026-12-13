@@ -7,12 +7,42 @@
  */
 @import "tailwindcss" source(none);
 @source "../src";
+@source not "../src/components/ui";
 @import "tw-animate-css";
-@import "@fontsource/ibm-plex-sans-arabic/300.css";
-@import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
-@import "@fontsource/ibm-plex-sans-arabic/600.css";
-@import "@fontsource/ibm-plex-sans-arabic/700.css";
+
+/* IBM Plex Sans Arabic, 400 and 700 only, cut down to the characters Arabic pages use. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./assets/fonts/plex-ar-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+200C-200F, U+20C1;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./assets/fonts/plex-la-400.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-201F, U+2022, U+2026;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./assets/fonts/plex-ar-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+200C-200F, U+20C1;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./assets/fonts/plex-la-700.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-201F, U+2022, U+2026;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -248,99 +278,24 @@ textarea::placeholder {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes nv-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--r, 0deg));
-  }
-  50% {
-    transform: translateY(-8px) rotate(var(--r, 0deg));
-  }
-}
-.nv-float {
-  animation: nv-float 6s ease-in-out infinite;
-}
-@keyframes nv-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.nv-in {
-  animation: nv-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
 @media (prefers-reduced-motion: reduce) {
-  .nv-float,
-  .nv-in {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
 }
-@keyframes nv-eq {
-  0%,
-  100% {
-    height: 30%;
-  }
-  50% {
-    height: 100%;
-  }
-}
-.nv-eq {
-  animation: nv-eq 0.9s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nv-eq {
-    animation: none;
-    height: 60%;
-  }
-}
 
-.reveal {
-  opacity: 1;
-  transform: none;
-}
-.has-reveal .reveal:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(16px);
-}
-.has-reveal .reveal {
-  transition:
-    opacity 0.55s ease,
-    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.has-reveal .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .has-reveal .reveal,
-  .has-reveal .reveal:not(.is-visible) {
-    opacity: 1;
-    transform: none;
-    transition: none;
+/* Sections rise a little as they scroll in. CSS only: no script, and browsers without it show them still. */
+@keyframes rise {
+  from {
+    transform: translateY(18px);
   }
 }
-
-/* WhatsApp button: one soft pulse on load only. */
-@keyframes nv-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(18 140 74 / 0.55);
-  }
-  100% {
-    box-shadow: 0 0 0 16px rgb(18 140 74 / 0);
-  }
-}
-.nv-pulse-once {
-  animation: nv-pulse 1.4s ease-out 1.2s 1 both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nv-pulse-once {
-    animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }

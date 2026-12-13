@@ -1,479 +1,103 @@
-import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { FAQS, FIRST_ROW, MORE_SERVICES, product, READY_TOOLS } from "@/config/offers";
+import { Footer } from "@/components/home/Footer";
+import { Hero, TopStrip } from "@/components/home/Hero";
+import { Samples } from "@/components/home/Samples";
 import {
-  ArrowLeft,
-  BarChart3,
-  CalendarDays,
-  CheckCircle2,
-  ExternalLink,
-  Sparkles,
-} from "lucide-react";
-import { ImpactSimulator } from "@/components/nivay/ImpactSimulator";
-import { Checklist } from "@/components/nivay/Checklist";
-import { Samples } from "@/components/nivay/Samples";
-import type { SampleRequest } from "@/components/nivay/sample-types";
-import { Testimonials } from "@/components/nivay/Testimonials";
-import { TrustFooter } from "@/components/nivay/TrustFooter";
-import { StickyBar, TimeSaver } from "@/components/nivay/Boosters";
-import { GenderProvider } from "@/components/nivay/Gender";
-import { SmartBuilder } from "@/components/nivay/SmartBuilder";
-import { OfferProvider, useOffer } from "@/components/nivay/Offer";
-import { Reveal } from "@/components/nivay/Reveal";
-import {
-  Bundle,
+  Faq,
+  FinalCta,
+  Floating,
+  HowItWorks,
+  MainCards,
   Milestones,
-  PromotionCard,
-  SeasonCard,
-  ServiceCards,
-} from "@/components/studio/sections";
-import { MoreServices } from "@/components/studio/MoreServices";
-import { Hero } from "@/components/studio/Hero";
-import { HowItWorks, TrustStrip } from "@/components/studio/Extras";
-import { Quiz } from "@/components/studio/Quiz";
-import { Receive } from "@/components/studio/Receive";
-import { BeforeAfter } from "@/components/nivay/BeforeAfter";
-import { isOfferActive, STUDIO_URL, TIKTOK_CODE, ttqTrack, visitCampaign } from "@/lib/nivay";
-import { attributeStoreLink, BUNDLE, isSeasonActive, SERVICES } from "@/lib/studio";
+  MoreLists,
+  Reviews,
+} from "@/components/home/Sections";
+import { SiteProvider } from "@/components/home/site";
+import { STUDIO_URL } from "@/lib/nivay";
+import { seasonAt, today } from "@/lib/season";
 
-const DESCRIPTION =
-  "تقارير قياس الأثر وملفات الإنجاز نجهّزها عنك من بياناتك الحقيقية، وأدوات جاهزة لتحليل النتائج، للمعلم والمعلمة في السعودية.";
-
-const CODE_FAQ: [string, string] = [
-  `كيف أستخدم كود ${TIKTOK_CODE}؟`,
-  "اكتبه في خانة كود الخصم عند الدفع في متجر نيفاي على سلة.",
-];
-
-const FAQS: [string, string][] = [
-  [
-    "كيف أطلب خدمة؟",
-    "اختر الخدمة من المتجر وادفع، أو املأ نموذج الطلب هنا وأرسله لنا على واتساب، ونراجع بياناتك ونبدأ أول ما تكتمل.",
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "نيفاي NIVAY",
+      url: STUDIO_URL,
+      sameAs: ["https://nivay.store"],
+    },
+    { "@type": "WebSite", name: "نيفاي ستوديو", url: STUDIO_URL, inLanguage: "ar-SA" },
+    ...[...FIRST_ROW, ...MORE_SERVICES, ...READY_TOOLS].map(product).map((item) => ({
+      "@type": "Product",
+      name: item.name,
+      description: item.line,
+      brand: { "@type": "Brand", name: "نيفاي NIVAY" },
+      offers: {
+        "@type": "Offer",
+        price: item.price,
+        priceCurrency: "SAR",
+        availability: "https://schema.org/InStock",
+        url: `https://nivay.store/p${item.id}`,
+      },
+    })),
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQS.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
   ],
-  [
-    "متى أستلم طلبي؟",
-    "المدة المتوقعة مكتوبة على كل خدمة، وتبدأ من يوم الدفع واكتمال بياناتك: تقرير قياس الأثر ١–٢ يوم عمل، ملف الإنجاز ٣–٥ أيام عمل، المبادرة الكاملة ٥–٧ أيام عمل، والباقة الكاملة ٧–١٠ أيام عمل.",
-  ],
-  ["هل أرسل أسماء الطلاب؟", "لا. يكفي المتوسطات أو الدرجات بالأرقام أو الأحرف الأولى بدل الأسماء."],
-  ["هل يوجد تعديل؟", "نعم، تعديل مجاني خلال ٧ أيام من التسليم."],
-  [
-    "هل أقدر أقسّط؟",
-    "حاليًا الدفع في المتجر بمدى أو البطاقة الائتمانية أو Apple Pay، وما فيه تقسيط.",
-  ],
-  [
-    "هل أستطيع تجربة أداة مجانية؟",
-    "نعم، محاكي قياس الأثر وفاحص جاهزية ملف الإنجاز وحاسبة الوقت تعمل مباشرة من الصفحة بدون تسجيل.",
-  ],
-  [
-    "هل أقدر أشوف نماذج قبل الطلب؟",
-    "نعم، افتح أي نموذج في قسم «تصفّح الملف قبل ما تطلبه» وتصفّح صفحاته كاملة، ثم اطلب عملًا مشابهًا.",
-  ],
-  [
-    "هل يمكن طلب عمل مخصص؟",
-    "نعم، اختر «خدمة أخرى» في نموذج الطلب أو راسلنا على واتساب بما تحتاجه، ونسعّره لك.",
-  ],
-  [
-    "ما الفرق بين نيفاي ستوديو وNIVAY ONE؟",
-    "ستوديو ينفّذ لك الملفات والتقارير، أما NIVAY ONE فتطبيق تفاعلي تنظّم فيه أعمالك وتجرّب أدواته بنفسك.",
-  ],
-];
+});
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "نيفاي ستوديو | أدوات وخدمات رقمية للمعلمين والمعلمات" },
-      { name: "description", content: DESCRIPTION },
-      {
-        name: "keywords",
-        content:
-          "نيفاي, NIVAY, أدوات المعلمين, قياس الأثر التعليمي, ملف الإنجاز, الشواهد التعليمية, تحليل النتائج, الخطة العلاجية, تطبيق للمعلمين, السعودية",
-      },
-      { name: "robots", content: "index,follow" },
-      { property: "og:title", content: "نيفاي ستوديو | أدوات ذكية ترتقي بعملك التعليمي" },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: `${STUDIO_URL}/og.png` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:url", content: STUDIO_URL },
-      { property: "og:locale", content: "ar_SA" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "نيفاي ستوديو | أدوات وخدمات للمعلمين" },
-      { name: "twitter:description", content: DESCRIPTION },
-      { name: "twitter:image", content: `${STUDIO_URL}/og.png` },
-    ],
-    links: [{ rel: "canonical", href: STUDIO_URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Organization",
-              name: "نيفاي NIVAY",
-              url: STUDIO_URL,
-              sameAs: ["https://nivay.store", "https://nivay.one", "https://library.nivay.store"],
-            },
-            { "@type": "WebSite", name: "نيفاي ستوديو", url: STUDIO_URL, inLanguage: "ar-SA" },
-            ...[...Object.values(SERVICES), BUNDLE].map((service) => ({
-              "@type": "Product",
-              name: service.name,
-              description: service.line,
-              brand: { "@type": "Brand", name: "نيفاي NIVAY" },
-              offers: {
-                "@type": "Offer",
-                price: service.price,
-                priceCurrency: "SAR",
-                availability: "https://schema.org/InStock",
-                url: service.url,
-              },
-            })),
-            {
-              "@type": "FAQPage",
-              mainEntity: FAQS.map(([question, answer]) => ({
-                "@type": "Question",
-                name: question,
-                acceptedAnswer: { "@type": "Answer", text: answer },
-              })),
-            },
-          ],
-        }),
-      },
-    ],
-  }),
-  loader: () => ({ offerActive: isOfferActive(), seasonActive: isSeasonActive() }),
+  loader: () => ({ now: today() }),
+  head: ({ loaderData }) => {
+    // Title, description and share picture always follow the offer that is live now.
+    const season = seasonAt(loaderData?.now ?? today());
+    const image = `${STUDIO_URL}${season.ogImage}`;
+    return {
+      meta: [
+        { title: season.metaTitle },
+        { name: "description", content: season.metaDescription },
+        { property: "og:title", content: season.metaTitle },
+        { property: "og:description", content: season.metaDescription },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: image },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:url", content: STUDIO_URL },
+        { property: "og:locale", content: "ar_SA" },
+        { name: "twitter:title", content: season.metaTitle },
+        { name: "twitter:description", content: season.metaDescription },
+        { name: "twitter:image", content: image },
+      ],
+      links: [{ rel: "canonical", href: `${STUDIO_URL}/` }],
+      scripts: [{ type: "application/ld+json", children: STRUCTURED_DATA }],
+    };
+  },
   component: Page,
 });
 
 function Page() {
-  const { offerActive, seasonActive } = Route.useLoaderData();
-  useEffect(() => {
-    // Rewrite a store link's source just before it opens (see attributeStoreLink).
-    const onClick = (event: MouseEvent) => {
-      const a = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (a) a.href = attributeStoreLink(a.href, visitCampaign(), document.referrer);
-    };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
-  }, []);
+  const { now } = Route.useLoaderData();
   return (
-    <OfferProvider initial={offerActive}>
-      <GenderProvider>
-        <LandingPage season={seasonActive} />
-      </GenderProvider>
-    </OfferProvider>
-  );
-}
-
-function Section({
-  id,
-  eyebrow,
-  title,
-  description,
-  tone,
-  children,
-}: {
-  id: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  tone?: "sky" | "mint";
-  children: React.ReactNode;
-}) {
-  const band = tone === "sky" ? " bg-sky-soft" : tone === "mint" ? " bg-mint-soft" : "";
-  return (
-    <section id={id} className={`scroll-mt-24 px-4 py-14 sm:py-20${band}`}>
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="mb-8 max-w-2xl">
-            <p className="text-sm font-bold text-primary">{eyebrow}</p>
-            <h2 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">{title}</h2>
-            <p className="mt-3 leading-7 text-muted-foreground">{description}</p>
-          </div>
-          {children}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function LandingPage({ season }: { season: boolean }) {
-  const offer = useOffer();
-  const [requestPreset, setRequestPreset] = useState<SampleRequest>();
-  const [faqQuery, setFaqQuery] = useState("");
-  // The code question shows only while the coupon is live in Salla.
-  const faqs = offer ? [FAQS[0]!, FAQS[1]!, CODE_FAQ, ...FAQS.slice(2)] : FAQS;
-  const matches = faqs.filter(([question, answer]) =>
-    `${question} ${answer}`.includes(faqQuery.trim()),
-  );
-
-  return (
-    <main className="min-h-screen pb-28">
-      <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
-          <a
-            href="#home"
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-display text-lg font-bold text-primary"
-            aria-label="نيفاي ستوديو - الرئيسية"
-          >
-            نيفاي{" "}
-            <span className="text-xs font-medium tracking-widest text-muted-foreground">
-              NIVAY STUDIO
-            </span>
-          </a>
-          <div className="flex items-center gap-2 text-xs font-semibold sm:gap-5 sm:text-sm">
-            <a
-              href="#services"
-              className="inline-flex min-h-11 items-center text-foreground hover:text-primary"
-            >
-              الخدمات
-            </a>
-            <a
-              href="#samples"
-              className="inline-flex min-h-11 items-center text-foreground hover:text-primary"
-            >
-              النماذج
-            </a>
-            <a
-              href="#faq"
-              className="hidden min-h-11 items-center text-foreground hover:text-primary md:inline-flex"
-            >
-              الأسئلة
-            </a>
-            <a
-              href="#order"
-              className="inline-flex min-h-10 items-center rounded-full bg-primary px-3 text-primary-foreground hover:bg-primary/90 sm:px-4"
-            >
-              اطلب الآن
-            </a>
-          </div>
-        </div>
-      </nav>
-
-      <Hero season={season} />
-      <TrustStrip />
-
-      <Section
-        id="quiz"
-        tone="mint"
-        eyebrow="اختبار سريع"
-        title="أي تقرير يناسبك؟"
-        description="ثلاثة أسئلة قصيرة، ونعطيك خيارًا واحدًا يناسبك."
-      >
-        <Quiz />
-      </Section>
-
-      <Section
-        id="services"
-        eyebrow="خدمات نيفاي ستوديو"
-        title="نجهّز ملفك، وأنت تركّز على طلابك"
-        description="كل خدمة مبنية على ما يطلبه التحقق. الدفع في متجر نيفاي على سلة، ونبدأ من يوم الدفع واكتمال بياناتك، والتعديل مجاني خلال ٧ أيام."
-      >
-        {season && <SeasonCard />}
-        <ServiceCards />
-        <div className="mt-6">
-          <Bundle />
-        </div>
-      </Section>
-
-      <Section
-        id="receive"
-        tone="sky"
-        eyebrow="قبل ما تطلب"
-        title="وش تستلم؟"
-        description="اختر الخدمة وشوف وش يوصلك ومتى."
-      >
-        <Receive />
-      </Section>
-
-      <Section
-        id="testimonials"
-        eyebrow="آراء المعلمين والمعلمات"
-        title="آراء المعلمين والمعلمات"
-        description="كلمات وصلتنا بعد التسليم، ننشرها بإذن أصحابها وبدون أسماء."
-      >
-        <Testimonials />
-      </Section>
-
-      <Section
-        id="samples"
-        tone="sky"
-        eyebrow="نماذج تفاعلية"
-        title="تصفّح الملف قبل ما تطلبه"
-        description="كل نموذج يفتح كاملًا: قلّب صفحاته، وجرّب الرسوم والشواهد، واكتب اسمك على الغلاف. البيانات افتراضية للعرض."
-      >
-        <Samples onRequest={setRequestPreset} />
-      </Section>
-
-      <Section
-        id="why"
-        eyebrow="ليش «نجهّزه عنك»؟"
-        title="وقتك أثمن من التنسيق"
-        description="نفس بياناتك، بإخراج مختلف. اسحب الشريط وشوف الفرق، وبعدها ثلاث خطوات وملفك جاهز."
-      >
-        <BeforeAfter />
-        <div className="mt-6">
-          <HowItWorks />
-        </div>
-      </Section>
-
-      <Section
-        id="tools"
-        tone="sky"
-        eyebrow="أدوات مجانية"
-        title="جرّب بنفسك، بدون تسجيل"
-        description="أدوات تقديرية للتجربة، لا تُرسل ولا تُحفظ نتائجها."
-      >
-        <div className="grid gap-3 md:grid-cols-2">
-          <ToolPanel title="محاكي قياس الأثر" Icon={BarChart3} track="فتح محاكي قياس الأثر">
-            <ImpactSimulator />
-          </ToolPanel>
-          <ToolPanel
-            title="فاحص جاهزية ملف الإنجاز"
-            Icon={CheckCircle2}
-            track="فتح فاحص جاهزية الملف"
-          >
-            <Checklist />
-          </ToolPanel>
-          <ToolPanel title="حاسبة توفير الوقت" Icon={Sparkles} track="فتح حاسبة توفير الوقت">
-            <TimeSaver />
-          </ToolPanel>
-          <ToolPanel title="محطات العام الدراسي" Icon={CalendarDays} track="فتح محطات العام">
-            <div className="grid gap-4">
-              <PromotionCard />
-              <Milestones />
-            </div>
-          </ToolPanel>
-        </div>
-      </Section>
-
-      <Section
-        id="more"
-        eyebrow="خدمات أخرى"
-        title="تحتاج شي ثاني؟"
-        description="خدمات يطلبها المعلمون والمعلمات كثيرًا من متجر نيفاي."
-      >
-        <MoreServices />
-      </Section>
-
-      <Section
-        id="order"
-        tone="mint"
-        eyebrow="اطلب في أقل من دقيقة"
-        title="اكتب طلبك، ونكمل معك على واتساب"
-        description="اختر الخدمة واكتب تخصصك، وتجهز الرسالة تلقائيًا. ترسلها بنفسك من واتساب، ونرد عليك بالتفاصيل والسعر."
-      >
-        <SmartBuilder preset={requestPreset} />
-      </Section>
-
-      <Section
-        id="faq"
-        eyebrow="أسئلة شائعة"
-        title="قبل ما تطلب"
-        description="ما لقيت جوابك؟ راسلنا على واتساب."
-      >
-        <label className="mb-4 block">
-          <span className="mb-1.5 block text-sm font-bold text-foreground">ابحث في الأسئلة</span>
-          <input
-            type="search"
-            value={faqQuery}
-            onChange={(event) => setFaqQuery(event.target.value)}
-            placeholder="مثال: التسليم أو التعديل أو الدفع"
-            className="min-h-12 w-full rounded-xl border bg-card px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-          />
-        </label>
-        <div className="space-y-3">
-          {matches.map(([question, answer]) => (
-            <details
-              key={question}
-              onToggle={(event) => {
-                if (event.currentTarget.open) {
-                  ttqTrack("ClickButton", { content_name: `فتح سؤال: ${question}` });
-                }
-              }}
-              className="rounded-2xl border bg-card p-4 shadow-sm"
-            >
-              <summary className="min-h-7 cursor-pointer font-bold text-foreground">
-                {question}
-              </summary>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p>
-            </details>
-          ))}
-          {faqQuery.trim() && !matches.length && (
-            <p className="rounded-2xl border bg-card p-5 text-sm text-muted-foreground">
-              ما لقينا جوابًا مطابقًا. راسلنا على واتساب ونجاوبك.
-            </p>
-          )}
-        </div>
-      </Section>
-
-      <div id="nivay-one" className="mx-auto max-w-6xl px-4 pb-6">
-        <a
-          href="https://nivay.one/?try=1"
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => ttqTrack("ClickButton", { content_name: "رابط NIVAY ONE" })}
-          className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border bg-card px-4 py-3 text-sm font-bold text-foreground hover:border-primary"
-        >
-          <span>
-            تبي تنظّم شغلك بنفسك؟ جرّب تطبيق NIVAY ONE{" "}
-            <span className="font-normal text-muted-foreground">(تطبيق مستقل، تجربة مجانية)</span>
-          </span>
-          <ExternalLink className="size-4 shrink-0 text-primary" aria-hidden="true" />
-        </a>
-      </div>
-
-      <div className="mx-auto max-w-6xl px-4 pb-8">
-        <Reveal>
-          <div className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-royal p-6 text-primary-foreground sm:flex-row sm:items-center sm:p-8">
-            <div>
-              <p className="text-sm opacity-85">التقييم قريب</p>
-              <h2 className="mt-1 font-display text-2xl font-bold">خلّ ملفك جاهز من الحين</h2>
-            </div>
-            <a
-              href="#services"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-primary"
-            >
-              اختر خدمتك <ArrowLeft className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-        </Reveal>
-      </div>
-
-      <TrustFooter />
-      <StickyBar />
-    </main>
-  );
-}
-
-function ToolPanel({
-  title,
-  Icon,
-  track,
-  children,
-}: {
-  title: string;
-  Icon: typeof BarChart3;
-  track: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <details
-      onToggle={(event) => {
-        if (event.currentTarget.open) ttqTrack("ClickButton", { content_name: track });
-      }}
-      className="group rounded-2xl border bg-card p-4 shadow-sm open:md:col-span-2 sm:p-5"
-    >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 font-bold text-foreground">
-        <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
-          <Icon className="size-5" aria-hidden="true" />
-        </span>
-        <span className="flex-1">{title}</span>
-        <span className="text-sm font-semibold text-primary group-open:hidden">افتح</span>
-        <span className="hidden text-sm font-semibold text-muted-foreground group-open:inline">
-          إغلاق
-        </span>
-      </summary>
-      <div className="mt-4">{children}</div>
-    </details>
+    <SiteProvider initialNow={now}>
+      <TopStrip />
+      <Hero />
+      <main>
+        <Reviews />
+        <HowItWorks />
+        <MainCards />
+        <Samples />
+        <MoreLists />
+        <Milestones />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
+      <Floating />
+    </SiteProvider>
   );
 }

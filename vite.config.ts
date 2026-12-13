@@ -13,6 +13,8 @@ export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
-    server: { entry: "server" },
+    // The stylesheet is small (about 6 KB compressed): sending it inside the page saves a
+    // blocking request on the first visit from a phone.
+    server: { entry: "server", build: { inlineCss: true } },
   },
 });

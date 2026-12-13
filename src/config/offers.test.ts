@@ -1,0 +1,114 @@
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  FAQS,
+  FIRST_ROW,
+  FORCE_SEASON,
+  MILESTONES,
+  MORE_SERVICES,
+  PREVIEW_DATE,
+  product,
+  PRODUCTS,
+  READY_TOOLS,
+  REVIEWS,
+  SEASONS,
+  type Product,
+} from "./offers";
+
+const all = Object.values(PRODUCTS) as Product[];
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return sourceFiles(path);
+    return /\.(tsx?|css)$/.test(name) && !/\.test\./.test(name) ? [path] : [];
+  });
+}
+const source = sourceFiles(join(process.cwd(), "src"));
+const offenders = (pattern: RegExp) => source.filter((f) => pattern.test(readFileSync(f, "utf8")));
+
+describe("prices", () => {
+  it("match the store (Salla, 13 Dec 2026)", () => {
+    expect(Object.fromEntries(all.map((p) => [p.id, [p.price, p.was ?? null]]))).toEqual({
+      122780193: [59, 87],
+      538112779: [39, null],
+      1663764573: [99, null],
+      1439490958: [49, null],
+      1804490960: [79, null],
+      764667607: [89, null],
+      79716572: [99, null],
+      1776751760: [149, null],
+      561712267: [299, null],
+      173387322: [199, null],
+      1846278379: [29, null],
+      1517599883: [39, 49],
+      2032733739: [79, 89],
+      1346502741: [39, null],
+      1230983768: [59, null],
+      1700682799: [29, null],
+      970508794: [19, null],
+      1341439687: [19, null],
+    });
+  });
+  it("all end in 9", () => {
+    for (const p of all) expect(p.price % 10).toBe(9);
+  });
+});
+
+describe("page lists", () => {
+  it("shows three cards first, and every product once", () => {
+    expect(FIRST_ROW).toHaveLength(3);
+    const shown = [...FIRST_ROW, ...MORE_SERVICES, ...READY_TOOLS];
+    expect(new Set(shown).size).toBe(shown.length);
+    expect([...shown].sort()).toEqual(Object.keys(PRODUCTS).sort());
+  });
+  it("keeps the retired offers off the page", () => {
+    expect(offenders(/1305267236|136214682|ملف الإنجاز المهني/)).toEqual([]);
+  });
+  it("asks at most six questions", () => expect(FAQS.length).toBeLessThanOrEqual(6));
+});
+
+describe("copy rules", () => {
+  it("writes Arabic-Indic digits in everything the visitor reads", () => {
+    const texts = [
+      ...all.flatMap((p) => [p.name, p.line, p.delivery ?? ""]),
+      ...SEASONS.flatMap((s) => [s.headline, s.strip, s.promise, s.metaTitle, s.metaDescription]),
+      ...MILESTONES.flatMap((m) => [m.when, m.title, m.text]),
+      ...REVIEWS.flatMap((r) => [r.text, r.who, r.source]),
+      ...FAQS.flat(),
+    ];
+    for (const text of texts) expect(text).not.toMatch(/[0-9]/);
+  });
+  it("never promises a promotion or a ministry approval, and has no shipping", () => {
+    expect(
+      offenders(/يدخل في ترقيتك|معتمد من الوزارة|تضمن الامتياز|الدفع عند الاستلام|شحن/),
+    ).toEqual([]);
+  });
+  it("never mentions NIVAY Follow or the old WhatsApp number", () => {
+    expect(offenders(/NIVAY Follow|نيفاي فالو|532420360/i)).toEqual([]);
+  });
+  it("offers no free downloadable store products", () => {
+    expect(offenders(/1029879372|961936258|#gift|ملفين مجانًا|FreeGifts/)).toEqual([]);
+  });
+  it("loads no remote fonts and fixes no link to TikTok outside /tt", () => {
+    expect(offenders(/fonts\.(googleapis|gstatic)\.com/)).toEqual([]);
+    expect(offenders(/utm_source(=|: ")tiktok/).map((f) => f.split("/").pop())).toEqual(["tt.tsx"]);
+  });
+});
+
+describe("season settings", () => {
+  it("are on automatic when published", () => {
+    expect(PREVIEW_DATE).toBeNull();
+    expect(FORCE_SEASON).toBeNull();
+  });
+  it("have a product and a share picture that exist", () => {
+    for (const s of SEASONS) {
+      expect(product(s.product).id).toBeGreaterThan(0);
+      expect(existsSync(join(process.cwd(), "public", s.ogImage))).toBe(true);
+      expect(s.strip).toContain(
+        String(product(s.product).price).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]!),
+      );
+    }
+  });
+});

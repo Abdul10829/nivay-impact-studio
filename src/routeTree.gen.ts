@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TtRouteImport } from './routes/tt'
 import { Route as SamplesIdRouteImport } from './routes/samples/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TtRoute = TtRouteImport.update({
@@ -31,30 +37,34 @@ const SamplesIdRoute = SamplesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/tools': typeof ToolsRoute
   '/tt': typeof TtRoute
   '/samples/$id': typeof SamplesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/tools': typeof ToolsRoute
   '/tt': typeof TtRoute
   '/samples/$id': typeof SamplesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/tools': typeof ToolsRoute
   '/tt': typeof TtRoute
   '/samples/$id': typeof SamplesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tt' | '/samples/$id'
+  fullPaths: '/' | '/tools' | '/tt' | '/samples/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tt' | '/samples/$id'
-  id: '__root__' | '/' | '/tt' | '/samples/$id'
+  to: '/' | '/tools' | '/tt' | '/samples/$id'
+  id: '__root__' | '/' | '/tools' | '/tt' | '/samples/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ToolsRoute: typeof ToolsRoute
   TtRoute: typeof TtRoute
   SamplesIdRoute: typeof SamplesIdRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tt': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ToolsRoute: ToolsRoute,
   TtRoute: TtRoute,
   SamplesIdRoute: SamplesIdRoute,
 }

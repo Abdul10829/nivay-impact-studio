@@ -1,31 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  computeImpact,
-  discounted,
-  waLink,
-  assistantLink,
-  supportLink,
-  IMPACT_REPORT_PRICE,
-  ttqTrack,
-  isOfferActive,
-  inTikTokApp,
-  MARKETING_CONSENT_KEY,
-} from "./nivay";
+import { computeImpact, MARKETING_CONSENT_KEY, ttqTrack, visitCampaign } from "./nivay";
 
 describe("nivay rules", () => {
-  it("impact report costs 39 SAR", () => expect(IMPACT_REPORT_PRICE).toBe(39));
-  it("TIKTOK20 takes 20% off", () => expect(discounted(100)).toBe(80));
   it("computes gain percent from pre/post", () => {
     const r = computeImpact(50, 80);
     expect(r.gainPct).toBe(60);
     expect(r.normalized).toBeCloseTo(0.6);
     expect(r.level).toBe("مرتفع");
   });
-  it("sends orders to the assistant", () => expect(waLink("x")).toContain("wa.me/966599904143"));
-  it("support reaches the owner", () => expect(supportLink("x")).toContain("wa.me/966599904143"));
-  it("assistant line is 966599904143", () =>
-    expect(assistantLink("x")).toContain("wa.me/966599904143"));
-
   const trackWith = (props?: Record<string, unknown>) => {
     window.localStorage.setItem(MARKETING_CONSENT_KEY, "accepted");
     const track = vi.fn();
@@ -61,19 +43,16 @@ describe("nivay rules", () => {
   });
 });
 
-describe("TIKTOK20 offer window", () => {
-  it("ends with the Salla coupon, Sunday 29 Nov 2026 Riyadh time", () => {
-    expect(isOfferActive(new Date("2026-11-29T23:58:00+03:00").getTime())).toBe(true);
-    expect(isOfferActive(new Date("2026-11-30T00:00:01+03:00").getTime())).toBe(false);
-  });
-});
-
-describe("TikTok in-app visits", () => {
-  it("recognises TikTok's in-app browser by its user agent", () => {
-    expect(
-      inTikTokApp("Mozilla/5.0 (iPhone) AppleWebKit musical_ly_35.1.0 BytedanceWebview/d8a21c6"),
-    ).toBe(true);
-    expect(inTikTokApp("Mozilla/5.0 (Linux; Android 14) trill_350103 BytedanceWebview")).toBe(true);
-    expect(inTikTokApp("Mozilla/5.0 (iPhone) Version/18.0 Mobile Safari/604.1")).toBe(false);
+describe("visit tags", () => {
+  it("reads the address, keeps it for this session, and starts clean without one", () => {
+    window.sessionStorage.clear();
+    window.history.replaceState(null, "", "/");
+    expect(visitCampaign()).toEqual({});
+    window.history.replaceState(null, "", "/?utm_source=whatsapp&utm_medium=status");
+    expect(visitCampaign()).toEqual({ utm_source: "whatsapp", utm_medium: "status" });
+    window.history.replaceState(null, "", "/tools");
+    expect(visitCampaign()["utm_source"]).toBe("whatsapp");
+    window.sessionStorage.clear();
+    window.history.replaceState(null, "", "/");
   });
 });

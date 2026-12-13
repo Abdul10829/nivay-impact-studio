@@ -1,0 +1,133 @@
+import { useEffect, useState } from "react";
+import { COUPON } from "@/config/offers";
+import { ar, couponActive, daysWord, timeLeft, today } from "@/lib/season";
+import { openSample } from "./Samples";
+import { Buy, Price, StoreHome, useSite } from "./site";
+
+/** Thin top strip: the coupon on exam days, otherwise the season's offer with its countdown. */
+export function TopStrip() {
+  const { now, season } = useSite();
+  if (couponActive(now)) {
+    return (
+      <p className="bg-royal px-4 py-2 text-center text-base font-bold text-primary-foreground">
+        كود <span dir="ltr">{COUPON.code}</span> {COUPON.text}
+      </p>
+    );
+  }
+  return (
+    <div className="flex min-h-11 flex-wrap items-center justify-center gap-x-2 bg-royal px-2 py-1.5 text-center text-base leading-7 text-primary-foreground">
+      <b>{season.strip}</b>
+      {season.countdownTo ? <Countdown to={season.countdownTo} /> : null}
+    </div>
+  );
+}
+
+function Countdown({ to }: { to: string }) {
+  const { now } = useSite();
+  const [tick, setTick] = useState(now);
+  useEffect(() => {
+    setTick(today());
+    const id = setInterval(() => setTick(today()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const left = timeLeft(tick, to);
+  if (!left) return null;
+  const two = (n: number) => ar(String(n).padStart(2, "0"));
+  return (
+    <span role="timer" aria-live="off" className="tabular-nums">
+      <span className="max-[389px]:sr-only">باقي </span>
+      {left.days > 0 ? `${daysWord(left.days)} و` : ""}
+      <span dir="ltr" className="inline-block min-w-[4.6em] text-center">
+        {two(left.hours)}:{two(left.minutes)}:{two(left.seconds)}
+      </span>
+    </span>
+  );
+}
+
+export function Hero() {
+  const { season, offer } = useSite();
+  return (
+    <header className="bg-hero px-4 pb-8 sm:pb-14">
+      <div className="mx-auto flex min-h-12 max-w-5xl items-center justify-between">
+        <span className="text-xl font-bold text-primary">نيفاي ستوديو</span>
+        <StoreHome className="inline-flex min-h-11 items-center font-bold">المتجر</StoreHome>
+      </div>
+      <div className="mx-auto grid max-w-5xl gap-x-12 sm:mt-6 sm:grid-cols-[1.2fr_.8fr] sm:items-center">
+        <div className="sm:col-start-1">
+          <h1 className="text-[1.8rem] leading-[1.3] sm:text-5xl">{season.headline}</h1>
+          <p className="mt-2 leading-7 text-muted-foreground sm:text-lg">
+            للمعلم والمعلمة · من بيانات فصلك · بدون أسماء طلاب
+          </p>
+        </div>
+        <div className="mt-4 grid grid-cols-[132px_1fr] items-center gap-4 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:block">
+          <Phone />
+          <div className="sm:hidden">
+            <OfferText />
+          </div>
+        </div>
+        <div className="mt-4 sm:col-start-1 sm:mt-8 sm:max-w-md">
+          <div className="mb-5 hidden sm:block">
+            <OfferText />
+          </div>
+          <Buy item={offer} place="hero" className={`${HERO_BUTTON} w-full`}>
+            {season.cta}
+          </Buy>
+          <button
+            type="button"
+            onClick={() => openSample(season.product === "nafs" ? "analyzer" : "impact")}
+            className="mx-auto flex min-h-11 items-center px-4 font-bold text-secondary underline decoration-2 decoration-sky-blue/50 underline-offset-8"
+          >
+            شوف نموذج
+          </button>
+          <p className="text-center leading-7 text-muted-foreground sm:text-start">
+            {season.promise}
+          </p>
+        </div>
+      </div>
+      <div id="hero-end" aria-hidden="true" />
+    </header>
+  );
+}
+
+const HERO_BUTTON =
+  "inline-flex min-h-14 items-center justify-center rounded-2xl bg-primary px-6 text-xl font-bold text-primary-foreground transition-colors hover:bg-primary/90 active:bg-primary/85";
+
+function OfferText() {
+  const { season, offer } = useSite();
+  return (
+    <>
+      <p className="text-lg font-bold leading-7">{offer.name}</p>
+      <p className="mb-3 mt-1 leading-7 text-muted-foreground">{offer.line}</p>
+      <Price item={offer} big />
+      {season.countdownLabel ? (
+        <p className="mt-2 font-bold leading-7 text-primary">{season.countdownLabel}</p>
+      ) : null}
+    </>
+  );
+}
+
+function Phone() {
+  return (
+    <div className="mx-auto aspect-[9/17.5] w-full max-w-[132px] overflow-hidden rounded-[1.4rem] border-[5px] border-navy-deep bg-card shadow-elegant sm:max-w-[250px] sm:rounded-[2.4rem] sm:border-8">
+      <img
+        src="/samples/impact-2-264.webp"
+        srcSet="/samples/impact-2-264.webp 264w, /samples/impact-2-800.webp 800w"
+        sizes="(min-width:640px) 236px, 122px"
+        width={400}
+        height={566}
+        alt="صفحة من نموذج تقرير قياس أثر: متوسط الفصل قبل وبعد ورسم لكل مهارة"
+        className="h-auto w-full"
+      />
+      <img
+        src="/samples/impact-3-264.webp"
+        srcSet="/samples/impact-3-264.webp 264w, /samples/impact-3-800.webp 800w"
+        sizes="(min-width:640px) 236px, 122px"
+        loading="lazy"
+        width={400}
+        height={566}
+        alt=""
+        className="h-auto w-full border-t-2"
+      />
+    </div>
+  );
+}
