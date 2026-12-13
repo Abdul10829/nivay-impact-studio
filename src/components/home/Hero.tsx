@@ -1,22 +1,24 @@
 import { useEffect, useState } from "react";
-import { COUPON } from "@/config/offers";
-import { ar, couponActive, daysWord, timeLeft, today } from "@/lib/season";
+import { COUPON, priceLine } from "@/config/offers";
+import { ar, countdownTo, couponActive, daysWord, timeLeft, today } from "@/lib/season";
 import { Buy, Price, SampleLink, StoreHome, useSite } from "./site";
 
 /** Thin top strip: the coupon on exam days, otherwise the season's offer with its countdown. */
 export function TopStrip() {
-  const { now, season } = useSite();
+  const { now, season, offer } = useSite();
+  const ends = countdownTo(season);
   if (couponActive(now)) {
     return (
       <p className="bg-royal px-4 py-2 text-center text-base font-bold text-primary-foreground">
         كود <span dir="ltr">{COUPON.code}</span> {COUPON.text}
+        <span className="font-normal"> ({COUPON.note})</span>
       </p>
     );
   }
   return (
     <div className="flex min-h-11 flex-wrap items-center justify-center gap-x-2 bg-royal px-2 py-1.5 text-center text-base leading-7 text-primary-foreground">
-      <b>{season.strip}</b>
-      {season.countdownTo ? <Countdown to={season.countdownTo} /> : null}
+      <b>{priceLine(offer)}</b>
+      {ends ? <Countdown to={ends} /> : null}
     </div>
   );
 }
@@ -96,6 +98,7 @@ function OfferText() {
     <>
       <p className="text-lg font-bold leading-7">{offer.name}</p>
       <p className="mb-3 mt-1 leading-7 text-muted-foreground">{offer.line}</p>
+      {offer.extra ? <p className="-mt-2 mb-3 font-bold leading-7">{offer.extra}</p> : null}
       <Price item={offer} big />
       {season.countdownLabel ? (
         <p className="mt-2 font-bold leading-7 text-primary">{season.countdownLabel}</p>

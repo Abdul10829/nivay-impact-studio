@@ -25,8 +25,9 @@ function withTags(base: string, campaign: Campaign, season: SeasonId, content: s
   return url.toString();
 }
 
-export function storeUrl(id: number, campaign: Campaign, season: SeasonId, content: string) {
-  return withTags(`https://nivay.store/p${id}`, campaign, season, content);
+export function storeUrl(id: number | null, campaign: Campaign, season: SeasonId, content: string) {
+  // Only PREVIEW_PENDING shows a product without an id; its button then opens the store home.
+  return withTags(`https://nivay.store/${id ? `p${id}` : ""}`, campaign, season, content);
 }
 
 export function storeHome(campaign: Campaign, season: SeasonId, content: string) {

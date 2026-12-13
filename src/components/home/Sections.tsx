@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, FileText, MessageCircle, ShoppingBag } from "lucide-react";
+import { ChevronDown, FileText, MessageCircle, ShoppingBag, Star } from "lucide-react";
 import {
   FAQS,
+  BUNDLES,
+  ENTRY,
   FIRST_CARD_BADGE,
-  FIRST_ROW,
+  priceLine,
   FREE_TOOLS,
   MORE_SERVICES,
   product,
@@ -15,7 +17,7 @@ import {
 } from "@/config/offers";
 import { toolUrl } from "@/lib/links";
 import { ttqTrack } from "@/lib/nivay";
-import { ar, stationAt } from "@/lib/season";
+import { ar, firstRow, isVisible, stationAt, visibleKeys } from "@/lib/season";
 import {
   Buy,
   buyClass,
@@ -28,23 +30,36 @@ import {
   WhatsApp,
 } from "./site";
 
+function Stars() {
+  return (
+    <span aria-hidden="true" className="flex gap-0.5 text-primary">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <Star key={n} className="size-5 fill-current" />
+      ))}
+    </span>
+  );
+}
+
 export function Reviews() {
   return (
-    <Section
-      title="آراء المعلمين والمعلمات"
-      lead={
-        SALLA_RATING
-          ? `${ar(SALLA_RATING.average)} من ٥، متوسط ${ar(SALLA_RATING.count)} تقييمًا في متجرنا على سلة.`
-          : "تقييمات حقيقية من متجرنا في سلة."
-      }
-    >
-      <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
-        {REVIEWS.map((review) => (
-          <li key={review.text} className="border-s-4 border-sky-blue/50 ps-4">
-            <blockquote className="text-lg leading-8">{review.text}</blockquote>
-            <p className="mt-1 text-muted-foreground">
-              {review.who} · {review.source}
+    <Section id="reviews" title="آراء عملائنا" band>
+      {SALLA_RATING ? (
+        <div className="mb-5 flex items-center gap-4">
+          <b className="text-5xl leading-none tabular-nums">{ar(SALLA_RATING.average)}</b>
+          <div>
+            <Stars />
+            <p className="mt-1 leading-7 text-muted-foreground">
+              {ar(SALLA_RATING.fiveStars)} من {ar(SALLA_RATING.count)} تقييمًا في سلة بـ٥ نجوم
             </p>
+          </div>
+        </div>
+      ) : null}
+      <ul className="grid gap-4 sm:grid-cols-[2fr_1fr_1fr]">
+        {REVIEWS.map((review) => (
+          <li key={review.text} className="flex flex-col rounded-3xl border bg-card p-5">
+            <blockquote className="flex-1 text-lg leading-8">«{review.text}»</blockquote>
+            <p className="mt-3 font-bold">{review.who}</p>
+            <p className="text-muted-foreground">{review.source}</p>
           </li>
         ))}
       </ul>
@@ -60,7 +75,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <Section title="كيف تشتغل؟" band>
+    <Section title="كيف تشتغل؟">
       <ol className="grid gap-5 sm:grid-cols-3 sm:gap-8">
         {STEPS.map(({ Icon, title, text }, i) => (
           <li key={title} className="flex items-start gap-4">
@@ -80,49 +95,104 @@ export function HowItWorks() {
   );
 }
 
+function Card({ id, badge, place }: { id: ProductKey; badge?: string; place: string }) {
+  const item = product(id);
+  return (
+    <article
+      className={`flex flex-col rounded-3xl bg-card p-5 ${badge ? "border-2 border-primary" : "border"}`}
+    >
+      {badge ? (
+        <span className="mb-2 self-start rounded-full bg-blush px-3.5 py-0.5 font-bold text-primary">
+          {badge}
+        </span>
+      ) : null}
+      <h3 className="text-xl leading-8">{item.name}</h3>
+      <p className="mt-1 leading-7 text-muted-foreground">{item.line}</p>
+      <p className="flex-1 font-bold leading-7">{item.extra}</p>
+      <div className="mt-4 flex items-end justify-between gap-3">
+        <Price item={item} />
+        <span className="text-muted-foreground">{item.delivery}</span>
+      </div>
+      <Buy item={item} place={`${place}_${id}`} className={`${buyClass} mt-4 w-full`}>
+        اطلب<span className="sr-only"> {item.name}</span>
+      </Buy>
+      {item.sample ? (
+        <SampleLink
+          slug={item.sample}
+          label={`شوف نموذج ${item.name}`}
+          className={`${linkClass} mx-auto mt-1`}
+        >
+          شوف نموذج
+        </SampleLink>
+      ) : null}
+    </article>
+  );
+}
+
 export function MainCards() {
+  const { now, season } = useSite();
   return (
     <Section id="offers" title="اختر اللي يناسبك">
       <div className="grid gap-4 md:grid-cols-3">
-        {FIRST_ROW.map((key, i) => {
-          const item = product(key);
-          return (
-            <article
-              key={key}
-              className={`flex flex-col rounded-3xl bg-card p-5 ${i === 0 ? "border-2 border-primary" : "border"}`}
-            >
-              {i === 0 ? (
-                <span className="mb-2 self-start rounded-full bg-blush px-3.5 py-0.5 font-bold text-primary">
-                  {FIRST_CARD_BADGE}
-                </span>
-              ) : null}
-              <h3 className="text-xl leading-8">{item.name}</h3>
-              <p className="mt-1 flex-1 leading-7 text-muted-foreground">{item.line}</p>
-              <div className="mt-4 flex items-end justify-between gap-3">
-                <Price item={item} />
-                <span className="text-muted-foreground">{item.delivery}</span>
-              </div>
-              <Buy item={item} place={`card_${key}`} className={`${buyClass} mt-4 w-full`}>
-                اطلب<span className="sr-only"> {item.name}</span>
-              </Buy>
-              {item.sample ? (
-                <SampleLink
-                  slug={item.sample}
-                  label={`شوف نموذج ${item.name}`}
-                  className={`${linkClass} mx-auto mt-1`}
-                >
-                  شوف نموذج
-                </SampleLink>
-              ) : null}
-            </article>
-          );
-        })}
+        {firstRow(season, now).map((key, i) => (
+          <Card
+            key={key}
+            id={key}
+            place="card"
+            {...(i === 0 && product(key).was ? { badge: FIRST_CARD_BADGE } : {})}
+          />
+        ))}
+      </div>
+      <Entry />
+    </Section>
+  );
+}
+
+/** The low-price way in, with a text link to the full service beside it. */
+function Entry() {
+  const { now } = useSite();
+  const item = product(ENTRY.product);
+  const next = product(ENTRY.next);
+  if (!isVisible(item, now)) return null;
+  return (
+    <article className="mt-4 grid gap-x-8 gap-y-4 rounded-3xl border bg-blush p-5 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h3 className="text-xl leading-8">{item.name}</h3>
+        <p className="mt-1 leading-7">{item.line}</p>
+        <p className="font-bold leading-7 text-primary">{item.extra}</p>
+      </div>
+      <div className="md:w-64">
+        <Price item={item} />
+        <Buy item={item} place={`entry_${ENTRY.product}`} className={`${buyClass} mt-3 w-full`}>
+          راجعوا ملفي
+        </Buy>
+        <Buy item={next} place={`entry_${ENTRY.next}`} className={`${linkClass} mt-1`}>
+          {priceLine(next)}
+        </Buy>
+      </div>
+    </article>
+  );
+}
+
+export function Bundles() {
+  const { now, season } = useSite();
+  const shown = firstRow(season, now);
+  const keys = visibleKeys(BUNDLES, now).filter((key) => !shown.includes(key));
+  return (
+    <Section id="bundles" title="الباقات" lead="أوفر من طلب كل شي لحاله." band>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {keys.map((key) => (
+          <Card key={key} id={key} place="bundle" />
+        ))}
       </div>
     </Section>
   );
 }
 
-function List({ title, keys, note }: { title: string; keys: ProductKey[]; note: string }) {
+function List({ title, keys: all, note }: { title: string; keys: ProductKey[]; note: string }) {
+  const { now, season } = useSite();
+  const shown = firstRow(season, now);
+  const keys = visibleKeys(all, now).filter((key) => !shown.includes(key));
   return (
     <details
       className="group rounded-3xl border bg-card"
@@ -177,7 +247,7 @@ function List({ title, keys, note }: { title: string; keys: ProductKey[]; note: 
 
 export function MoreLists() {
   return (
-    <Section title="تحتاج شي ثاني؟" band>
+    <Section title="تحتاج شي ثاني؟">
       <div className="grid gap-4">
         <List title="خدمات أكثر" note="نجهّزها عنك" keys={MORE_SERVICES} />
         <List title="أدوات جاهزة" note="ملفات وأدوات بسعر بسيط" keys={READY_TOOLS} />
@@ -213,7 +283,7 @@ export function YearMap() {
       >
         {YEAR_MAP.map((stop, i) => {
           const on = i === current;
-          const main = stop.product;
+          const main = visibleKeys(stop.products, now)[0] ?? stop.products.at(-1)!;
           const item = product(main);
           return (
             <li
@@ -244,9 +314,11 @@ export function YearMap() {
                 اطلبه · {ar(item.price)} ر.س
               </Buy>
               <div className="mt-1 flex min-h-22 flex-col items-center">
-                <SampleLink slug={stop.sample} label={`شوف نموذج ${item.name}`}>
-                  شوف نموذج
-                </SampleLink>
+                {item.sample ? (
+                  <SampleLink slug={item.sample} label={`شوف نموذج ${item.name}`}>
+                    شوف نموذج
+                  </SampleLink>
+                ) : null}
                 {stop.also ? (
                   <Buy
                     item={product(stop.also.product)}
@@ -256,8 +328,8 @@ export function YearMap() {
                     {stop.also.label}
                   </Buy>
                 ) : null}
-                {stop.free ? (
-                  <SampleLink slug={stop.free.sample}>{stop.free.label}</SampleLink>
+                {stop.extraSample ? (
+                  <SampleLink slug={stop.extraSample.sample}>{stop.extraSample.label}</SampleLink>
                 ) : null}
               </div>
             </li>
@@ -273,7 +345,12 @@ export function YearMap() {
 export function FreeTools() {
   const { campaign, season } = useSite();
   return (
-    <Section id="tools" title="احسبها بنفسك" lead="مجانًا وبدون تسجيل. بياناتك ما تطلع من جهازك.">
+    <Section
+      id="tools"
+      title="احسبها بنفسك"
+      lead="مجانًا وبدون تسجيل. بياناتك ما تطلع من جهازك."
+      band
+    >
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {FREE_TOOLS.map((tool) => (
           <li key={tool.slug}>
@@ -316,7 +393,7 @@ export function Faq() {
 
 /** Phone bar and the small WhatsApp button: both appear once the hero is behind the visitor. */
 export function Floating() {
-  const { season, offer } = useSite();
+  const { offer } = useSite();
   const [past, setPast] = useState(false);
   useEffect(() => {
     const end = document.getElementById("hero-end");
@@ -344,7 +421,6 @@ export function Floating() {
       >
         <WaIcon />
       </WhatsApp>
-      <span className="sr-only">{season.strip}</span>
     </>
   );
 }

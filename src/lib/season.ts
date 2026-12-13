@@ -1,12 +1,17 @@
 // Which offer is live now. Pure functions, checked by src/lib/season.test.ts.
+import { ar } from "./digits";
 import {
   COUPON,
+  FIRST_ROW,
   FORCE_SEASON,
   PREVIEW_DATE,
+  PREVIEW_PENDING,
   product,
+  SCHOOL_YEAR_END,
   SEASONS,
   YEAR_MAP,
   type Product,
+  type ProductKey,
   type Season,
 } from "@/config/offers";
 
@@ -15,11 +20,37 @@ export function today(): number {
   return PREVIEW_DATE ? Date.parse(PREVIEW_DATE) : Date.now();
 }
 
-export function seasonAt(now: number, forced = FORCE_SEASON): Season {
-  const pinned = forced && SEASONS.find((s) => s.id === forced);
-  if (pinned) return pinned;
-  const started = SEASONS.filter((s) => Date.parse(s.from) <= now);
-  return started[started.length - 1] ?? SEASONS[0]!;
+/** Only products with a live Salla page are shown, inside their own dates. */
+export function isVisible(item: Product, now: number, pending = PREVIEW_PENDING) {
+  if (!pending && (item.enabled === false || item.id === null)) return false;
+  return (
+    (!item.from || now >= Date.parse(item.from)) && (!item.until || now < Date.parse(item.until))
+  );
+}
+
+export function visibleKeys(keys: readonly ProductKey[], now: number, pending = PREVIEW_PENDING) {
+  return keys.filter((key) => isVisible(product(key), now, pending));
+}
+
+export function seasonAt(now: number, forced = FORCE_SEASON, pending = PREVIEW_PENDING): Season {
+  const season =
+    (forced && SEASONS.find((s) => s.id === forced)) ||
+    SEASONS.filter((s) => Date.parse(s.from) <= now).at(-1) ||
+    SEASONS[0]!;
+  // A pinned season ignores the dates, so only the missing link counts there.
+  const item = product(season.product);
+  const sellable = pending || (item.enabled !== false && item.id !== null);
+  return !sellable && season.fallback ? { ...season, ...season.fallback } : season;
+}
+
+/** The countdown ends when the next offer in the table starts. */
+export function countdownTo(season: Season) {
+  return season.countdown ? SEASONS[SEASONS.findIndex((s) => s.id === season.id) + 1]?.from : null;
+}
+
+/** Three cards: the live offer first, then the fixed ones, none twice. */
+export function firstRow(season: Season, now: number) {
+  return [...new Set([season.product, ...visibleKeys(FIRST_ROW, now)])].slice(0, 3);
 }
 
 export function seasonProduct(season: Season): Product {
@@ -49,15 +80,10 @@ export function daysWord(n: number) {
   return `${ar(n)} ${n <= 10 ? "أيام" : "يوم"}`;
 }
 
-/** Western digits to Arabic-Indic ones for text the visitor reads: 149 -> "١٤٩". */
-export function ar(value: number | string) {
-  return String(value)
-    .replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]!)
-    .replace(/([٠-٩])\.([٠-٩])/g, "$1٫$2");
+/** Number of the year-map station that is on now, or -1 after the school year. */
+export function stationAt(now: number) {
+  if (now >= Date.parse(SCHOOL_YEAR_END)) return -1;
+  return YEAR_MAP.filter((s) => Date.parse(s.from) <= now).length - 1;
 }
 
-/** Number of the year-map station that is on now (Riyadh days), or -1 between stations. */
-export function stationAt(now: number) {
-  const day = new Date(now + 3 * 3_600_000).toISOString().slice(0, 10);
-  return YEAR_MAP.findIndex((s) => day >= s.from && day <= s.to);
-}
+export { ar };

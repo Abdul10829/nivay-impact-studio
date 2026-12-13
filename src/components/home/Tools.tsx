@@ -4,7 +4,7 @@ import { checkerResult, ELEMENTS } from "@/lib/checker";
 import { FINDER, finderResult } from "@/lib/finder";
 import { computeImpact, ttqTrack } from "@/lib/nivay";
 import { ar } from "@/lib/season";
-import { Buy, buyClass, linkClass, Price, SampleLink } from "./site";
+import { Buy, buyClass, linkClass, Price, SampleLink, useSite } from "./site";
 
 const choice =
   "min-h-13 w-full rounded-2xl border-2 bg-card px-4 py-2.5 text-start text-lg font-bold transition-colors hover:border-primary active:border-primary";
@@ -193,6 +193,7 @@ export function Checklist() {
 export function TimeSaver() {
   const [files, setFiles] = useState(4);
   const [hours, setHours] = useState(3);
+  const { season } = useSite();
   return (
     <div>
       <Slider label="كم ملف أو تقرير عليك؟" value={files} min={1} max={12} onChange={setFiles} />
@@ -200,7 +201,7 @@ export function TimeSaver() {
       <p aria-live="polite" className="mt-3 text-xl font-bold leading-9">
         هذي {ar(files * hours)} ساعة تنسيق. خلّها علينا.
       </p>
-      <Next id="season" place="tool_time" lead="نجهّز لك التقرير والخطة العلاجية عنك." />
+      <Next id={season.product} place="tool_time" lead="عرضنا الحالي:" />
     </div>
   );
 }
