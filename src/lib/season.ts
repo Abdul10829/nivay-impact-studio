@@ -5,6 +5,7 @@ import {
   PREVIEW_DATE,
   product,
   SEASONS,
+  YEAR_MAP,
   type Product,
   type Season,
 } from "@/config/offers";
@@ -53,4 +54,10 @@ export function ar(value: number | string) {
   return String(value)
     .replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]!)
     .replace(/([٠-٩])\.([٠-٩])/g, "$1٫$2");
+}
+
+/** Number of the year-map station that is on now (Riyadh days), or -1 between stations. */
+export function stationAt(now: number) {
+  const day = new Date(now + 3 * 3_600_000).toISOString().slice(0, 10);
+  return YEAR_MAP.findIndex((s) => day >= s.from && day <= s.to);
 }

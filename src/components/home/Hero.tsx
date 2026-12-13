@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { COUPON } from "@/config/offers";
 import { ar, couponActive, daysWord, timeLeft, today } from "@/lib/season";
-import { openSample } from "./Samples";
-import { Buy, Price, StoreHome, useSite } from "./site";
+import { Buy, Price, SampleLink, StoreHome, useSite } from "./site";
 
 /** Thin top strip: the coupon on exam days, otherwise the season's offer with its countdown. */
 export function TopStrip() {
@@ -72,13 +71,12 @@ export function Hero() {
           <Buy item={offer} place="hero" className={`${HERO_BUTTON} w-full`}>
             {season.cta}
           </Buy>
-          <button
-            type="button"
-            onClick={() => openSample(season.product === "nafs" ? "analyzer" : "impact")}
-            className="mx-auto flex min-h-11 items-center px-4 font-bold text-secondary underline decoration-2 decoration-sky-blue/50 underline-offset-8"
+          <SampleLink
+            slug={offer.sample ?? "impact"}
+            className="mx-auto flex min-h-11 w-fit items-center px-4 font-bold text-secondary underline decoration-2 decoration-sky-blue/50 underline-offset-8"
           >
             شوف نموذج
-          </button>
+          </SampleLink>
           <p className="text-center leading-7 text-muted-foreground sm:text-start">
             {season.promise}
           </p>

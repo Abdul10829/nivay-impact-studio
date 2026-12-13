@@ -5,10 +5,11 @@
 /** للتجربة: اكتب تاريخًا مثل "2027-01-05T10:00:00+03:00" وتتصرف الصفحة كأنه اليوم. اتركه null. */
 export const PREVIEW_DATE: string | null = null;
 
-/** لتثبيت عرض معيّن يدويًا: "nihaya1448" أو "f2_1448" أو "nafs1448". اتركه null عشان يتبدّل لوحده. */
+/** لتثبيت عرض معيّن يدويًا: "nihaya1448" أو "f2_1448" أو "nafs1448" أو "taqyeem1448". اتركه null عشان يتبدّل لوحده. */
 export const FORCE_SEASON: SeasonId | null = null;
 
 export const SAMPLES_SITE = "https://nivay-samples-site.vercel.app"; // بعد تفعيل الدومين: https://samples.nivay.store
+export const TOOLS_SITE = "https://nivay-tools.vercel.app"; // بعد تفعيل الدومين: https://tools.nivay.store
 export const WHATSAPP = "966599904143";
 export const FREELANCE_NO = "FL-715921113";
 /** متوسط كل التقييمات المسجلة في سلة يوم ١٣ ديسمبر ٢٠٢٦. حدّثهم مع بعض، أو خلّهم null ويختفي السطر. */
@@ -30,6 +31,7 @@ export type Product = {
 };
 
 const DAYS_1_2 = "١–٢ يوم عمل";
+const DAYS_5_7 = "٥–٧ أيام عمل";
 
 export const PRODUCTS = {
   season: {
@@ -39,7 +41,7 @@ export const PRODUCTS = {
     price: 59,
     was: 87,
     delivery: DAYS_1_2,
-    sample: "impact",
+    sample: "season-bundle",
   },
   impact: {
     id: 538112779,
@@ -62,6 +64,7 @@ export const PRODUCTS = {
     name: "تقرير أثر + باركود الشواهد",
     line: "التقرير وشواهده في ملف واحد",
     price: 49,
+    delivery: DAYS_1_2,
     sample: "impact-evidence",
   },
   impactAdvanced: {
@@ -69,13 +72,15 @@ export const PRODUCTS = {
     name: "تقرير قياس الأثر المتقدم",
     line: "تحليل لكل مهارة وخطة علاجية مفصّلة",
     price: 79,
+    delivery: DAYS_1_2,
     sample: "impact-advanced",
   },
   impactTwo: {
     id: 764667607,
-    name: "تقريرين قياس أثر لصفّين + الشواهد بالباركود",
+    name: "وفّر لصفّين: تقريرين مع باركود الشواهد",
     line: "تقرير مستقل لكل صف ومعه شواهده",
     price: 89,
+    delivery: DAYS_1_2,
     sample: "impact-evidence",
   },
   initiativeImpact: {
@@ -83,18 +88,22 @@ export const PRODUCTS = {
     name: "اختبار قبلي وبعدي + تقرير قياس أثر",
     line: "نجهّز الاختبارين، وبعد النتائج نجهّز التقرير",
     price: 99,
+    delivery: DAYS_5_7,
+    sample: "impact-evidence",
   },
   programsShort: {
     id: 1776751760,
     name: "قياس أثر البرامج المدرسية — المختصرة",
     line: "حتى ٣ برامج",
     price: 149,
+    sample: "school-programs",
   },
   programsFull: {
     id: 561712267,
     name: "قياس أثر البرامج المدرسية — الكاملة مع باركود",
     line: "كل برامجك بتصميم موحّد وباركود للشواهد",
     price: 299,
+    sample: "school-programs",
   },
   school: {
     id: 173387322,
@@ -130,6 +139,7 @@ export const PRODUCTS = {
     name: "محلل نافس",
     line: "ملف Excel يحلّل نتائج التدريب على نافس",
     price: 39,
+    sample: "nafs",
   },
   board: {
     id: 1230983768,
@@ -188,7 +198,7 @@ export const READY_TOOLS: ProductKey[] = [
 ];
 
 // ---------- العرض الموسمي ----------
-export type SeasonId = "nihaya1448" | "f2_1448" | "nafs1448";
+export type SeasonId = "nihaya1448" | "f2_1448" | "nafs1448" | "taqyeem1448";
 export type Season = {
   /** هو نفسه utm_campaign. */
   id: SeasonId;
@@ -252,6 +262,19 @@ export const SEASONS: Season[] = [
     metaDescription:
       "محلل نافس: ملف Excel يحلّل نتائج التدريب ويوضح المهارات الأضعف بـ٣٩ ر.س، تحمّله فورًا بعد الدفع، للمعلم والمعلمة.",
   },
+  {
+    id: "taqyeem1448",
+    from: "2027-05-01T00:00:00+03:00",
+    product: "impact",
+    headline: "أثبت أثر سنتك بالأرقام قبل التقييم النهائي",
+    strip: "تقرير قياس الأثر، نجهّزه عنك بـ٣٩",
+    cta: "اطلبه الحين",
+    promise: SERVICE_PROMISE,
+    ogImage: "/og-taqyeem1448.jpg",
+    metaTitle: "تقرير قياس الأثر نجهّزه عنك بـ٣٩ | نيفاي ستوديو",
+    metaDescription:
+      "تقرير قياس أثر PDF من نتائج طلابك بـ٣٩ ر.س، نجهّزه عنك خلال ١–٢ يوم عمل قبل التقييم النهائي، للمعلم والمعلمة.",
+  },
 ];
 
 /** كود أيام الاختبارات: يظهر في الشريط العلوي بهالفترة بس، وما يشتغل على الباقات. */
@@ -262,27 +285,73 @@ export const COUPON = {
   to: "2027-01-08T00:00:00+03:00",
 };
 
-// ---------- محطات العام ----------
-// المواعيد بدون يوم محدد لأن صفحة تقويم وزارة التعليم ما تعرضها (آخر تحقق ١٣ ديسمبر ٢٠٢٦).
-export const MILESTONES: { when: string; title: string; text: string; product: ProductKey }[] = [
+// ---------- خريطة السنة ----------
+// المحطة تضيء لحالها بين from و to بتوقيت الرياض (اليومان داخلان في المحطة).
+// المصدر: تقويم وزارة التعليم (إجازة منتصف العام ٨–١٦ يناير، آخر يوم ٢٤ يونيو ٢٠٢٧).
+// نافس ما أُعلن موعده، فنكتب «متوقع». لا تضف تاريخ اختبارات بدون مصدر رسمي.
+export type Station = {
+  from: string;
+  to: string;
+  when: string;
+  title: string;
+  need: string;
+  /** صفحة النموذج في موقع النماذج. */
+  sample: string;
+  /** زر الطلب. */
+  product: ProductKey;
+  /** منتج ثاني كرابط تحت الزر. */
+  also?: { product: ProductKey; label: string };
+  /** نموذج مجاني في موقع النماذج. */
+  free?: { label: string; sample: string };
+};
+export const YEAR_MAP: Station[] = [
   {
-    when: "منتصف يناير",
-    title: "بداية الفصل الثاني",
-    text: "قِس أثر الفصل الأول وابدأ بخطة واضحة.",
-    product: "impact",
+    from: "2026-12-01",
+    to: "2027-01-16",
+    when: "ديسمبر – يناير",
+    title: "مراجعة منتصف العام والشواهد",
+    need: "شاهد واضح لكل عنصر قبل المراجعة.",
+    sample: "impact-evidence",
+    product: "impactEvidence",
+    also: { product: "portfolioSelf", label: "ملف إنجاز للتعبئة" },
   },
   {
-    when: "متوقع في أبريل",
-    title: "اختبارات نافس",
-    text: "حلّل نتائج التدريب واعرف أضعف مهارة.",
+    from: "2027-01-17",
+    to: "2027-02-28",
+    when: "يناير – فبراير",
+    title: "تحليل النتائج والخطط العلاجية",
+    need: "تعرف مين يحتاج دعم، وفي أي مهارة.",
+    sample: "analyzer",
+    product: "analyzer",
+    free: { label: "خطة علاجية مجانية", sample: "remedial" },
+  },
+  {
+    from: "2027-03-01",
+    to: "2027-04-30",
+    when: "مارس – أبريل",
+    title: "الاستعداد لنافس (متوقع)",
+    need: "تقفل فجوات المؤشرات قبل الاختبار.",
+    sample: "nafs",
     product: "nafs",
   },
   {
-    when: "متوقع أبريل–مايو",
-    title: "تقييم الأداء الوظيفي في فارس",
-    text: "خلّ شواهدك مرتبة من الحين.",
-    product: "portfolio",
+    from: "2027-05-01",
+    to: "2027-06-24",
+    when: "مايو – ٢٤ يونيو",
+    title: "التقييم النهائي وتقارير الأثر",
+    need: "تثبت أثر شغلك بالأرقام.",
+    sample: "impact",
+    product: "impact",
+    also: { product: "completeBundle", label: "الباقة الشاملة" },
   },
+];
+
+// ---------- احسبها بنفسك ----------
+export const FREE_TOOLS: { slug: string; title: string; text: string }[] = [
+  { slug: "improvement", title: "نسبة التحسّن", text: "قبلي وبعدي، وجملة جاهزة للتقرير" },
+  { slug: "readiness", title: "جاهزية الأداء الوظيفي", text: "وش ناقصك من العناصر الـ١١" },
+  { slug: "mastery", title: "نسبة الإتقان", text: "كم طالب أتقن المهارة" },
+  { slug: "nafs", title: "فجوات نافس", text: "خريطة أحمر وأصفر وأخضر" },
 ];
 
 // ---------- آراء حقيقية، بدون أسماء ----------
@@ -305,7 +374,7 @@ export const FAQS: [string, string][] = [
   ],
   [
     "كم تاخذ المدة؟",
-    "باقة نهاية الفصل وتقرير قياس الأثر ١–٢ يوم عمل، وملف الإنجاز ٣–٥ أيام عمل، من اكتمال بياناتك. وملفات Excel تحمّلها فورًا بعد الدفع.",
+    "باقة نهاية الفصل وتقرير قياس الأثر ١–٢ يوم عمل، وملف الإنجاز ٣–٥، والمبادرة ٥–٧، والباقة الكاملة ٧–١٠ أيام عمل، من اكتمال بياناتك. وملفات Excel تحمّلها فورًا بعد الدفع.",
   ],
   ["هل تطلبون أسماء الطلاب؟", "لا. تكفي الدرجات بالأرقام أو الأحرف الأولى بدل الأسماء."],
   ["أقدر أطلب تعديل؟", "نعم، تعديل مجاني خلال ٧ أيام من التسليم."],

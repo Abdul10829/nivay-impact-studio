@@ -1,5 +1,5 @@
 // Every outgoing link: store (with UTM), samples site and WhatsApp. Checked by src/lib/links.test.ts.
-import { SAMPLES_SITE, WHATSAPP, type SeasonId } from "@/config/offers";
+import { SAMPLES_SITE, TOOLS_SITE, WHATSAPP, type SeasonId } from "@/config/offers";
 
 export type Campaign = Partial<Record<"utm_source" | "utm_medium" | "utm_campaign", string>>;
 
@@ -35,6 +35,10 @@ export function storeHome(campaign: Campaign, season: SeasonId, content: string)
 
 export function sampleUrl(slug: string, campaign: Campaign, season: SeasonId) {
   return withTags(`${SAMPLES_SITE}/${slug}`, campaign, season, "studio");
+}
+
+export function toolUrl(slug: string, campaign: Campaign, season: SeasonId) {
+  return withTags(`${TOOLS_SITE}/${slug}`, campaign, season, "studio");
 }
 
 export function waUrl(text: string) {

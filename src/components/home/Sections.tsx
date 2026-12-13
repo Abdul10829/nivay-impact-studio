@@ -1,19 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, FileText, MessageCircle, ShoppingBag } from "lucide-react";
 import {
   FAQS,
   FIRST_CARD_BADGE,
   FIRST_ROW,
-  MILESTONES,
+  FREE_TOOLS,
   MORE_SERVICES,
   product,
   READY_TOOLS,
   REVIEWS,
   SALLA_RATING,
+  YEAR_MAP,
   type ProductKey,
 } from "@/config/offers";
+import { toolUrl } from "@/lib/links";
 import { ttqTrack } from "@/lib/nivay";
-import { ar } from "@/lib/season";
+import { ar, stationAt } from "@/lib/season";
 import {
   Buy,
   buyClass,
@@ -145,7 +147,10 @@ function List({ title, keys, note }: { title: string; keys: ProductKey[]; note: 
             <li key={key} className="grid grid-cols-[1fr_auto] items-center gap-x-4 border-t py-4">
               <div>
                 <h3 className="text-lg leading-7">{item.name}</h3>
-                <p className="leading-7 text-muted-foreground">{item.line}</p>
+                <p className="leading-7 text-muted-foreground">
+                  {item.line}
+                  {item.delivery ? ` · ${item.delivery}` : ""}
+                </p>
                 <div className="flex flex-wrap items-center gap-x-5">
                   <Price item={item} />
                   {item.sample ? (
@@ -177,34 +182,113 @@ export function MoreLists() {
         <List title="خدمات أكثر" note="نجهّزها عنك" keys={MORE_SERVICES} />
         <List title="أدوات جاهزة" note="ملفات وأدوات بسعر بسيط" keys={READY_TOOLS} />
         <a href="/tools" className={`${linkClass} justify-self-start`}>
-          محتار؟ جرّب «أي تقرير يناسبك؟» والأدوات المجانية
+          محتار؟ جاوب ٣ أسئلة ونقول لك أي تقرير يناسبك
         </a>
       </div>
     </Section>
   );
 }
 
-export function Milestones() {
+/** Swipeable line of four stops until the end of the school year; the current one is lit. */
+export function YearMap() {
+  const { now } = useSite();
+  const current = stationAt(now);
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const el = list.current;
+    const stop = el?.children[current] as HTMLElement | undefined;
+    if (!el || !stop) return;
+    // Moves the line only, never the page.
+    el.scrollBy({
+      left: stop.getBoundingClientRect().right - el.getBoundingClientRect().right + 16,
+    });
+  }, [current]);
   return (
-    <Section title="محطات العام">
-      <ol className="grid gap-6 sm:grid-cols-3">
-        {MILESTONES.map((stop) => {
-          const item = product(stop.product);
+    <Section title="وش تحتاج لين نهاية السنة؟" band>
+      <ol
+        ref={list}
+        tabIndex={0}
+        aria-label="محطات السنة الدراسية"
+        className="relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 md:grid md:grid-cols-4"
+      >
+        {YEAR_MAP.map((stop, i) => {
+          const on = i === current;
+          const main = stop.product;
+          const item = product(main);
           return (
             <li
               key={stop.title}
-              className="border-s-4 border-primary/70 ps-4 sm:border-s-0 sm:border-t-4 sm:ps-0 sm:pt-4"
+              aria-current={on ? "step" : undefined}
+              className={`flex w-[78%] shrink-0 snap-start flex-col rounded-3xl p-5 sm:w-[46%] md:w-auto ${
+                on ? "border-2 border-primary bg-card shadow-elegant" : "border bg-card"
+              }`}
             >
-              <span className="font-bold text-secondary">{stop.when}</span>
-              <h3 className="text-lg leading-8">{stop.title}</h3>
-              <p className="leading-7 text-muted-foreground">{stop.text}</p>
-              <Buy item={item} place={`stop_${stop.product}`} className={linkClass}>
-                {item.name} · {ar(item.price)} ر.س
+              <p className="flex items-center gap-2 font-bold text-secondary">
+                <span
+                  aria-hidden="true"
+                  className={`grid size-8 place-items-center rounded-full ${on ? "bg-primary text-primary-foreground" : "bg-sky-soft"}`}
+                >
+                  {ar(i + 1)}
+                </span>
+                {stop.when}
+                {on ? (
+                  <span className="ms-auto rounded-full bg-primary px-3 text-primary-foreground">
+                    الحين
+                  </span>
+                ) : null}
+              </p>
+              <h3 className="mt-2 text-lg leading-8">{stop.title}</h3>
+              <p className="leading-7 text-muted-foreground">{stop.need}</p>
+              <p className="mt-3 flex-1 font-bold leading-6">{item.name}</p>
+              <Buy item={item} place={`year_${main}`} className={`${buyClass} mt-3 w-full`}>
+                اطلبه · {ar(item.price)} ر.س
               </Buy>
+              <div className="mt-1 flex min-h-22 flex-col items-center">
+                <SampleLink slug={stop.sample} label={`شوف نموذج ${item.name}`}>
+                  شوف نموذج
+                </SampleLink>
+                {stop.also ? (
+                  <Buy
+                    item={product(stop.also.product)}
+                    place={`year_${stop.also.product}`}
+                    className={linkClass}
+                  >
+                    {stop.also.label}
+                  </Buy>
+                ) : null}
+                {stop.free ? (
+                  <SampleLink slug={stop.free.sample}>{stop.free.label}</SampleLink>
+                ) : null}
+              </div>
             </li>
           );
         })}
       </ol>
+      <p className="mt-2 text-muted-foreground">آخر يوم دراسي: الخميس ٢٤ يونيو ٢٠٢٧</p>
+    </Section>
+  );
+}
+
+/** Free calculators on the tools site. */
+export function FreeTools() {
+  const { campaign, season } = useSite();
+  return (
+    <Section id="tools" title="احسبها بنفسك" lead="مجانًا وبدون تسجيل. بياناتك ما تطلع من جهازك.">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {FREE_TOOLS.map((tool) => (
+          <li key={tool.slug}>
+            <a
+              href={toolUrl(tool.slug, campaign, season.id)}
+              onClick={() => ttqTrack("ClickButton", { content_name: `tool_${tool.slug}` })}
+              className="flex h-full flex-col rounded-3xl border bg-card p-4 transition-colors hover:border-primary"
+            >
+              <b className="text-lg leading-7">{tool.title}</b>
+              <span className="flex-1 leading-7 text-muted-foreground">{tool.text}</span>
+              <span className="mt-2 font-bold text-primary">جرّبها</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
@@ -227,25 +311,6 @@ export function Faq() {
         ))}
       </div>
     </Section>
-  );
-}
-
-export function FinalCta() {
-  const { season, offer } = useSite();
-  return (
-    <section className="px-4 py-11 sm:py-16">
-      <div className="mx-auto max-w-5xl rounded-3xl bg-card p-6 text-center ring-2 ring-primary sm:p-12">
-        <h2 className="text-2xl sm:text-3xl">{offer.name}</h2>
-        <p className="mt-1.5 text-muted-foreground">{offer.line}</p>
-        <div className="mt-4 flex justify-center">
-          <Price item={offer} big />
-        </div>
-        <Buy item={offer} place="final" className={`${buyClass} mt-5 w-full max-w-sm`}>
-          {season.cta}
-        </Buy>
-        <p className="mt-3 leading-7 text-muted-foreground">{season.promise}</p>
-      </div>
-    </section>
   );
 }
 
