@@ -137,7 +137,7 @@ export const PRODUCTS = {
   },
   portfolio: {
     id: 1663764573,
-    name: "ملف إنجازك جاهز باسمك",
+    name: "ملفك جاهز باسمك",
     line: "نرتّب ونصمّم ملفك من شواهدك وبياناتك أنت",
     price: PRICE.portfolio,
     delivery: "٣–٥ أيام عمل",
@@ -334,6 +334,22 @@ export function priceLine(item: Product) {
 }
 const line = (key: ProductKey) => priceLine(product(key));
 
+/** الصفحتان داخل الجوال في أعلى الصفحة، حسب نموذج منتج العرض. الباقي يأخذ صورة تقرير الأثر. */
+export const HERO_PAGES: Record<string, { pages: [string, string]; alt: string }> = {
+  nafs: {
+    pages: ["nafs-2", "nafs-1"],
+    alt: "صفحة من نموذج محلل نافس: إتقان الفصل في كل مجال وكل مستوى",
+  },
+  analyzer: {
+    pages: ["analyzer-2", "analyzer-3"],
+    alt: "صفحة من نموذج محلل النتائج: متوسط كل مهارة وتوزيع الفئات",
+  },
+  default: {
+    pages: ["impact-2", "impact-3"],
+    alt: "صفحة من نموذج تقرير قياس أثر: متوسط الفصل قبل وبعد ورسم لكل مهارة",
+  },
+};
+
 export const SEASONS: Season[] = [
   {
     id: "nihaya1448",
@@ -462,7 +478,7 @@ export const REVIEWS: { text: string; who: string; source: string }[] = [
     source: "رسالة واتساب بعد التسليم",
   },
   { text: "رائع و احترافي ❤️❤️❤️❤️", who: "من جدة", source: "تقييم ٥ نجوم في سلة" },
-  { text: "رائع جداً، بارك الله فيك 🌷", who: "من الرياض", source: "تقييم ٥ نجوم في سلة" },
+  { text: "رائع جداً بارك الله فيك 🌷", who: "من الرياض", source: "تقييم ٥ نجوم في سلة" },
 ];
 
 export const FAQS: [string, string][] = [

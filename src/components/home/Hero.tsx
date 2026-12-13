@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { COUPON, priceLine } from "@/config/offers";
+import { COUPON, HERO_PAGES, priceLine } from "@/config/offers";
 import { ar, countdownTo, couponActive, daysWord, timeLeft, today } from "@/lib/season";
 import { Buy, Price, SampleLink, StoreHome, useSite } from "./site";
 
@@ -108,20 +108,22 @@ function OfferText() {
 }
 
 function Phone() {
+  const { offer } = useSite();
+  const { pages, alt } = HERO_PAGES[offer.sample ?? ""] ?? HERO_PAGES["default"]!;
   return (
     <div className="mx-auto aspect-[9/17.5] w-full max-w-[132px] overflow-hidden rounded-[1.4rem] border-[5px] border-navy-deep bg-card shadow-elegant sm:max-w-[250px] sm:rounded-[2.4rem] sm:border-8">
       <img
-        src="/samples/impact-2-264.webp"
-        srcSet="/samples/impact-2-264.webp 264w, /samples/impact-2-800.webp 800w"
+        src={`/samples/${pages[0]}-264.webp`}
+        srcSet={`/samples/${pages[0]}-264.webp 264w, /samples/${pages[0]}-800.webp 800w`}
         sizes="(min-width:640px) 236px, 122px"
         width={400}
         height={566}
-        alt="صفحة من نموذج تقرير قياس أثر: متوسط الفصل قبل وبعد ورسم لكل مهارة"
+        alt={alt}
         className="h-auto w-full"
       />
       <img
-        src="/samples/impact-3-264.webp"
-        srcSet="/samples/impact-3-264.webp 264w, /samples/impact-3-800.webp 800w"
+        src={`/samples/${pages[1]}-264.webp`}
+        srcSet={`/samples/${pages[1]}-264.webp 264w, /samples/${pages[1]}-800.webp 800w`}
         sizes="(min-width:640px) 236px, 122px"
         loading="lazy"
         width={400}

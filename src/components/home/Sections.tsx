@@ -311,7 +311,7 @@ export function YearMap() {
               <p className="leading-7 text-muted-foreground">{stop.need}</p>
               <p className="mt-3 flex-1 font-bold leading-6">{item.name}</p>
               <Buy item={item} place={`year_${main}`} className={`${buyClass} mt-3 w-full`}>
-                اطلبه · {ar(item.price)} ر.س
+                اطلب · {ar(item.price)} ر.س
               </Buy>
               <div className="mt-1 flex min-h-22 flex-col items-center">
                 {item.sample ? (
