@@ -196,7 +196,7 @@ export function Schools() {
   const keys = visibleKeys(SCHOOLS, now);
   if (!keys.length) return null;
   return (
-    <Section id="schools" title="خدمات المدارس" lead="للقائد والقائدة والوكيل: أثر برامجك ومدرستك في تقرير واحد.">
+    <Section id="schools" title="خدمات المدارس" lead="لمدير ومديرة المدرسة والوكيل والوكيلة: أثر برامجك ومدرستك في تقرير واحد.">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {keys.map((key) => (
           <Card key={key} id={key} place="schools" />
