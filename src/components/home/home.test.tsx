@@ -19,9 +19,10 @@ beforeEach(() => {
 });
 
 describe("home page", () => {
-  it("has one offer and one buy button in the hero", () => {
+  it("has one main buy button in the hero, then the portfolio upsell", () => {
     show(<Hero />);
-    expect(buys()).toHaveLength(1);
+    expect(buys()).toHaveLength(2);
+    expect(buys()[1]!.getAttribute("href")).toContain("/p1663764573?");
     expect(buys()[0]!.getAttribute("href")).toContain("/p122780193?");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("تقرير أثر");
   });
@@ -32,12 +33,12 @@ describe("home page", () => {
     expect(url.searchParams.get("utm_source")).toBe("whatsapp");
     expect(url.searchParams.get("utm_medium")).toBe("status");
   });
-  it("shows three cards, then fifteen more in the two lists", () => {
+  it("shows three cards, then twelve more in the two lists", () => {
     const first = show(<MainCards />);
     expect(buys()).toHaveLength(3);
     first.unmount();
     show(<MoreLists />);
-    expect(buys()).toHaveLength(15);
+    expect(buys()).toHaveLength(12);
   });
   it("has the season line in the strip", () => {
     show(<TopStrip />);

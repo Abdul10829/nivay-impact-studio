@@ -12,6 +12,7 @@ import {
   READY_TOOLS,
   REVIEWS,
   SALLA_RATING,
+  SCHOOLS,
   YEAR_MAP,
   type ProductKey,
 } from "@/config/offers";
@@ -70,7 +71,7 @@ export function Reviews() {
 const STEPS = [
   { Icon: ShoppingBag, title: "اطلب من سلة", text: "تختار وتدفع من صفحة المنتج." },
   { Icon: MessageCircle, title: "أرسل نتائج فصلك بالواتساب", text: "صورة أو ملف، بدون أسماء." },
-  { Icon: FileText, title: "استلم ملفك PDF جاهز", text: "مرتب للحفظ والطباعة." },
+  { Icon: FileText, title: "استلم ملفك جاهز", text: "PDF أو Word حسب الخدمة، مرتب للحفظ والطباعة." },
 ];
 
 export function HowItWorks() {
@@ -183,6 +184,22 @@ export function Bundles() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {keys.map((key) => (
           <Card key={key} id={key} place="bundle" />
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/** Schools: programs and whole-school impact, shown as cards for leaders. */
+export function Schools() {
+  const { now } = useSite();
+  const keys = visibleKeys(SCHOOLS, now);
+  if (!keys.length) return null;
+  return (
+    <Section id="schools" title="خدمات المدارس" lead="للقائد والقائدة والوكيل: أثر برامجك ومدرستك في تقرير واحد.">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {keys.map((key) => (
+          <Card key={key} id={key} place="schools" />
         ))}
       </div>
     </Section>
@@ -412,6 +429,15 @@ export function Floating() {
         <Buy item={offer} place="sticky" className={`${buyClass} flex-1`}>
           اطلب الحين
         </Buy>
+        <WhatsApp
+          place="sticky"
+          label="اسألنا على واتساب"
+          text={`السلام عليكم، عندي سؤال عن «${offer.name}» قبل ما أطلب`}
+          className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl border px-3 font-bold text-primary"
+        >
+          <WaIcon />
+          اسألنا
+        </WhatsApp>
       </div>
       <WhatsApp
         place="float"

@@ -17,8 +17,7 @@ import {
   REVIEWS,
   SEASONS,
   YEAR_MAP,
-  type Product,
-} from "./offers";
+  type Product, SCHOOLS } from "./offers";
 
 const all = Object.values(PRODUCTS) as Product[];
 
@@ -87,6 +86,7 @@ describe("page lists", () => {
   it("puts every product in exactly one list", () => {
     const listed = [
       ...new Set([...FIRST_ROW, ...MORE_SERVICES]),
+      ...SCHOOLS,
       ...BUNDLES,
       ...READY_TOOLS,
       ENTRY.product,

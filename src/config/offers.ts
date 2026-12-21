@@ -284,14 +284,13 @@ export const BUNDLES: ProductKey[] = [
 ];
 /** شارة البطاقة الأولى إذا فيها خصم. «الأكثر طلبًا» تُكتب فقط إذا أرقام سلة تثبتها. */
 export const FIRST_CARD_BADGE = "الأوفر";
+/** قسم المدارس الظاهر: للقائد والقائدة والوكيل. */
+export const SCHOOLS: ProductKey[] = ["programsShort", "school", "programsFull"];
 export const MORE_SERVICES: ProductKey[] = [
   "impactEvidence",
   "impactAdvanced",
   "impactTwo",
   "initiativeImpact",
-  "programsShort",
-  "programsFull",
-  "school",
   "skillsMap",
 ];
 export const READY_TOOLS: ProductKey[] = [
@@ -327,7 +326,7 @@ export type Season = Offer & {
   fallback?: Offer;
 };
 
-const SERVICE_PROMISE = ["تسليم ١–٢ يوم عمل", "تعديل مجاني ٧ أيام", "دفع آمن عبر سلة"].join(" · ");
+const SERVICE_PROMISE = ["تسليم ١–٢ يوم عمل من اكتمال بياناتك", "تعديلات مجانية إلين ترضى", "دفع آمن عبر سلة"].join(" · ");
 /** "باقة نهاية الفصل ٥٩ بدل ٨٧": تُكتب من الأسعار فوق. */
 export function priceLine(item: Product) {
   return `${item.name} ${ar(item.price)}${item.was ? ` بدل ${ar(item.was)}` : " ر.س"}`;
@@ -369,7 +368,7 @@ export const SEASONS: Season[] = [
     product: "secondTerm",
     headline: "ابدأ الفصل الثاني وأنت تعرف مستوى فصلك",
     cta: "اطلبها الحين",
-    promise: "تعديل مجاني ٧ أيام · دفع آمن عبر سلة",
+    promise: "تعديلات مجانية إلين ترضى · دفع آمن عبر سلة",
     ogImage: "/og-f2-bundle-1448.jpg",
     metaDescription: `${line("secondTerm")}: محلل النتائج واختبار قبلي وبعدي وتقرير أثر، وتشمل الخطة العلاجية. للمعلم والمعلمة.`,
     fallback: {
@@ -387,7 +386,7 @@ export const SEASONS: Season[] = [
     product: "nafsBundle",
     headline: "اعرف وين يحتاج طلابك قبل نافس",
     cta: "اطلبها الحين",
-    promise: "تعديل مجاني ٧ أيام · دفع آمن عبر سلة",
+    promise: "تعديلات مجانية إلين ترضى · دفع آمن عبر سلة",
     ogImage: "/og-nafs-bundle-1448.jpg",
     metaDescription: `${line("nafsBundle")}: محلل نافس مع خريطة المهارات وبطاقات التدخل لفصلك. للمعلم والمعلمة.`,
     fallback: {
@@ -482,7 +481,7 @@ export const FAQS: [string, string][] = [
     "باقة نهاية الفصل وتقرير قياس الأثر ١–٢ يوم عمل، وملف الإنجاز ٣–٥، والمبادرة ٥–٧، والباقة الكاملة ٧–١٠ أيام عمل، من اكتمال بياناتك. وملفات Excel تحمّلها فورًا بعد الدفع.",
   ],
   ["هل تطلبون أسماء الطلاب؟", "لا. تكفي الدرجات بالأرقام أو الأحرف الأولى بدل الأسماء."],
-  ["أقدر أطلب تعديل؟", "نعم، تعديل مجاني خلال ٧ أيام من التسليم."],
+  ["أقدر أطلب تعديل؟", "أكيد. التعديلات على نفس طلبك مجانية إلين ترضى، وأي شي جديد خارج الطلب نتفق عليه معك قبل التنفيذ."],
   ["كيف أدفع؟", "الدفع إلكتروني وآمن عبر متجرنا في سلة: مدى والبطاقة الائتمانية وApple Pay."],
   [
     "وش الفرق بين ستوديو والمتجر؟",

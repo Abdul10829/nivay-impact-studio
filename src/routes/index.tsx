@@ -12,6 +12,7 @@ import {
   MainCards,
   MoreLists,
   Reviews,
+  Schools,
   YearMap,
 } from "@/components/home/Sections";
 import { SiteProvider } from "@/components/home/site";
@@ -96,6 +97,7 @@ function Page() {
         <YearMap />
         <MainCards />
         <Bundles />
+        <Schools />
         <Samples />
         <Reviews />
         <HowItWorks />

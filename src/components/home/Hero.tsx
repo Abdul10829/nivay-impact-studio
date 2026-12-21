@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { HERO_PAGES, priceLine } from "@/config/offers";
+import { HERO_PAGES, priceLine, product, SALLA_RATING } from "@/config/offers";
 import { ar, countdownTo, daysWord, timeLeft, today } from "@/lib/season";
 import { Buy, Price, SampleLink, StoreHome, useSite } from "./site";
 
@@ -74,6 +74,21 @@ export function Hero() {
           <p className="text-center leading-7 text-muted-foreground sm:text-start">
             {season.promise}
           </p>
+          {SALLA_RATING ? (
+            <p className="mt-2 text-center font-bold leading-7 sm:text-start">
+              <span aria-hidden="true" className="text-primary">★★★★★</span>{" "}
+              {ar(SALLA_RATING.average)} من ٥ · {ar(SALLA_RATING.count)} تقييمًا في سلة
+            </p>
+          ) : null}
+          {offer.id !== product("portfolio").id ? (
+            <Buy
+              item={product("portfolio")}
+              place="hero_upsell"
+              className="mx-auto mt-3 flex min-h-11 w-fit items-center rounded-xl bg-card/70 px-4 text-center font-bold text-primary underline decoration-2 underline-offset-8 sm:mx-0"
+            >
+              تبي ملف إنجاز؟ نرتّبه باسمك بـ{ar(product("portfolio").price)} ر.س
+            </Buy>
+          ) : null}
         </div>
       </div>
       <div id="hero-end" aria-hidden="true" />
