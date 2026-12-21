@@ -190,6 +190,33 @@ export function Bundles() {
   );
 }
 
+/** NIVAY ONE: the teacher app, free to try with sample data. */
+export function NivayOne() {
+  return (
+    <section className="px-4 py-10 sm:py-14">
+      <div className="mx-auto grid max-w-5xl gap-5 rounded-3xl bg-royal p-6 text-primary-foreground sm:grid-cols-[1.3fr_1fr] sm:items-center sm:p-10">
+        <div>
+          <p className="font-bold text-[#f2c66d]">جديد · تطبيق NIVAY ONE</p>
+          <h2 className="mt-2 text-[1.6rem] leading-[1.35] sm:text-4xl">سوّها بنفسك من جوالك</h2>
+          <p className="mt-3 text-lg leading-8 opacity-90">
+            قياس أثر في دقيقة، وتقارير بهوية مدرستك، وملف أداء يتعبّى من شواهدك. جرّبه الحين ببيانات تجريبية بدون تسجيل.
+          </p>
+        </div>
+        <div className="grid gap-3">
+          <a
+            href="https://nivay.one/impact?try=1&ref=studio"
+            onClick={() => ttqTrack("ClickButton", { content_name: "nivay_one_try" })}
+            className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-[#e0b04c] px-6 text-xl font-bold text-[#154644]"
+          >
+            جرّب NIVAY ONE مجانًا
+          </a>
+          <p className="text-center leading-7 opacity-90">بعد التسجيل: كل المزايا ٣ أيام مجانًا</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Schools: programs and whole-school impact, shown as cards for leaders. */
 export function Schools() {
   const { now } = useSite();

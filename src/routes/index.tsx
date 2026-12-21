@@ -11,6 +11,7 @@ import {
   HowItWorks,
   MainCards,
   MoreLists,
+  NivayOne,
   Reviews,
   Schools,
   YearMap,
@@ -101,6 +102,7 @@ function Page() {
         <Samples />
         <Reviews />
         <HowItWorks />
+        <NivayOne />
         <FreeTools />
         <MoreLists />
         <Faq />
