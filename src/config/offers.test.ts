@@ -40,6 +40,7 @@ describe("prices", () => {
       538112779: [39, null],
       1663764573: [99, null],
       1439490958: [49, null],
+      247799615: [49, null],
       1804490960: [79, null],
       764667607: [89, null],
       79716572: [99, null],
@@ -76,6 +77,12 @@ describe("prices", () => {
       [],
     );
     expect(PRODUCTS.portfolio.price).toBe(99);
+  });
+  it("are the same on the live demo page, which is a plain file", () => {
+    const html = readFileSync(join(process.cwd(), "public/live.html"), "utf8");
+    const digits = String(PRODUCTS.live.price).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]!);
+    expect(html).toContain(`اطلبه بـ${digits} ر.س`);
+    expect(html).toContain(`nivay.store/p${PRODUCTS.live.id}`);
   });
   it("all end in 9", () => {
     for (const p of all) expect(p.price % 10).toBe(9);

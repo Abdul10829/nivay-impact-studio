@@ -33,12 +33,12 @@ describe("home page", () => {
     expect(url.searchParams.get("utm_source")).toBe("whatsapp");
     expect(url.searchParams.get("utm_medium")).toBe("status");
   });
-  it("shows three cards, then twelve more in the two lists", () => {
+  it("shows three cards, then thirteen more in the two lists", () => {
     const first = show(<MainCards />);
     expect(buys()).toHaveLength(3);
     first.unmount();
     show(<MoreLists />);
-    expect(buys()).toHaveLength(12);
+    expect(buys()).toHaveLength(13);
   });
   it("has the season line in the strip", () => {
     show(<TopStrip />);

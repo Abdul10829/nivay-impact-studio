@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FAQS, priceLine, product, PRODUCTS, type ProductKey } from "@/config/offers";
+import { FAQS, LIVE_HERO, priceLine, product, PRODUCTS, type ProductKey } from "@/config/offers";
 import { Footer } from "@/components/home/Footer";
 import { Hero, TopStrip } from "@/components/home/Hero";
+import { LiveHero } from "@/components/home/LiveHero";
 import { Samples } from "@/components/home/Samples";
 import {
   Bundles,
@@ -93,7 +94,7 @@ function Page() {
   return (
     <SiteProvider initialNow={now}>
       <TopStrip />
-      <Hero />
+      {LIVE_HERO ? <LiveHero hero={LIVE_HERO} /> : <Hero />}
       <main>
         <YearMap />
         <MainCards />

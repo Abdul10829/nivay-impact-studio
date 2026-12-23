@@ -58,6 +58,7 @@ const PRICE = {
   analyzer: 29,
   impact: 39,
   impactEvidence: 49,
+  live: 49,
   portfolioSelf: 39,
   initiativeImpact: 99,
   nafs: 39,
@@ -134,6 +135,13 @@ export const PRODUCTS = {
     price: PRICE.impact,
     delivery: DAYS_1_2,
     sample: "impact",
+  },
+  live: {
+    id: 247799615,
+    name: "الأثر الحي — باركود يعرض فصلك يتحرك",
+    line: "ترسل درجات القبلي والبعدي، ونرجّع لك رابط وباركود وورقة للطباعة",
+    price: PRICE.live,
+    delivery: DAYS_1_2,
   },
   portfolio: {
     id: 1663764573,
@@ -287,6 +295,7 @@ export const FIRST_CARD_BADGE = "الأوفر";
 /** قسم المدارس الظاهر: لمدير ومديرة المدرسة والوكيل والوكيلة. */
 export const SCHOOLS: ProductKey[] = ["programsShort", "school", "programsFull"];
 export const MORE_SERVICES: ProductKey[] = [
+  "live",
   "impactEvidence",
   "impactAdvanced",
   "impactTwo",
@@ -302,6 +311,16 @@ export const READY_TOOLS: ProductKey[] = [
   "prompts",
   "growthPlan",
 ];
+
+// ---------- أول شاشة: الأثر الحي ----------
+/** null يرجّع أول شاشة لعرض الموسم. الشريط العلوي يبقى لعرض الموسم في الحالتين. */
+export const LIVE_HERO: { product: ProductKey; headline: string; line: string; cta: string; watch: string } | null = {
+  product: "live",
+  headline: "خلّ الإدارة تشوف فصلك يتحرك",
+  line: "أرسل درجات القبلي والبعدي، ونرجّع لك باركود يعرض التحسّن.",
+  cta: `اطلبه بـ${ar(PRICE.live)} ر.س`,
+  watch: "شوف العرض كامل بالصوت",
+};
 
 // ---------- العرض الرئيسي ----------
 export type SeasonId = "nihaya1448" | "f2_1448" | "nafs1448";

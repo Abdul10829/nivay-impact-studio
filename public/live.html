@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأثر الحي</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="عرض متحرك لتحسّن فصل دراسي: كل دائرة مرقمة طالب أو طالبة، تطلع من درجة القبلي إلى درجة البعدي مع نغمات، ثم تظهر نسبة التحسن. Animated class before and after scores, Arabic, green, sky blue and peach.">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(live/arabic-400.woff2);unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:Plex;font-weight:700;src:url(live/arabic-700.woff2);unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:Plex;font-weight:400;src:url(live/latin-400.woff2);unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:Plex;font-weight:700;src:url(live/latin-700.woff2);unicode-range:U+0000-024F,U+2000-206F}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#0E1F2C;font:17px/1.65 Plex,"IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+.app{max-width:620px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;height:78px}
+.top h1{font-size:20px;line-height:1.35}
+.top p{font-size:14px;color:#48606F}
+.avg{text-align:center;line-height:1.1;white-space:nowrap}
+.avg b{font-size:34px;font-variant-numeric:tabular-nums;display:block}.avg span{font-size:13px;color:#48606F}
+.stage{position:relative;height:calc(100svh - 78px);min-height:420px;transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.done .stage{height:52svh;min-height:330px}
+canvas{width:100%;height:100%;display:block}
+.play{position:absolute;inset-inline:16px;bottom:18px;min-height:64px;border:0;border-radius:16px;background:#0E1F2C;color:#fff;font:700 21px Plex,Tahoma,sans-serif;cursor:pointer}
+.res{padding:20px 16px 40px;display:grid;gap:14px}
+.big{display:flex;align-items:center;gap:16px}
+.big b{font-size:clamp(68px,22vw,112px);line-height:1;color:#006C35}
+.big span{font-size:20px;font-weight:700;line-height:1.4}
+.line{font-size:19px;line-height:1.75}
+.need{background:#FBE3D7;border-radius:12px;padding:12px 14px}
+.row{display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border:2px solid #006C35;border-radius:14px;background:#fff;color:#006C35;font:700 17px Plex,Tahoma,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:8px 12px}
+.btn.go{background:#006C35;color:#fff;font-size:19px;min-height:60px}
+.sell{display:grid;gap:10px;border-top:1px solid #C9D8E0;padding-top:18px}
+.sell h2{font-size:24px;line-height:1.35}
+small{color:#48606F;font-size:14px}
+:focus-visible{outline:3px solid #1D60AD;outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}
+</style></head><body>
+<div class="app" id="app">
+<header class="top"><div><h1 id="title"></h1><p id="sub"></p></div><div class="avg"><b id="avg"></b><span id="of"></span></div></header>
+<div class="stage"><canvas id="cv" role="img"></canvas><button class="play" id="play">شوف الفصل يتحرك</button></div>
+<section class="res" id="res" aria-live="polite" hidden>
+<div class="big"><b id="gain"></b><span id="gl"></span></div>
+<p class="line" id="line"></p>
+<p class="need" id="need"></p>
+<div class="row"><button class="btn" id="again">أعد العرض</button><button class="btn" id="copy">انسخ الجملة</button></div>
+<div class="sell" id="sell"><h2>أرسل درجاتك، ونرجّع لك باركود يعرض فصلك</h2>
+<p>اللي يمسحه من جواله يشوف التحسّن قدامه. ومعه ورقة A4 لملف أدائك.</p>
+<a class="btn go" id="buy" href="https://nivay.store/">اطلبه بـ٤٩ ر.س</a>
+<small>فصل واحد ومادة واحدة، بدون أسماء. التسليم ١–٢ يوم عمل من اكتمال بياناتك.</small></div>
+</section></div>
+<script src="live/engine.js"></script>
+<script>{
+const L=window.Live,$=i=>document.getElementById(i),hash=decodeURIComponent(location.hash.slice(1)),real=L.decode(hash),D=real||L.DEMO,s=L.stats(D);
+const PRODUCT="https://nivay.store/p247799615"; /* السعر في الزر فوق لازم يطابق سلة وoffers.ts */
+$('title').textContent=D.title;$('sub').textContent=`${L.ar(s.n)} طالب وطالبة${real?'':'، بيانات تجريبية'}`;$('of').textContent=`المتوسط من ${L.ar(D.max)}`;
+$('gain').textContent=s.up&&s.gain!==null?L.ar(s.gain)+'٪':L.ar(s.b);$('gl').textContent=s.up&&s.gain!==null?'نسبة تحسّن متوسط الفصل':'متوسط الفصل بعد التطبيق';
+$('line').textContent=s.line;$('need').textContent=s.low.length?`يحتاج دعم إضافي: ${s.low.map(L.ar).join('، ')}`:'ما بقي أحد في منطقة «يحتاج دعم».';
+$('cv').setAttribute('aria-label',s.line);
+$('sell').hidden=!!real;{const q=new URLSearchParams(location.search),u=new URL(PRODUCT);u.searchParams.set('utm_source',q.get('utm_source')||'direct');u.searchParams.set('utm_medium',q.get('utm_medium')||'studio');if(q.get('utm_campaign'))u.searchParams.set('utm_campaign',q.get('utm_campaign'));u.searchParams.set('utm_content','live_demo');$('buy').href=u}
+const st=new L.Stage($('cv'),D),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let ac,raf,t0;
+const avg=()=>$('avg').textContent=L.ar(Math.round(st.average()*10)/10);
+const ro=new ResizeObserver(()=>st.size());ro.observe($('cv'));document.fonts.ready.then(()=>st.draw());avg();
+Promise.all([400,700].map(w=>document.fonts.load(`${w} 20px Plex`,'متقن ١٢'))).then(()=>st.draw(),()=>{});
+const finish=()=>{st.t=1e9;st.draw();avg();setTimeout(()=>{$('res').hidden=false;$('app').classList.add('done')},still?0:700)};
+const tick=now=>{st.t=now-t0;st.draw();avg();if(st.t<st.total)raf=requestAnimationFrame(tick);else finish()};
+const play=()=>{cancelAnimationFrame(raf);$('play').hidden=true;$('res').hidden=true;$('app').classList.remove('done');scrollTo(0,0);st.t=0;
+ if(still)return finish();
+ setTimeout(()=>{st.size();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();L.score(ac,st)}catch(e){}t0=performance.now();raf=requestAnimationFrame(tick)},$('app').dataset.ran?750:250);$('app').dataset.ran=1};
+$('play').onclick=play;$('again').onclick=play;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.line);$('copy').textContent='انسخت'}catch(e){$('copy').textContent='حدّد الجملة وانسخها'}setTimeout(()=>$('copy').textContent='انسخ الجملة',2200)};
+addEventListener('hashchange',()=>location.reload());
+}</script></body></html>
