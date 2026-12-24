@@ -16,11 +16,13 @@ new = '''export const REVIEWS: { text: string; who: string; source: string }[] =
     who: "معلمة، طلبت تقرير قياس أثر",
     source: "رسالة واتساب",
   },
-  { text: "رائع و احترافي ❤️❤️❤️❤️", who: "تقييم ٥ نجوم", source: "متجر سلة" },
   { text: "رائع جداً بارك الله فيك 🌷", who: "تقييم ٥ نجوم", source: "متجر سلة" },
 ];
 '''
 s, n = re.subn(r"export const REVIEWS:.*?\n\];\n", lambda m: new, s, flags=re.S)
+assert n == 1
+# The owner's family is not counted: 14 customer ratings, 13 of them 5 stars, average 4.8.
+s, n = re.subn(r'average: "4.8",\s*count: 15,\s*fiveStars: 14,', 'average: "4.8",\n  count: 14,\n  fiveStars: 13,', s)
 assert n == 1
 open(p, "w").write(s)
 
@@ -30,8 +32,8 @@ s = open(p).read()
 proof = '''const BUBBLES = [
   "rounded-ss-md bg-primary text-white sm:me-16",
   "rounded-se-md bg-navy-deep text-white sm:ms-16",
-  "rounded-ss-md bg-accent",
-  "rounded-se-md bg-[#f6b89c]",
+  "rounded-ss-md bg-accent sm:me-16",
+  "rounded-se-md bg-[#f6b89c] sm:ms-16",
 ];
 
 export function Proof() {
@@ -53,7 +55,7 @@ export function Proof() {
         ) : null}
         <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 lg:gap-x-6 lg:gap-y-8">
           {REVIEWS.map((review, i) => (
-            <li key={review.text} className={i < 2 ? "col-span-2" : "col-span-2 min-[360px]:col-span-1"}>
+            <li key={review.text} className="col-span-2">
               <figure>
                 <blockquote
                   className={`rounded-[1.75rem] font-bold ${BUBBLES[i % BUBBLES.length]} ${
