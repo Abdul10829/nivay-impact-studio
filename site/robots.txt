@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nivay-samples-site.vercel.app/sitemap.xml
