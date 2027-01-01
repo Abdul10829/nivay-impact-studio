@@ -7,7 +7,7 @@ def pdf(k):
 def pages(k,P,name):
     for i,n in enumerate(P):
         o=f'img/{name}-{i+1}'; subprocess.run(['pdftoppm','-f',str(n),'-l',str(n),'-singlefile','-png','-scale-to-x','1000','-scale-to-y','-1',pdf(k),o],check=True)
-M={'impact':('rt1',[1,2,4,5,8]),'barcode':('bc',[1,2,4,8,9]),'merge':('rt4',[1,2,5,7]),'admin':('rt16',[1,2,3,4,5]),'lesson':('ff2',[1,2,3,4]),'certs':('ff4',[2,1,6]),'spec':('ff9',[1,2]),'portfolio':('ff10',[1,2,3,4,9,11,14]),'program_a':('rt3',[1]),'program_b':('rt9',[1,2,4])}
+M={'impact':('rt1',[1,2,4,5,8]),'barcode':('bc',[8,1,2,4,9]),'merge':('rt4',[1,2,5,7]),'admin':('rt16',[1,2,3,4,5]),'lesson':('ff2',[1,2,3,4]),'certs':('ff4',[2,1,6]),'spec':('ff9',[1,2]),'portfolio':('ff10',[1,2,3,4,9,11,14]),'program_a':('rt3',[1]),'program_b':('rt9',[1,2,4])}
 for n,(k,P) in M.items(): pages(k,P,n)
 os.replace('img/program_a-1.png','img/program-1.png')
 for i in(1,2,3): os.replace(f'img/program_b-{i}.png',f'img/program-{i+1}.png')

@@ -43,7 +43,7 @@ sub(I,r'<main>.*?</main>','''<main>
       </main>''',True)
 sub(I,'function Page() {','''/** One line under the title that follows the school calendar. */
 function seasonLine(now: number) {
-  if (now < Date.parse(PERIODS.f2)) return "نهاية الفصل: أرسل درجاتك بعد الاختبار، ونجهّز لك الباقي.";
+  if (now < Date.parse(PERIODS.f2)) return "نهاية الفصل: أرسل درجاتك والباقي علينا.";
   if (now < Date.parse("2027-01-17T00:00:00+03:00"))
     return "المراجعة النصفية تبدأ ٩ شعبان: جهّز ورقتك قبلها.";
   if (now < Date.parse("2027-02-12T00:00:00+03:00"))
@@ -83,6 +83,9 @@ S=pathlib.Path('src/styles.css'); t=S.read_text('utf-8')+'''
 .sample:target {
   outline: 4px solid #2f7a4a;
   outline-offset: 7px;
+}
+.sample[data-hot] button:focus-visible {
+  outline: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sample[data-hot] {

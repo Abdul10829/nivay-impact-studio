@@ -280,7 +280,7 @@ export function Needs() {
               e.preventDefault();
               const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
               el.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
-              el.removeAttribute("data-hot");
+              document.querySelectorAll("[data-hot]").forEach((x) => x.removeAttribute("data-hot"));
               requestAnimationFrame(() => el.setAttribute("data-hot", ""));
               el.querySelector("button")?.focus({ preventScroll: true });
               ttqTrack("ViewContent", { content_name: tag });
