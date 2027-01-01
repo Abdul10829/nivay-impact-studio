@@ -1,11 +1,6 @@
 set -e
-python3 - <<'P'
-import pathlib
-for f in ['src/components/home/Muraja.tsx','src/components/home/site.tsx','src/routes/tools.tsx','src/lib/season.ts','src/lib/nivay.ts','src/components/home/Footer.tsx','src/components/home/Evidence.tsx','src/styles.css']:
-    p=pathlib.Path(f)
-    if not p.exists(): print('MISSING',f); continue
-    L=p.read_text('utf-8').split('\n'); print('FILE',f,len(L))
-    for i in range(0,len(L),20): print('L%d\u23ce'%(i+1)+'\u23ce'.join(L[i:i+20]))
-for l in open('expected.txt'): print('EXP',l.strip())
-P
-exit 1
+D=/tmp/e16/edu16
+cp $D/Wall.tsx src/components/home/Wall.tsx
+python3 $D/edits16.py
+mkdir -p public/wall && cp $D/wall/*.webp public/wall/
+if [ -n "$E16_DATE" ]; then sed -i "s|PREVIEW_DATE: string . null = null|PREVIEW_DATE: string \| null = \"$E16_DATE\"|" src/config/offers.ts; grep -n "PREVIEW_DATE: string" src/config/offers.ts; fi
